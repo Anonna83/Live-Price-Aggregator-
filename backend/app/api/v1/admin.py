@@ -1,7 +1,7 @@
 from fastapi import APIRouter, Header, HTTPException
 from app.core.config import settings
 from app.services.cache import get_redis
-from db.postgresql import get_top_queries
+from app.db.postgresql import get_top_queries
 
 router = APIRouter()
 
