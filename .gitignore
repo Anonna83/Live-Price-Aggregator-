@@ -10,6 +10,7 @@ __pycache__/
 venv/
 env/
 ENV/
+backend/scratch/
 .env/
 
 # Testing & Coverage reports (Apnar testing execution caches)
