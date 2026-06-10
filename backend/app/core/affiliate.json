@@ -1,0 +1,26 @@
+{
+    "startech": {
+        "base_url": "https://www.startech.com.bd",
+        "utm_source": "bdtechprice",
+        "utm_medium": "affiliate",
+        "utm_campaign": "price_comparison"
+    },
+    "ryans": {
+        "base_url": "https://www.ryans.com",
+        "utm_source": "bdtechprice",
+        "utm_medium": "affiliate",
+        "utm_campaign": "price_comparison"
+    },
+    "pickaboo": {
+        "base_url": "https://www.pickaboo.com",
+        "utm_source": "bdtechprice",
+        "utm_medium": "affiliate",
+        "utm_campaign": "price_comparison"
+    },
+    "daraz": {
+        "base_url": "https://www.daraz.com.bd",
+        "utm_source": "bdtechprice",
+        "utm_medium": "affiliate",
+        "utm_campaign": "price_comparison"
+    }
+}

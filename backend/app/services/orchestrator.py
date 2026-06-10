@@ -1,23 +1,22 @@
-# orchestrator.py
 import asyncio
 from app.models.schemas import ProductResult
 from app.services.fuzzy_matcher import filter_results
 from datetime import datetime, timezone
 
 from app.scrapers.startech import search_startech
-from app.scrapers.ryans import search_ryans
 from app.scrapers.dazzle import search_dazzle
 from app.scrapers.pickaboo import search_pickaboo
-from app.scrapers.gadgetandgear import search_gadgetandgear
+from app.scrapers.gadgetandgear import search_gadgetgear
 from app.scrapers.applegadgets import search_applegadgets
+from app.scrapers.sumashtech import search_sumash
 
 SCRAPER_FUNCTIONS = [
     search_startech,
-    search_ryans,
     search_dazzle,
     search_pickaboo,
-    search_gadgetandgear,
+    search_gadgetgear,
     search_applegadgets,
+    search_sumash,
 ]
 
 def _to_product_result(raw: dict) -> ProductResult:
