@@ -1,0 +1,67 @@
+# ==========================================
+# 1. Python & Backend Environment (P2, P3, P4, P5)
+# ==========================================
+# Python runtime-er generated cache files (egulo GitHub-e nile conflict hoy)
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Local Virtual Environments (venv folder prochur boro hoy, eta shobar alada thake)
+venv/
+env/
+ENV/
+.env/
+
+# Testing & Coverage reports (Apnar testing execution caches)
+.pytest_cache/
+.coverage
+htmlcov/
+.lvs/
+
+# Playwright execution trace and logs
+.playwright/
+downloads/
+
+# ==========================================
+# 2. Node.js & Frontend Environment (P1, P5 Frontend)
+# ==========================================
+# Shob dependency packages (eta local-e 'npm install' dile automatic toiri hoy)
+node_modules/
+
+# Next.js production build resources
+.next/
+out/
+build/
+dist/
+
+# Code quality tracking caches
+.eslintcache
+
+# ==========================================
+# 3. Environment Secrets (CRITICAL SECURITY)
+# ==========================================
+# Kono dhoroner password, database credentials ba JWT key jeno GitHub-e na jay
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# ==========================================
+# 4. OS & IDE Configuration (System Specific)
+# ==========================================
+# Windows, Mac ba VS Code er local settings folder
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+
+# Runtime Log files
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
