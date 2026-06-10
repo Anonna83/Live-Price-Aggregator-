@@ -1,0 +1,37 @@
+import aiohttp
+
+
+async def search_dazzle(query: str) -> list:
+    url = "https://api.dazzle.com.bd/api/v2/products/search"
+    params = {"q": query, "page[size]": 10, "include": "price", "sort": "-price"}
+    headers = {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
+        "Accept": "application/json, text/plain, */*",
+        "Accept-Language": "en-US,en;q=0.9",
+        "Accept-Encoding": "gzip, deflate, br",
+        "Origin": "https://dazzle.com.bd",
+        "Referer": "https://dazzle.com.bd/",
+        "Sec-Fetch-Dest": "empty",
+        "Sec-Fetch-Mode": "cors",
+        "Sec-Fetch-Site": "same-site",
+    }
+    try:
+        async with aiohttp.ClientSession() as session:
+            async with session.get(url, params=params, headers=headers) as resp:
+                if resp.status != 200:
+                    return []
+                data = await resp.json(content_type=None)
+        results = []
+        for item in data.get("data", []):
+            price_obj = item.get("price", {})
+            price_int = int(float(str(price_obj.get("price", 0)).replace(",", "")))
+            results.append({
+                "retailer": "Dazzle",
+                "name": item.get("name", ""),
+                "price": price_int,
+                "url": f"https://dazzle.com.bd/product/{item.get('slug', '')}",
+                "in_stock": True,
+            })
+        return results
+    except Exception:
+        return []
