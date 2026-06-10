@@ -1,6 +1,6 @@
 from fastapi import APIRouter, HTTPException
 from app.services.cache import get_cached
-from db.mongo_client import get_phone_specs
+from app.db.mongo_client import get_phone_specs
 
 router = APIRouter()
 
