@@ -1,0 +1,38 @@
+import aiohttp
+
+
+async def search_pickaboo(query: str) -> list:
+    url = "https://searchserverapi.com/getresults"
+    params = {
+        "api_key": "6W7Z0N7U0T",
+        "q": query,
+        "maxResults": 20,
+        "startIndex": 0,
+        "restrictBy[visibility]": "3|4",
+        "restrictBy[status]": "1",
+    }
+    headers = {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+        "Accept": "application/json",
+        "Referer": "https://pickaboo.com/",
+    }
+    try:
+        async with aiohttp.ClientSession() as session:
+            async with session.get(url, params=params, headers=headers) as resp:
+                if resp.status != 200:
+                    return []
+                data = await resp.json(content_type=None)
+        results = []
+        for item in data.get("items", []):
+            price_int = int(float(str(item.get("price", 0)).replace(",", "")))
+            in_stock = int(item.get("quantity", 0)) > 0
+            results.append({
+                "retailer": "Pickaboo",
+                "name": item.get("title", ""),
+                "price": price_int,
+                "url": f"https://pickaboo.com/{item.get('url_key', '')}",
+                "in_stock": in_stock,
+            })
+        return results
+    except Exception:
+        return []
