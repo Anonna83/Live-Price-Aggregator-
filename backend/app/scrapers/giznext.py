@@ -1,0 +1,51 @@
+import asyncio
+import aiohttp
+
+async def search_giznext(query: str) -> list:
+    url = "https://api.giznext.com/api/v1/elastic/search"
+    params = {
+        "term": query,
+        "country_code": "bd"
+    }
+    headers = {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
+        "Accept": "application/json",
+        "Referer": "https://giznext.com/",
+        "Origin": "https://giznext.com",
+    }
+
+    try:
+        async with aiohttp.ClientSession() as session:
+            async with session.get(url, params=params, headers=headers) as resp:
+                if resp.status != 200:
+                    return []
+                data = await resp.json(content_type=None)
+
+        results = []
+        for item in data:
+            # শুধু phone models নাও, comparison বাদ
+            if item.get("entity") != "models":
+                continue
+
+            # price 0 হলে skip
+            try:
+                price_int = int(item.get("min_price", 0))
+            except (ValueError, TypeError):
+                price_int = 0
+
+            if price_int == 0:
+                continue
+
+            results.append({
+                "retailer": "GizNext",
+                "name": item.get("text", ""),
+                "price": price_int,
+                "url": f"https://giznext.com{item.get('url', '')}",
+                "in_stock": item.get("in_stock") == "1",
+            })
+
+        return results
+
+    except Exception as e:
+        print(f"GizNext error: {e}")
+        return []
