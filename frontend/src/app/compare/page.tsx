@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import Link from "next/link";
+import CompareTable from "@/components/compare/CompareTable"; // টেবিল কম্পোনেন্ট ইমপোর্ট করা হলো
 
 interface Product {
   id: string;
@@ -10,6 +10,7 @@ interface Product {
   shopName: string;
   productUrl: string;
   inStock: boolean;
+  imageUrl: string; // যুক্ত করা হলো
   processor: string;
   ram: string;
   storage: string;
@@ -18,9 +19,8 @@ interface Product {
   battery: string;
 }
 
-// যেকোনো প্রোডাক্টের টাইটেল থেকে ডাইনামিকভাবে তথ্য বের করার ফাংশন
+// ওল্ড Kaggle ডাটার জন্য আপনার আগের ক্লায়েন্ট-সাইড ব্যাকআপ রিজেক্স ফাংশন
 const parseSpecsFromTitle = (title: string) => {
-  // ১. প্রসেসর/চিপসেট ডিটেকশন
   let processor = "N/A";
   if (/i3|core\s*i3/i.test(title)) processor = "Intel Core i3";
   else if (/i5|core\s*i5/i.test(title)) processor = "Intel Core i5";
@@ -37,14 +37,10 @@ const parseSpecsFromTitle = (title: string) => {
   else if (/snapdragon/i.test(title)) processor = "Snapdragon";
   else if (/mediatek|helio/i.test(title)) processor = "MediaTek";
 
-  // ২. মেমোরি (র‍্যাম) ডিটেকশন
   let ram = "N/A";
   const ramMatch = title.match(/(\d+GB\s*RAM|\d+GB|\d+MB)/i);
-  if (ramMatch) {
-    ram = ramMatch[0].replace(/RAM/i, "").trim().toUpperCase();
-  }
+  if (ramMatch) ram = ramMatch[0].replace(/RAM/i, "").trim().toUpperCase();
 
-  // ৩. ইন্টারনাল স্টোরেজ ও ড্রাইভ ডিটেকশন
   let storage = "N/A";
   if (/ssd/i.test(title)) {
     const ssdMatch = title.match(/(\d+GB\s*SSD|\d+TB\s*SSD)/i);
@@ -57,28 +53,17 @@ const parseSpecsFromTitle = (title: string) => {
     if (storageMatch) storage = storageMatch[0].toUpperCase();
   }
 
-  // ৪. ডিসপ্লে সাইজ ডিটেকশন
   let display = "N/A";
   const displayMatch = title.match(/(\d+\.?\d*["']|\d+\.?\d*\s*inch)/i);
-  if (displayMatch) {
-    display = displayMatch[0].replace(/"/g, " inch");
-  }
+  if (displayMatch) display = displayMatch[0].replace(/"/g, " inch");
 
-  // ৫. ক্যামেরা ডিটেকশন
   let camera = "N/A";
-  if (/48MP|50MP|64MP|108MP|12MP/i.test(title)) {
-    camera = "High Resolution Camera";
-  } else if (/camera/i.test(title)) {
-    camera = "Standard Camera";
-  }
+  if (/48MP|50MP|64MP|108MP|12MP/i.test(title)) camera = "High Resolution Camera";
+  else if (/camera/i.test(title)) camera = "Standard Camera";
 
-  // ৬. ব্যাটারি ব্যাকআপ
   let battery = "Standard Battery";
-  if (/phone|smartphone/i.test(title)) {
-    battery = "All-Day Battery Life";
-  } else if (/laptop|notebook/i.test(title)) {
-    battery = "Integrated Battery";
-  }
+  if (/phone|smartphone/i.test(title)) battery = "All-Day Battery Life";
+  else if (/laptop|notebook/i.test(title)) battery = "Integrated Battery";
 
   return { processor, ram, storage, display, camera, battery };
 };
@@ -145,7 +130,17 @@ export default function ComparisonPage() {
             try {
               const raw = JSON.parse(dataStr);
               if (raw.product_id && raw.product_title) {
-                const specs = parseSpecsFromTitle(raw.product_title);
+                
+                // 🛡️ সেফটি চেক: ব্যাকএন্ড যদি specs অবজেক্ট পাঠায় তবে সেটা নিবে, নাহলে রিজেক্স ফলব্যাকে যাবে
+                const specs = raw.specs ? {
+                  processor: raw.specs.processor || "N/A",
+                  ram: raw.specs.ram || "N/A",
+                  storage: raw.specs.storage || "N/A",
+                  display: raw.specs.display || "N/A",
+                  camera: raw.specs.camera || "N/A",
+                  battery: raw.specs.battery || "N/A"
+                } : parseSpecsFromTitle(raw.product_title);
+
                 fetchedProducts.push({
                   id: raw.product_id,
                   title: raw.product_title,
@@ -153,6 +148,8 @@ export default function ComparisonPage() {
                   shopName: raw.retailer_name,
                   productUrl: raw.product_url,
                   inStock: raw.availability === "in_stock",
+                  // স্ক্র্যাপার থেকে আসা ইমেজ লিংক রিড করা (ফলব্যাকসহ)
+                  imageUrl: raw.image_url || raw.image || "https://via.placeholder.com/150",
                   ...specs
                 });
               }
@@ -196,6 +193,7 @@ export default function ComparisonPage() {
 
       {/* প্রোডাক্ট সিলেক্টর সেকশন */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto mb-12 bg-slate-50 dark:bg-slate-800/50 p-6 rounded-2xl border border-slate-200 dark:border-slate-700">
+        {/* Slot 1 Selector */}
         <div className="relative">
           <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-2">
             Select First Product
@@ -243,6 +241,7 @@ export default function ComparisonPage() {
           )}
         </div>
 
+        {/* Slot 2 Selector */}
         <div className="relative">
           <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-2">
             Select Second Product
@@ -293,144 +292,7 @@ export default function ComparisonPage() {
 
       {/* তুলনামূলক টেবিল সেকশন */}
       {product1 || product2 ? (
-        <div className="max-w-4xl mx-auto bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-700 overflow-hidden shadow-sm">
-          <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse">
-              <thead>
-                <tr className="bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-extrabold text-xs uppercase tracking-wider border-b border-slate-200 dark:border-slate-700">
-                  <th className="p-4 w-1/4 border-r border-slate-200 dark:border-slate-700">Feature / Specification</th>
-                  <th className="p-4 w-3/8 border-r border-slate-200 dark:border-slate-700 text-center">
-                    {product1 ? product1.title : "Product 1"}
-                  </th>
-                  <th className="p-4 w-3/8 text-center">
-                    {product2 ? product2.title : "Product 2"}
-                  </th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-100 dark:divide-slate-800 text-sm font-semibold text-slate-600 dark:text-slate-400">
-                <tr className="hover:bg-slate-200/40 dark:hover:bg-slate-800/40 transition-colors">
-                  <td className="p-4 font-extrabold border-r border-slate-100 dark:border-slate-800">Price</td>
-                  <td className="p-4 text-center text-base font-black text-teal-600 dark:text-teal-400 border-r border-slate-100 dark:border-slate-800">
-                    {product1 ? `৳ ${product1.price.toLocaleString()}` : "-"}
-                  </td>
-                  <td className="p-4 text-center text-base font-black text-teal-600 dark:text-teal-400">
-                    {product2 ? `৳ ${product2.price.toLocaleString()}` : "-"}
-                  </td>
-                </tr>
-
-                <tr className="hover:bg-slate-200/40 dark:hover:bg-slate-800/40 transition-colors">
-                  <td className="p-4 font-extrabold border-r border-slate-100 dark:border-slate-800">Availability</td>
-                  <td className="p-4 text-center border-r border-slate-100 dark:border-slate-800">
-                    {product1 && (
-                      <span className={`inline-block px-3 py-1 text-[10px] font-black uppercase tracking-wide rounded-xl ${
-                        product1.inStock ? "bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-400" : "bg-rose-100 text-rose-800 dark:bg-rose-900/40 dark:text-rose-400"
-                      }`}>
-                        {product1.inStock ? "In Stock" : "Out of Stock"}
-                      </span>
-                    )}
-                  </td>
-                  <td className="p-4 text-center">
-                    {product2 && (
-                      <span className={`inline-block px-3 py-1 text-[10px] font-black uppercase tracking-wide rounded-xl ${
-                        product2.inStock ? "bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-400" : "bg-rose-100 text-rose-800 dark:bg-rose-900/40 dark:text-rose-400"
-                      }`}>
-                        {product2.inStock ? "In Stock" : "Out of Stock"}
-                      </span>
-                    )}
-                  </td>
-                </tr>
-
-                <tr className="hover:bg-slate-200/40 dark:hover:bg-slate-800/40 transition-colors">
-                  <td className="p-4 font-extrabold border-r border-slate-100 dark:border-slate-800">Retailer Shop</td>
-                  <td className="p-4 text-center border-r border-slate-100 dark:border-slate-800 text-xs text-slate-400 dark:text-slate-500">
-                    {product1 ? product1.shopName : "-"}
-                  </td>
-                  <td className="p-4 text-center text-xs text-slate-400 dark:text-slate-500">
-                    {product2 ? product2.shopName : "-"}
-                  </td>
-                </tr>
-
-                <tr className="hover:bg-slate-200/40 dark:hover:bg-slate-800/40 transition-colors">
-                  <td className="p-4 font-extrabold border-r border-slate-100 dark:border-slate-800">Processor / Chipset</td>
-                  <td className="p-4 text-center border-r border-slate-100 dark:border-slate-800">
-                    {product1 ? product1.processor : "-"}
-                  </td>
-                  <td className="p-4 text-center">
-                    {product2 ? product2.processor : "-"}
-                  </td>
-                </tr>
-
-                <tr className="hover:bg-slate-200/40 dark:hover:bg-slate-800/40 transition-colors">
-                  <td className="p-4 font-extrabold border-r border-slate-100 dark:border-slate-800">Memory (RAM)</td>
-                  <td className="p-4 text-center border-r border-slate-100 dark:border-slate-800">
-                    {product1 ? product1.ram : "-"}
-                  </td>
-                  <td className="p-4 text-center">
-                    {product2 ? product2.ram : "-"}
-                  </td>
-                </tr>
-
-                <tr className="hover:bg-slate-200/40 dark:hover:bg-slate-800/40 transition-colors">
-                  <td className="p-4 font-extrabold border-r border-slate-100 dark:border-slate-800">Internal Storage</td>
-                  <td className="p-4 text-center border-r border-slate-100 dark:border-slate-800">
-                    {product1 ? product1.storage : "-"}
-                  </td>
-                  <td className="p-4 text-center">
-                    {product2 ? product2.storage : "-"}
-                  </td>
-                </tr>
-
-                <tr className="hover:bg-slate-200/40 dark:hover:bg-slate-800/40 transition-colors">
-                  <td className="p-4 font-extrabold border-r border-slate-100 dark:border-slate-800">Display Size</td>
-                  <td className="p-4 text-center border-r border-slate-100 dark:border-slate-800">
-                    {product1 ? product1.display : "-"}
-                  </td>
-                  <td className="p-4 text-center">
-                    {product2 ? product2.display : "-"}
-                  </td>
-                </tr>
-
-                <tr className="hover:bg-slate-200/40 dark:hover:bg-slate-800/40 transition-colors">
-                  <td className="p-4 font-extrabold border-r border-slate-100 dark:border-slate-800">Camera</td>
-                  <td className="p-4 text-center border-r border-slate-100 dark:border-slate-800">
-                    {product1 ? product1.camera : "-"}
-                  </td>
-                  <td className="p-4 text-center">
-                    {product2 ? product2.camera : "-"}
-                  </td>
-                </tr>
-
-                <tr className="hover:bg-slate-200/40 dark:hover:bg-slate-800/40 transition-colors">
-                  <td className="p-4 font-extrabold border-r border-slate-100 dark:border-slate-800">Battery & OS</td>
-                  <td className="p-4 text-center border-r border-slate-100 dark:border-slate-800">
-                    {product1 ? product1.battery : "-"}
-                  </td>
-                  <td className="p-4 text-center">
-                    {product2 ? product2.battery : "-"}
-                  </td>
-                </tr>
-
-                <tr className="bg-slate-50/50 dark:bg-slate-800/30">
-                  <td className="p-4 border-r border-slate-100 dark:border-slate-800"></td>
-                  <td className="p-4 text-center border-r border-slate-100 dark:border-slate-800">
-                    {product1 && (
-                      <Link href={product1.productUrl} target="_blank" className="inline-block px-6 py-2.5 bg-teal-600 hover:bg-teal-700 text-white text-xs font-extrabold rounded-xl transition-all shadow-sm">
-                        Buy Now
-                      </Link>
-                    )}
-                  </td>
-                  <td className="p-4 text-center">
-                    {product2 && (
-                      <Link href={product2.productUrl} target="_blank" className="inline-block px-6 py-2.5 bg-teal-600 hover:bg-teal-700 text-white text-xs font-extrabold rounded-xl transition-all shadow-sm">
-                        Buy Now
-                      </Link>
-                    )}
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
+        <CompareTable product1={product1} product2={product2} />
       ) : (
         <div className="max-w-4xl mx-auto text-center py-12 text-slate-400">
           <p className="text-sm font-medium">Select products from above to view side-by-side comparison table.</p>
