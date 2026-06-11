@@ -10,6 +10,7 @@ from .rmti import search_rmti
 from .sourceofproduct import search_sourceofproduct
 from .giznext import search_giznext
 from .phonebd import search_phonebd
+from .shopz import search_shopz
 
 __all__ = [
     "search_startech",
@@ -24,4 +25,5 @@ __all__ = [
     "search_sourceofproduct",
     "search_giznext",
     "search_phonebd",
+    "search_shopz",
 ]
