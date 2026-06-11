@@ -7,6 +7,8 @@ from .applegadgets import search_applegadgets
 from .techland import search_techland
 from .rio import search_rio
 from .rmti import search_rmti
+from .sourceofproduct import search_sourceofproduct
+from .giznext import search_giznext
 
 __all__ = [
     "search_startech",
@@ -18,4 +20,6 @@ __all__ = [
     "search_techland",
     "search_rio",
     "search_rmti",
+    "search_sourceofproduct",
+    "search_giznext",
 ]
