@@ -59,6 +59,6 @@ async def search(request: Request, q: str = Query(..., max_length=150)):
 
 @router.get("/trending")
 async def trending():
-    from db.postgresql import get_trending
+    from app.db.postgresql import get_trending
     rows = await get_trending(limit=10)
     return rows

@@ -1,23 +1,30 @@
-# orchestrator.py
 import asyncio
 from app.models.schemas import ProductResult
 from app.services.fuzzy_matcher import filter_results
 from datetime import datetime, timezone
 
 from app.scrapers.startech import search_startech
-from app.scrapers.ryans import search_ryans
 from app.scrapers.dazzle import search_dazzle
 from app.scrapers.pickaboo import search_pickaboo
-from app.scrapers.gadgetandgear import search_gadgetandgear
+from app.scrapers.gadgetandgear import search_gadgetgear
 from app.scrapers.applegadgets import search_applegadgets
+from app.scrapers.sumashtech import search_sumash
+from app.scrapers.techland import search_techland
+from app.scrapers.rio import search_rio
+from app.scrapers.rmti import search_rmti
+from app.scrapers.sourceofproduct import search_sourceofproduct
 
 SCRAPER_FUNCTIONS = [
     search_startech,
-    search_ryans,
     search_dazzle,
     search_pickaboo,
-    search_gadgetandgear,
+    search_gadgetgear,
     search_applegadgets,
+    search_sumash,
+    search_rmti,
+    search_rio,      
+    search_techland,
+    search_sourceofproduct
 ]
 
 def _to_product_result(raw: dict) -> ProductResult:
@@ -47,5 +54,8 @@ async def run_all_scrapers(query: str) -> list[ProductResult]:
     all_results = []
     for r in results:
         all_results.extend(r)
+
+    # price_bdt = 0 এমন products filter করা হচ্ছে
+    all_results = [r for r in all_results if r.price_bdt > 0]
 
     return filter_results(query, all_results)
