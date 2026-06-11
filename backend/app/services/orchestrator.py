@@ -11,6 +11,7 @@ from app.scrapers.applegadgets import search_applegadgets
 from app.scrapers.sumashtech import search_sumash
 from app.scrapers.techland import search_techland
 from app.scrapers.rio import search_rio
+from app.scrapers.rmti import search_rmti
 
 SCRAPER_FUNCTIONS = [
     search_startech,
@@ -20,7 +21,8 @@ SCRAPER_FUNCTIONS = [
     search_applegadgets,
     search_sumash,
     search_techland,
-    search_rio
+    search_rio,
+    search_rmti
 ]
 
 def _to_product_result(raw: dict) -> ProductResult:
