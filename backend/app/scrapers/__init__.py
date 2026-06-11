@@ -5,6 +5,7 @@ from .pickaboo import search_pickaboo
 from .gadgetandgear import search_gadgetgear
 from .applegadgets import search_applegadgets
 from .techland import search_techland
+from .rio import search_rio
 
 __all__ = [
     "search_startech",
@@ -14,4 +15,5 @@ __all__ = [
     "search_gadgetgear",
     "search_applegadgets",
     "search_techland",
+    "search_rio",
 ]
