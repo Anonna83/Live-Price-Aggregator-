@@ -12,6 +12,7 @@ from app.scrapers.sumashtech import search_sumash
 from app.scrapers.techland import search_techland
 from app.scrapers.rio import search_rio
 from app.scrapers.rmti import search_rmti
+from app.scrapers.sourceofproduct import search_sourceofproduct
 
 SCRAPER_FUNCTIONS = [
     search_startech,
@@ -20,9 +21,10 @@ SCRAPER_FUNCTIONS = [
     search_gadgetgear,
     search_applegadgets,
     search_sumash,
+    search_rmti,
+    search_rio,      
     search_techland,
-    search_rio,
-    search_rmti
+    search_sourceofproduct
 ]
 
 def _to_product_result(raw: dict) -> ProductResult:
@@ -52,5 +54,8 @@ async def run_all_scrapers(query: str) -> list[ProductResult]:
     all_results = []
     for r in results:
         all_results.extend(r)
+
+    # price_bdt = 0 এমন products filter করা হচ্ছে
+    all_results = [r for r in all_results if r.price_bdt > 0]
 
     return filter_results(query, all_results)
