@@ -16,6 +16,7 @@ from app.scrapers.rmti import search_rmti
 from app.scrapers.sourceofproduct import search_sourceofproduct
 from app.scrapers.giznext import search_giznext
 from app.scrapers.phonebd import search_phonebd
+from app.scrapers.shopz import search_shopz
 
 SCRAPER_FUNCTIONS = [
     search_startech,
@@ -30,6 +31,7 @@ SCRAPER_FUNCTIONS = [
     search_phonebd,
     search_rio,
     search_techland,
+    search_shopz,
 ]
 
 PLAYWRIGHT_SCRAPERS = {search_rio, search_techland}
