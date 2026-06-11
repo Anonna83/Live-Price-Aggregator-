@@ -30,7 +30,7 @@ async def search_pickaboo(query: str) -> list:
                 "retailer": "Pickaboo",
                 "name": item.get("title", ""),
                 "price": price_int,
-                "url": f"https://pickaboo.com/{item.get('url_key', '')}",
+                "url": f"https://pickaboo.com/product-detail/{item.get('url_key', '')}",
                 "in_stock": in_stock,
             })
         return results
