@@ -14,6 +14,8 @@ from app.scrapers.techland import search_techland
 from app.scrapers.rio import search_rio
 from app.scrapers.rmti import search_rmti
 from app.scrapers.sourceofproduct import search_sourceofproduct
+from app.scrapers.giznext import search_giznext
+from app.scrapers.phonebd import search_phonebd
 
 SCRAPER_FUNCTIONS = [
     search_startech,
@@ -24,11 +26,12 @@ SCRAPER_FUNCTIONS = [
     search_sumash,
     search_rmti,
     search_sourceofproduct,
+    search_giznext,
+    search_phonebd,
     search_rio,
     search_techland,
 ]
 
-# Playwright scrapers আলাদা thread এ run করতে হবে
 PLAYWRIGHT_SCRAPERS = {search_rio, search_techland}
 
 def _to_product_result(raw: dict) -> ProductResult:
@@ -44,7 +47,6 @@ def _to_product_result(raw: dict) -> ProductResult:
     )
 
 def _run_in_thread(fn, query: str) -> list:
-    """Playwright scrapers এর জন্য — নতুন thread এ নতুন event loop"""
     return asyncio.run(fn(query))
 
 async def _safe_run(fn, query: str) -> list:
