@@ -69,3 +69,45 @@ async def insert_many_phones(phone_docs: list):
 
 async def get_phone_specs(slug: str) -> dict | None:
     return await get_by_slug(slug)
+
+def format_phone_specs_for_frontend(phone: dict) -> dict:
+    if not phone:
+        return {}
+
+    processor = phone.get("processor")
+    os_info = phone.get("os")
+
+    if not processor or processor == "N/A":
+        processor = "Specification Not Available"
+    if not os_info or os_info == "N/A":
+        os_info = "N/A"
+
+    ram_gb = phone.get("ram_gb")
+    ram_formatted = f"{ram_gb}GB" if ram_gb else "N/A"
+
+    storage_options = phone.get("storage_options", [])
+    if storage_options and isinstance(storage_options, list):
+        storage_formatted = " / ".join([
+            f"{st}GB" if st < 1024 else f"{st//1024}TB"
+            for st in storage_options
+        ])
+    else:
+        storage_formatted = "N/A"
+
+    rear_cam = phone.get("rear_camera", "N/A")
+    front_cam = phone.get("front_camera", "N/A")
+    camera_formatted = f"Main: {rear_cam} | Selfie: {front_cam}"
+
+    battery_mah = phone.get("battery_mah")
+    battery_formatted = f"{battery_mah} mAh" if battery_mah else "N/A"
+    if os_info != "N/A":
+        battery_formatted += f" ({os_info})"
+
+    return {
+        "processor": processor,
+        "ram": ram_formatted,
+        "storage": storage_formatted,
+        "display": phone.get("display", "N/A"),
+        "camera": camera_formatted,
+        "battery": battery_formatted
+    }
