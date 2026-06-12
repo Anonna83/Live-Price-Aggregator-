@@ -10,7 +10,20 @@ async def search_phonebd(query: str) -> list:
         "Accept": "application/json",
         "Referer": "https://www.phonebd.net/",
     }
-
+    skip_keywords = [
+        # accessories
+        "case", "cover", "charger", "cable", "earphone",
+        "buds", "glass", "protector", "holder", "adapter",
+        "hub", "stand", "power bank", "tempered", "screen",
+        # laptops & others
+        "laptop", "notebook", "macbook", "chromebook",
+        "tablet", "ipad", "watch", "smartwatch", "band",
+        "monitor", "keyboard", "mouse", "router", "modem",
+        "printer", "scanner", "camera", "speaker", "headphone",
+        "headset", "airpods", "processor", "ram", "ssd", "hdd",
+        "graphics", "gpu", "cpu", "motherboard", "cooler",
+        "ups", "charger", "tv", "television",
+    ]
     try:
         async with aiohttp.ClientSession() as session:
             async with session.get(url, params=params, headers=headers) as resp:
@@ -23,7 +36,9 @@ async def search_phonebd(query: str) -> list:
             # শুধু product type নাও
             if item.get("type") != "product":
                 continue
-
+            name = item.get("name") or item.get("title") or item.get("text", "")
+            if any(kw in name.lower() for kw in skip_keywords):
+                continue
             # ৳ আর comma remove করো
             raw_price = item.get("price", "0")
             price_int = 0

@@ -15,6 +15,21 @@ async def search_dazzle(query: str) -> list:
         "Sec-Fetch-Mode": "cors",
         "Sec-Fetch-Site": "same-site",
     }
+
+    skip_keywords = [
+        # accessories
+        "case", "cover", "charger", "cable", "earphone",
+        "buds", "glass", "protector", "holder", "adapter",
+        "hub", "stand", "power bank", "tempered", "screen",
+        # laptops & others
+        "laptop", "notebook", "macbook", "chromebook",
+        "tablet", "ipad", "watch", "smartwatch", "band",
+        "monitor", "keyboard", "mouse", "router", "modem",
+        "printer", "scanner", "camera", "speaker", "headphone",
+        "headset", "airpods", "processor", "ram", "ssd", "hdd",
+        "graphics", "gpu", "cpu", "motherboard", "cooler",
+        "ups", "charger", "tv", "television",
+    ]
     try:
         async with aiohttp.ClientSession() as session:
             async with session.get(url, params=params, headers=headers) as resp:
@@ -23,11 +38,14 @@ async def search_dazzle(query: str) -> list:
                 data = await resp.json(content_type=None)
         results = []
         for item in data.get("data", []):
+            name = item.get("name", "")
+            if any(kw in name.lower() for kw in skip_keywords):
+                continue
             price_obj = item.get("price", {})
             price_int = int(float(str(price_obj.get("price", 0)).replace(",", "")))
             results.append({
                 "retailer": "Dazzle",
-                "name": item.get("name", ""),
+                "name": name,
                 "price": price_int,
                 "url": f"https://dazzle.com.bd/product/{item.get('slug', '')}",
                 "in_stock": True,

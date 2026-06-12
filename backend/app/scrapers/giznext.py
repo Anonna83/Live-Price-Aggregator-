@@ -13,20 +13,35 @@ async def search_giznext(query: str) -> list:
         "Referer": "https://giznext.com/",
         "Origin": "https://giznext.com",
     }
-
+    skip_keywords = [
+        # accessories
+        "case", "cover", "charger", "cable", "earphone",
+        "buds", "glass", "protector", "holder", "adapter",
+        "hub", "stand", "power bank", "tempered", "screen",
+        # laptops & others
+        "laptop", "notebook", "macbook", "chromebook",
+        "tablet", "ipad", "watch", "smartwatch", "band",
+        "monitor", "keyboard", "mouse", "router", "modem",
+        "printer", "scanner", "camera", "speaker", "headphone",
+        "headset", "airpods", "processor", "ram", "ssd", "hdd",
+        "graphics", "gpu", "cpu", "motherboard", "cooler",
+        "ups", "charger", "tv", "television",
+    ]
     try:
         async with aiohttp.ClientSession() as session:
             async with session.get(url, params=params, headers=headers) as resp:
                 if resp.status != 200:
                     return []
                 data = await resp.json(content_type=None)
-
+        
         results = []
         for item in data:
             # শুধু phone models নাও, comparison বাদ
             if item.get("entity") != "models":
                 continue
-
+            name = item.get("name") or item.get("title") or item.get("text", "")
+            if any(kw in name.lower() for kw in skip_keywords):
+                continue
             # price 0 হলে skip
             try:
                 price_int = int(item.get("min_price", 0))

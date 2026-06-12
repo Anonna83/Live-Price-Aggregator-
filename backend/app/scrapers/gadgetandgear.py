@@ -10,6 +10,20 @@ async def search_gadgetgear(query: str) -> list:
         "Referer": "https://gadgetandgear.com/",
         "Origin": "https://gadgetandgear.com",
     }
+    skip_keywords = [
+        # accessories
+        "case", "cover", "charger", "cable", "earphone",
+        "buds", "glass", "protector", "holder", "adapter",
+        "hub", "stand", "power bank", "tempered", "screen",
+        # laptops & others
+        "laptop", "notebook", "macbook", "chromebook",
+        "tablet", "ipad", "watch", "smartwatch", "band",
+        "monitor", "keyboard", "mouse", "router", "modem",
+        "printer", "scanner", "camera", "speaker", "headphone",
+        "headset", "airpods", "processor", "ram", "ssd", "hdd",
+        "graphics", "gpu", "cpu", "motherboard", "cooler",
+        "ups", "charger", "tv", "television",
+    ]    
     try:
         async with aiohttp.ClientSession() as session:
             async with session.get(url, params=params, headers=headers) as resp:
@@ -18,6 +32,9 @@ async def search_gadgetgear(query: str) -> list:
                 data = await resp.json(content_type=None)
         results = []
         for item in data.get("data", []):
+            name = item.get("name") or item.get("title") or item.get("text", "")
+            if any(kw in name.lower() for kw in skip_keywords):
+                continue
             price = item.get("discounted_price") or item.get("price", 0)
             price_int = int(float(str(price).replace(",", "")))
             in_stock = "stock" in item.get("stockStatus", "").lower()

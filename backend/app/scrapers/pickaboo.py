@@ -16,6 +16,20 @@ async def search_pickaboo(query: str) -> list:
         "Accept": "application/json",
         "Referer": "https://pickaboo.com/",
     }
+    skip_keywords = [
+        # accessories
+        "case", "cover", "charger", "cable", "earphone",
+        "buds", "glass", "protector", "holder", "adapter",
+        "hub", "stand", "power bank", "tempered", "screen",
+        # laptops & others
+        "laptop", "notebook", "macbook", "chromebook",
+        "tablet", "ipad", "watch", "smartwatch", "band",
+        "monitor", "keyboard", "mouse", "router", "modem",
+        "printer", "scanner", "camera", "speaker", "headphone",
+        "headset", "airpods", "processor", "ram", "ssd", "hdd",
+        "graphics", "gpu", "cpu", "motherboard", "cooler",
+        "ups", "charger", "tv", "television",
+    ]    
     try:
         async with aiohttp.ClientSession() as session:
             async with session.get(url, params=params, headers=headers) as resp:
@@ -24,6 +38,9 @@ async def search_pickaboo(query: str) -> list:
                 data = await resp.json(content_type=None)
         results = []
         for item in data.get("items", []):
+            name = item.get("name") or item.get("title") or item.get("text", "")
+            if any(kw in name.lower() for kw in skip_keywords):
+                continue
             price_int = int(float(str(item.get("price", 0)).replace(",", "")))
             in_stock = int(item.get("quantity", 0)) > 0
             results.append({
