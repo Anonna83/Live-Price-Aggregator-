@@ -8,7 +8,7 @@ export default function SignUpPage() {
       {/* হেডার লোগো */}
       <div className="text-center">
         <Link href="/" className="text-xl font-black tracking-tight text-slate-900 inline-flex items-center gap-1">
-          TechPrice <span className="text-teal-600">BD</span>
+          MOBI <span className="text-teal-600">DEALS</span>
         </Link>
         <p className="text-xs text-slate-500 mt-1">Your trusted gateway to tech prices in Bangladesh.</p>
       </div>
@@ -16,7 +16,7 @@ export default function SignUpPage() {
       {/* মূল কার্ড */}
       <div className="max-w-md w-full mx-auto mt-8 bg-white border border-slate-200 rounded-2xl p-8 shadow-sm">
         <div className="text-center mb-6">
-          <h1 className="text-2xl font-black text-slate-900">Join TechPrice BD</h1>
+          <h1 className="text-2xl font-black text-teal-800">Join MOBI DEALS</h1>
           <p className="text-xs text-slate-500 mt-1">Create an account to track prices and set alerts.</p>
         </div>
 

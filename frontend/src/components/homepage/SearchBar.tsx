@@ -84,24 +84,7 @@ export default function SearchBar({
         )}
 
         {/* সাবমিট/সার্চ বাটন - ভেরিয়েন্ট অনুযায়ী স্লিম বা রেগুলার হবে */}
-        <button
-          type="submit"
-          className={`absolute rounded-full bg-brand-primary dark:bg-brand-lightBlue text-white dark:text-brand-darkBg hover:bg-brand-hover dark:hover:bg-brand-blueHover shadow-sm transition-all ${
-            isNavbar ? "right-1 p-1.5 sm:p-2" : "right-2 p-2.5 sm:p-3"
-          }`}
-          aria-label="Submit search"
-        >
-          <svg 
-            xmlns="http://www.w3.org/2000/svg" 
-            fill="none" 
-            viewBox="0 0 24 24" 
-            strokeWidth={2.5} 
-            stroke="currentColor" 
-            className={isNavbar ? "w-3.5 h-3.5" : "w-4 h-4 sm:w-5 h-5"}
-          >
-            <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
-          </svg>
-        </button>
+        
       </div>
     </form>
   );
