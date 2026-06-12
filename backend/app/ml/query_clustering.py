@@ -1,11 +1,13 @@
 import asyncio
 import pandas as pd
+import numpy as np
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.cluster import DBSCAN
 from sklearn.preprocessing import normalize
+from sklearn.metrics.pairwise import cosine_distances
 from kneed import KneeLocator
-import numpy as np
 from fetch_data import fetch_search_logs
+
 
 def cluster_queries(df):
     queries = df["norm_query"].tolist()
@@ -14,11 +16,10 @@ def cluster_queries(df):
     tfidf_matrix = vectorizer.fit_transform(queries)
     tfidf_normalized = normalize(tfidf_matrix)
 
-    distance_matrix = 1 - (tfidf_normalized @ tfidf_normalized.T).toarray()
+    distance_matrix = cosine_distances(tfidf_normalized)
     distance_matrix = np.clip(distance_matrix, 0, 1)
 
-    flat_distances = distance_matrix.flatten()
-    flat_distances_sorted = np.sort(flat_distances)
+    flat_distances_sorted = np.sort(distance_matrix.flatten())
 
     try:
         kneedle = KneeLocator(
@@ -59,9 +60,11 @@ def cluster_queries(df):
     print(rep_df.head(10))
     return rep_df
 
+
 async def main():
     df = await fetch_search_logs()
     cluster_queries(df)
+
 
 if __name__ == "__main__":
     asyncio.run(main())
