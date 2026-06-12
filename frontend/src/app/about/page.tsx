@@ -5,7 +5,7 @@ export default function AboutUsPage() {
       
       <div className="prose dark:prose-invert max-w-none space-y-6 text-slate-600 dark:text-slate-300">
         <p className="text-lg leading-relaxed">
-          <strong>TechPrice BD</strong> is your ultimate destination to track and compare the latest tech prices in Bangladesh. We understand how crucial it is to get accurate and up-to-date pricing for smartphones, laptops, and PC components before making a purchase.
+          <strong>MOBI DEALS</strong> is your ultimate destination to track and compare the latest tech prices in Bangladesh. We understand how crucial it is to get accurate and up-to-date pricing for smartphones, laptops, and PC components before making a purchase.
         </p>
         
         <p className="leading-relaxed">
