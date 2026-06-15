@@ -60,5 +60,33 @@ async def search(request: Request, q: str = Query(..., max_length=150)):
 @router.get("/trending")
 async def trending():
     from app.db.postgresql import get_trending
+    from app.services.cache import get_cached
+
     rows = await get_trending(limit=10)
-    return rows
+
+    result = []
+    for row in rows:
+        query = row["query"]
+
+        product_data = None
+        cached_results = await get_cached(query)
+
+        if cached_results:
+            valid = [r for r in cached_results if r.get("price_bdt", 0) > 0]
+            if valid:
+                lowest = min(valid, key=lambda x: x["price_bdt"])
+                product_data = {
+                    "name": lowest.get("product_title"),
+                    "slug": lowest.get("base_model_slug"),
+                    "price": lowest.get("price_bdt"),
+                    "productUrl": f"/product/{lowest.get('base_model_slug')}" if lowest.get("base_model_slug") else None,
+                    "retailer": lowest.get("retailer_name"),
+                }
+
+        result.append({
+            "query": query,
+            "count": row["count"],
+            "product": product_data
+        })
+
+    return result

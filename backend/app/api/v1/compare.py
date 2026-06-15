@@ -1,6 +1,6 @@
 from fastapi import APIRouter, HTTPException
 from app.services.cache import get_cached
-from app.db.mongo_client import get_phone_specs
+from app.db.mongo_client import get_phone_specs, format_phone_specs_for_frontend
 
 router = APIRouter()
 
@@ -24,12 +24,18 @@ async def compare(m1: str, m2: str):
 
     return {
         "model1": {
-            "specs": specs1,
+            "slug": m1,
+            "title": specs1.get("model") if specs1 else None,
+            "brand": specs1.get("brand") if specs1 else None,
+            "specs": format_phone_specs_for_frontend(specs1) if specs1 else {},
             "lowest_price_bdt": price1,
             "found": specs1 is not None
         },
         "model2": {
-            "specs": specs2,
+            "slug": m2,
+            "title": specs2.get("model") if specs2 else None,
+            "brand": specs2.get("brand") if specs2 else None,
+            "specs": format_phone_specs_for_frontend(specs2) if specs2 else {},
             "lowest_price_bdt": price2,
             "found": specs2 is not None
         }
