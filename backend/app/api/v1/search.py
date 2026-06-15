@@ -7,6 +7,7 @@ from app.services.cache import get_cached, set_cached
 from app.services.search_logger import log_search
 from app.services.fuzzy_matcher import normalize
 from app.api.v1.redirect import register_url
+from app.db.mongo_client import get_phone_specs
 import json, hashlib
 
 limiter = Limiter(key_func=get_remote_address)
@@ -25,6 +26,22 @@ def is_outdated(slug: str) -> bool:
         return False
     slug_lower = slug.lower()
     return any(kw in slug_lower for kw in EXCLUDED_SLUG_KEYWORDS)
+
+
+async def get_image_for_slug(slug: str, image_cache: dict) -> str | None:
+    """
+    base_model_slug দিয়ে MongoDB থেকে image_url বের করো।
+    একই request এর মধ্যে dedup করার জন্য local cache (dict) ব্যবহার করা হয়েছে,
+    যাতে একই slug এর জন্য বারবার MongoDB hit না হয়।
+    """
+    if not slug:
+        return None
+    if slug in image_cache:
+        return image_cache[slug]
+    specs = await get_phone_specs(slug)
+    image_url = specs.get("image_url") if specs else None
+    image_cache[slug] = image_url
+    return image_url
 
 
 def pick_best_product(cached_results: list) -> dict | None:
@@ -65,6 +82,7 @@ def pick_best_product(cached_results: list) -> dict | None:
         "price": best.get("price_bdt"),
         "productUrl": f"/product/{best.get('base_model_slug')}" if best.get("base_model_slug") else None,
         "retailer": best.get("retailer_name"),
+        "image_url": best.get("image_url"),
     }
 
 
@@ -90,6 +108,7 @@ async def search(request: Request, q: str = Query(..., max_length=150)):
     async def live_stream():
         results = await run_all_scrapers(q)
 
+        image_cache: dict = {}
         serialized = []
         for result in results:
             product_id = hashlib.md5(result.product_url.encode()).hexdigest()[:8]
@@ -98,6 +117,10 @@ async def search(request: Request, q: str = Query(..., max_length=150)):
             data = result.model_dump()
             data["scraped_at"] = result.scraped_at.isoformat()
             data["product_id"] = product_id
+
+            # MongoDB থেকে image_url enrich করো (base_model_slug দিয়ে)
+            data["image_url"] = await get_image_for_slug(data.get("base_model_slug"), image_cache)
+
             serialized.append(data)
             yield f"data: {json.dumps(data)}\n\n"
 

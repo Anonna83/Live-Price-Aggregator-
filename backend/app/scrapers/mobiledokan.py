@@ -197,4 +197,3 @@ async def run_mobiledokan_scraper():
 
     print(f"\n✅ Total scraped: {len(all_phones)}")
     return all_phones
-
