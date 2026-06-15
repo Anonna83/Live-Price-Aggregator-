@@ -103,23 +103,15 @@ def format_phone_specs_for_frontend(phone: dict) -> dict:
     if os_info != "N/A":
         battery_formatted += f" ({os_info})"
 
+    # Handle image URL, set to None if not available
+    image_url = phone.get("image_url") or None
+
     return {
         "processor": processor,
         "ram": ram_formatted,
         "storage": storage_formatted,
         "display": phone.get("display", "N/A"),
         "camera": camera_formatted,
-        "battery": battery_formatted
+        "battery": battery_formatted,
+        "image_url": image_url        
     }
-
-async def get_budget_phones(max_price: int, limit: int = 20) -> list:
-    collection = _get_collection()
-    cursor = collection.find(
-        {"launch_price_bdt": {"$lte": max_price, "$gt": 0}}
-    ).sort("launch_price_bdt", 1).limit(limit)
-    
-    results = []
-    async for doc in cursor:
-        doc["_id"] = str(doc["_id"])
-        results.append(doc)
-    return results
