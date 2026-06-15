@@ -1,0 +1,20 @@
+@import "tailwindcss";
+
+/* Tailwind v4-এর জন্য ক্লাস-বেসড ডার্ক মোড ভ্যারিয়েন্ট */
+@variant dark (&:where(.dark, .dark *));
+
+:root {
+  --background: #F8FAFC;
+  --foreground: #0F172A;
+}
+
+.dark {
+  --background: #0B0F19;
+  --foreground: #F8FAFC;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
