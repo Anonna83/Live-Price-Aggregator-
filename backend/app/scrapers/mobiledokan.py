@@ -198,4 +198,5 @@ async def main():
     print(f"\n✅ Total scraped: {len(all_phones)}")
     print("Saved: phone_specs.json")
 
-asyncio.run(main())
+if __name__ == "__main__":
+    asyncio.run(main())
