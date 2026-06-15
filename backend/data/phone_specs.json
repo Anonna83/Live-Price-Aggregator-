@@ -21,6 +21,48 @@
     "image_url": "https://www.mobiledokan.com/media/logo.webp"
   },
   {
+    "slug": "samsung-galaxy-s26-plus",
+    "brand": "Samsung",
+    "model": "Galaxy S26 Plus",
+    "display": "6.7 inches (17.02 cm) Dynamic LTPO AMOLED 2X",
+    "processor": "Exynos 2600",
+    "ram_gb": 12,
+    "storage_options": [
+      256
+    ],
+    "rear_camera": "50 MP, f/1.8, Wide Angle, Primary Camera, 12 MP, f/2.2, Ultra-Wide Angle Camera, 10 MP, f/2.4, Telephoto Camera",
+    "front_camera": "12 MP, f/2.2, Wide Angle, Primary Camera",
+    "battery_mah": 4900,
+    "os": "Android v16",
+    "connectivity": "2G, 3G, 4G, 5G, WiFi, NFC",
+    "dimensions": "158.4 mm x 75.8 mm x 7.3 mm",
+    "weight_grams": 190,
+    "launch_price_bdt": 0,
+    "release_year": 2026,
+    "image_url": "https://www.mobiledokan.com/media/logo.webp"
+  },
+  {
+    "slug": "samsung-galaxy-z-flip7",
+    "brand": "Samsung",
+    "model": "Galaxy Z Flip7",
+    "display": "6.9 inches (17.53 cm) Foldable Dynamic LTPO AMOLED 2X",
+    "processor": "Exynos 2500",
+    "ram_gb": 12,
+    "storage_options": [
+      256
+    ],
+    "rear_camera": "50 MP, f/1.8, Wide Angle, Primary Camera, 12 MP, f/2.2, Ultra-Wide Angle Camera",
+    "front_camera": "10 MP, f/2.2, Wide Angle, Primary Camera",
+    "battery_mah": 4300,
+    "os": "Android v16",
+    "connectivity": "2G, 3G, 4G, 5G, WiFi, NFC",
+    "dimensions": "166.7 mm x 75.2 mm x 6.5 mm",
+    "weight_grams": 188,
+    "launch_price_bdt": 0,
+    "release_year": 2025,
+    "image_url": "https://www.mobiledokan.com/media/logo.webp"
+  },
+  {
     "slug": "huawei-mate-80-pro",
     "brand": "Huawei",
     "model": "Mate 80 Pro",
