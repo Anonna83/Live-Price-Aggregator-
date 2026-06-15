@@ -1,6 +1,6 @@
 # popular phone data in Bangladesh
 
-from db.schemas import create_phone_document
+from app.db.schemas import create_phone_document
 
 phones = [
     create_phone_document(
