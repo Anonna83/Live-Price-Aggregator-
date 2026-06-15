@@ -11,7 +11,8 @@ from .sourceofproduct import search_sourceofproduct
 from .giznext import search_giznext
 from .phonebd import search_phonebd
 from .shopz import search_shopz
-# from .mobiledokan import search
+
+from .mobiledokan import run_mobiledokan_scraper
 
 __all__ = [
     "search_startech",
@@ -27,5 +28,5 @@ __all__ = [
     "search_giznext",
     "search_phonebd",
     "search_shopz",
-    "search_mobiledokan"
+    "run_mobiledokan_scraper",
 ]

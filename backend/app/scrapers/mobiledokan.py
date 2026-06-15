@@ -169,7 +169,7 @@ async def get_phone_specs(session: aiohttp.ClientSession, url: str) -> dict:
     return result if result["brand"] != "N/A" else {}
 
 
-async def main():
+async def run_mobiledokan_scraper():
     all_phones = []
 
     async with aiohttp.ClientSession() as session:
@@ -196,7 +196,4 @@ async def main():
         json.dump(all_phones, f, indent=2, ensure_ascii=False)
 
     print(f"\n✅ Total scraped: {len(all_phones)}")
-    print("Saved: phone_specs.json")
-
-if __name__ == "__main__":
-    asyncio.run(main())
+    return all_phones
