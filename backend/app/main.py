@@ -8,6 +8,8 @@ from app.api.v1 import search, admin, redirect, compare
 from app.core.config import settings
 from app.db.mongo_client import connect as mongo_connect, disconnect as mongo_disconnect
 from app.db.postgresql import connect as pg_connect, disconnect as pg_disconnect
+from app.api.v1 import phones
+from app.api.v1 import clicks
 
 limiter = Limiter(key_func=get_remote_address)
 
@@ -36,6 +38,8 @@ app.include_router(search.router, prefix="/api/v1")
 app.include_router(admin.router, prefix="/api/v1/admin")
 app.include_router(redirect.router, prefix="/api/v1/redirect")
 app.include_router(compare.router, prefix="/api/v1")
+app.include_router(phones.router, prefix="/api/v1")
+app.include_router(clicks.router, prefix="/api/v1")
 
 @app.get("/health")
 async def health():

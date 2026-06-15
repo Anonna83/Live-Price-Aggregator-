@@ -1,5 +1,5 @@
-from fastapi import APIRouter, HTTPException
-from app.db.mongo_client import get_phone_specs, format_phone_specs_for_frontend
+from fastapi import APIRouter, HTTPException, Query
+from app.db.mongo_client import get_phone_specs, format_phone_specs_for_frontend, get_budget_phones
 from app.services.cache import get_cached
 from app.db.postgresql import get_trending
 
@@ -135,6 +135,16 @@ async def get_popular():
         })
 
     return result
+
+
+@router.get("/phones/budget")
+async def get_budget_phones_endpoint(
+    max: int = Query(..., gt=0, description="Maximum price in BDT"),
+    limit: int = Query(20, gt=0, le=100)
+):
+    """MongoDB থেকে launch_price_bdt <= max এমন phones বের করো"""
+    phones = await get_budget_phones(max_price=max, limit=limit)
+    return {"max_price": max, "count": len(phones), "phones": phones}
 
 
 @router.get("/phones/{slug}")

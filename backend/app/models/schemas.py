@@ -7,8 +7,9 @@ class ProductResult(BaseModel):
     retailer_logo: str
     product_title: str
     price_bdt: int
-    availability: str  # "in_stock" | "out_of_stock" | "unknown"
+    availability: str
     product_url: str
     match_score: float
     scraped_at: datetime
     base_model_slug: Optional[str] = None
+    image_url: Optional[str] = None  

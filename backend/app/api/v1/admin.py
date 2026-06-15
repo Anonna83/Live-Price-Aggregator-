@@ -128,6 +128,13 @@ class MLTrendingItem(BaseModel):
     cluster_size: Optional[int] = None
     result_count: Optional[int] = None
     anomaly_score: Optional[float] = None
+    intent: Optional[str] = None
+    quality_label: Optional[str] = None
+    velocity: Optional[float] = None
+    is_regret: Optional[bool] = None
+    is_dead: Optional[bool] = None
+    quality_score: Optional[float] = None
+    dead_severity: Optional[str] = None
 
 
 ml_trending_store: list[MLTrendingItem] = []

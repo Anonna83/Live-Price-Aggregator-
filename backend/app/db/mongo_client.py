@@ -1,12 +1,8 @@
 import os
 from motor.motor_asyncio import AsyncIOMotorClient
 from dotenv import load_dotenv
-
 load_dotenv()
-
 _client = None
-
-
 async def connect():
     global _client
     url = os.getenv("MONGODB_URL", "mongodb://localhost:27017")
@@ -16,30 +12,22 @@ async def connect():
     collection = _client[db_name]["phone_specs"]
     await collection.create_index("slug", unique=True)
     print("Slug index created")
-
-
 async def disconnect():
     global _client
     if _client:
         _client.close()
         print("MongoDB disconnected")
-
-
 def _get_collection():
     if _client is None:
         raise RuntimeError("Call connect() first.")
     db_name = os.getenv("MONGODB_DB_NAME", "bd_tech_aggregator")
     return _client[db_name]["phone_specs"]
-
-
 async def get_by_slug(slug: str):
     collection = _get_collection()
     result = await collection.find_one({"slug": slug})
     if result:
         result["_id"] = str(result["_id"])
     return result
-
-
 async def search_by_name(query: str, limit: int = 10):
     collection = _get_collection()
     cursor = collection.find(
@@ -53,38 +41,27 @@ async def search_by_name(query: str, limit: int = 10):
         doc["_id"] = str(doc["_id"])
         results.append(doc)
     return results
-
-
 async def insert_phone(phone_doc: dict):
     collection = _get_collection()
     result = await collection.insert_one(phone_doc)
     return str(result.inserted_id)
-
-
 async def insert_many_phones(phone_docs: list):
     collection = _get_collection()
     result = await collection.insert_many(phone_docs)
     return len(result.inserted_ids)
-
-
 async def get_phone_specs(slug: str) -> dict | None:
     return await get_by_slug(slug)
-
 def format_phone_specs_for_frontend(phone: dict) -> dict:
     if not phone:
         return {}
-
     processor = phone.get("processor")
     os_info = phone.get("os")
-
     if not processor or processor == "N/A":
         processor = "Specification Not Available"
     if not os_info or os_info == "N/A":
         os_info = "N/A"
-
     ram_gb = phone.get("ram_gb")
     ram_formatted = f"{ram_gb}GB" if ram_gb else "N/A"
-
     storage_options = phone.get("storage_options", [])
     if storage_options and isinstance(storage_options, list):
         storage_formatted = " / ".join([
@@ -93,19 +70,15 @@ def format_phone_specs_for_frontend(phone: dict) -> dict:
         ])
     else:
         storage_formatted = "N/A"
-
     rear_cam = phone.get("rear_camera", "N/A")
     front_cam = phone.get("front_camera", "N/A")
     camera_formatted = f"Main: {rear_cam} | Selfie: {front_cam}"
-
     battery_mah = phone.get("battery_mah")
     battery_formatted = f"{battery_mah} mAh" if battery_mah else "N/A"
     if os_info != "N/A":
         battery_formatted += f" ({os_info})"
-
-    # Handle image URL, set to None if not available
+    # image_url — empty string হলে None দাও
     image_url = phone.get("image_url") or None
-
     return {
         "processor": processor,
         "ram": ram_formatted,
@@ -113,5 +86,24 @@ def format_phone_specs_for_frontend(phone: dict) -> dict:
         "display": phone.get("display", "N/A"),
         "camera": camera_formatted,
         "battery": battery_formatted,
-        "image_url": image_url        
+        "image_url": image_url        # ✅ নতুন field
     }
+
+
+async def get_budget_phones(max_price: int, limit: int = 20) -> list:
+    """launch_price_bdt <= max_price এমন phones, price অনুযায়ী ascending sorted"""
+    collection = _get_collection()
+    cursor = collection.find(
+        {"launch_price_bdt": {"$gt": 0, "$lte": max_price}}
+    ).sort("launch_price_bdt", 1).limit(limit)
+
+    results = []
+    async for doc in cursor:
+        results.append({
+            "slug": doc.get("slug"),
+            "brand": doc.get("brand"),
+            "model": doc.get("model"),
+            "image_url": doc.get("image_url"),
+            "launch_price_bdt": doc.get("launch_price_bdt"),
+        })
+    return results

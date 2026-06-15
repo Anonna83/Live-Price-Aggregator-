@@ -1,26 +1,21 @@
 from fastapi import APIRouter, HTTPException, Query
 from typing import Optional
-from app.services.cache import get_cached
 from app.db.mongo_client import get_phone_specs, format_phone_specs_for_frontend
+from app.api.v1.phones import fetch_prices_with_fallback
 
 router = APIRouter()
 
-async def get_lowest_price(slug: str) -> int | None:
-    cached = await get_cached(slug.replace("-", " "))
-    if cached:
-        prices = [item["price_bdt"] for item in cached if item["price_bdt"] > 0]
-        return min(prices) if prices else None
-    return None
-
 async def build_model_result(slug: str, key: str):
     specs = await get_phone_specs(slug)
-    price = await get_lowest_price(slug)
+    prices = await fetch_prices_with_fallback(slug, specs) if specs else []
+    lowest = prices[0]["price"] if prices else None
+
     return key, {
         "slug": slug,
         "title": specs.get("model") if specs else None,
         "brand": specs.get("brand") if specs else None,
         "specs": format_phone_specs_for_frontend(specs) if specs else {},
-        "lowest_price_bdt": price,
+        "lowest_price_bdt": lowest,
         "found": specs is not None
     }
 
