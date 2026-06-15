@@ -12,6 +12,62 @@ import json, hashlib
 limiter = Limiter(key_func=get_remote_address)
 router = APIRouter()
 
+# পুরনো/irrelevant model গুলো বাদ দেওয়ার জন্য
+EXCLUDED_SLUG_KEYWORDS = [
+    "3g", "3gs", "iphone-4", "iphone-5", "iphone-6", "iphone-7", "iphone-8",
+    "iphone-x-", "iphone-xr", "iphone-xs", "iphone-se-1", "iphone-se-2",
+    "galaxy-s5", "galaxy-s6", "galaxy-s7", "galaxy-s8", "galaxy-s9",
+    "nokia", "symbian"
+]
+
+def is_outdated(slug: str) -> bool:
+    if not slug:
+        return False
+    slug_lower = slug.lower()
+    return any(kw in slug_lower for kw in EXCLUDED_SLUG_KEYWORDS)
+
+
+def pick_best_product(cached_results: list) -> dict | None:
+    """
+    Trending এর জন্য সবচেয়ে relevant product বেছে নাও।
+    Priority: in_stock > match_score বেশি > পুরনো model বাদ > মাঝামাঝি দাম
+    """
+    valid = [
+        r for r in cached_results
+        if r.get("price_bdt", 0) > 0
+        and not is_outdated(r.get("base_model_slug", ""))
+    ]
+
+    if not valid:
+        # সব outdated হলে অন্তত in_stock টা দাও
+        valid = [r for r in cached_results if r.get("price_bdt", 0) > 0]
+
+    if not valid:
+        return None
+
+    # in_stock কে priority দাও
+    in_stock = [r for r in valid if r.get("availability") == "in_stock"]
+    pool = in_stock if in_stock else valid
+
+    # match_score দিয়ে sort করো, তারপর মাঝামাঝি দামেরটা নাও
+    pool_sorted = sorted(pool, key=lambda x: x.get("match_score", 0), reverse=True)
+
+    # top match_score গুলোর মধ্যে median price এর কাছের টা নাও
+    top_matches = pool_sorted[:10]
+    prices = sorted([r["price_bdt"] for r in top_matches])
+    median_price = prices[len(prices) // 2]
+
+    best = min(top_matches, key=lambda x: abs(x["price_bdt"] - median_price))
+
+    return {
+        "name": best.get("product_title"),
+        "slug": best.get("base_model_slug"),
+        "price": best.get("price_bdt"),
+        "productUrl": f"/product/{best.get('base_model_slug')}" if best.get("base_model_slug") else None,
+        "retailer": best.get("retailer_name"),
+    }
+
+
 @router.get("/search")
 @limiter.limit("10/minute")
 async def search(request: Request, q: str = Query(..., max_length=150)):
@@ -60,5 +116,19 @@ async def search(request: Request, q: str = Query(..., max_length=150)):
 @router.get("/trending")
 async def trending():
     from app.db.postgresql import get_trending
+
     rows = await get_trending(limit=10)
-    return rows
+
+    result = []
+    for row in rows:
+        query = row["query"]
+        cached_results = await get_cached(query)
+        product_data = pick_best_product(cached_results) if cached_results else None
+
+        result.append({
+            "query": query,
+            "count": row["count"],
+            "product": product_data
+        })
+
+    return result
