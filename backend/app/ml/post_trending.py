@@ -33,11 +33,13 @@ def build_payload(cluster_df, spike_df):
             anomaly_score = sanitize(spike_match.iloc[0]["anomaly_score"])
             current_count = int(spike_match.iloc[0]["current_count"])
             baseline_mean = float(spike_match.iloc[0]["baseline_mean"])
+            z_score = sanitize(spike_match.iloc[0]["z_score"])
         else:
             is_spike = False
             anomaly_score = None
             current_count = 0
             baseline_mean = 0.0
+            z_score = None
 
         trending.append({
             "query": query,
@@ -46,6 +48,7 @@ def build_payload(cluster_df, spike_df):
             "result_count": int(row["result_count"]),
             "current_count": current_count,
             "baseline_mean": baseline_mean,
+            "z_score": z_score,
             "is_spike": is_spike,
             "anomaly_score": anomaly_score
         })

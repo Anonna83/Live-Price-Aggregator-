@@ -3,7 +3,6 @@ import concurrent.futures
 from app.models.schemas import ProductResult
 from app.services.fuzzy_matcher import filter_results
 from datetime import datetime, timezone
-
 from app.scrapers.startech import search_startech
 from app.scrapers.dazzle import search_dazzle
 from app.scrapers.pickaboo import search_pickaboo
@@ -36,6 +35,18 @@ SCRAPER_FUNCTIONS = [
 
 PLAYWRIGHT_SCRAPERS = {search_rio, search_techland}
 
+# --- Scraper status tracking ---
+SCRAPER_STATUS = {
+    fn.__name__: {
+        "enabled": True,
+        "last_run": None,
+        "last_status": None,  # "success" / "error"
+        "last_result_count": 0,
+    }
+    for fn in SCRAPER_FUNCTIONS
+}
+
+
 def _to_product_result(raw: dict) -> ProductResult:
     return ProductResult(
         retailer_name=raw.get("retailer", ""),
@@ -48,10 +59,13 @@ def _to_product_result(raw: dict) -> ProductResult:
         scraped_at=datetime.now(timezone.utc)
     )
 
+
 def _run_in_thread(fn, query: str) -> list:
     return asyncio.run(fn(query))
 
+
 async def _safe_run(fn, query: str) -> list:
+    name = fn.__name__
     try:
         if fn in PLAYWRIGHT_SCRAPERS:
             loop = asyncio.get_event_loop()
@@ -59,13 +73,28 @@ async def _safe_run(fn, query: str) -> list:
                 results = await loop.run_in_executor(pool, _run_in_thread, fn, query)
         else:
             results = await fn(query)
-        return [_to_product_result(r) for r in results]
+
+        product_results = [_to_product_result(r) for r in results]
+
+        SCRAPER_STATUS[name]["last_run"] = datetime.now(timezone.utc).isoformat()
+        SCRAPER_STATUS[name]["last_status"] = "success"
+        SCRAPER_STATUS[name]["last_result_count"] = len(product_results)
+
+        return product_results
     except Exception as e:
-        print(f"[Scraper] {fn.__name__} failed: {e}")
+        print(f"[Scraper] {name} failed: {e}")
+        SCRAPER_STATUS[name]["last_run"] = datetime.now(timezone.utc).isoformat()
+        SCRAPER_STATUS[name]["last_status"] = "error"
+        SCRAPER_STATUS[name]["last_result_count"] = 0
         return []
 
+
 async def run_all_scrapers(query: str) -> list[ProductResult]:
-    tasks = [_safe_run(fn, query) for fn in SCRAPER_FUNCTIONS]
+    active_scrapers = [
+        fn for fn in SCRAPER_FUNCTIONS if SCRAPER_STATUS[fn.__name__]["enabled"]
+    ]
+
+    tasks = [_safe_run(fn, query) for fn in active_scrapers]
     results = await asyncio.gather(*tasks)
 
     all_results = []

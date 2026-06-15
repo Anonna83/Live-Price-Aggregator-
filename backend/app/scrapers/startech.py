@@ -12,9 +12,18 @@ async def search_startech(query: str) -> list:
         "Referer": "https://www.startech.com.bd/",
     }
     skip_keywords = [
-        "adapter", "cable", "charger", "case", "cover",
-        "earphone", "buds", "glass", "protector", "hub",
-        "stand", "holder", "mouse", "keyboard"
+        # accessories
+        "case", "cover", "charger", "cable", "earphone",
+        "buds", "glass", "protector", "holder", "adapter",
+        "hub", "stand", "power bank", "tempered", "screen",
+        # laptops & others
+        "laptop", "notebook", "macbook", "chromebook",
+        "tablet", "ipad", "watch", "smartwatch", "band",
+        "monitor", "keyboard", "mouse", "router", "modem",
+        "printer", "scanner", "camera", "speaker", "headphone",
+        "headset", "airpods", "processor", "ram", "ssd", "hdd",
+        "graphics", "gpu", "cpu", "motherboard", "cooler",
+        "ups", "charger", "tv", "television",
     ]
     try:
         async with aiohttp.ClientSession() as session:
@@ -30,12 +39,26 @@ async def search_startech(query: str) -> list:
             name = item.get("label", "")
             if any(kw in name.lower() for kw in skip_keywords):
                 continue
-            raw_price = item.get("special") or item.get("price", "0")
-            price_int = int(re.sub(r"[^\d]", "", raw_price) or 0)
+            # raw_price = item.get("special") or item.get("price", "0")
+            # price_int = int(re.sub(r"[^\d]", "", raw_price) or 0)
+            # results.append({
+            #     "retailer": "StarTech",
+            #     "name": name,
+            #     "price": price_int,
+            #     "url": item.get("href", ""),
+            #     "in_stock": True,
+            # })
+            raw_regular = item.get("price", "0")
+            raw_sale = item.get("special") or item.get("price", "0")
+
+            regular_price = int(re.sub(r"[^\d]", "", raw_regular) or 0)
+            price_int = int(re.sub(r"[^\d]", "", raw_sale) or 0)
+
             results.append({
                 "retailer": "StarTech",
                 "name": name,
                 "price": price_int,
+                "regular_price": regular_price if regular_price != price_int else None,
                 "url": item.get("href", ""),
                 "in_stock": True,
             })
