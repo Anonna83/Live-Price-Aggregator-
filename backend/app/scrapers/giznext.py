@@ -57,6 +57,7 @@ async def search_giznext(query: str) -> list:
                 "price": price_int,
                 "url": f"https://giznext.com{item.get('url', '')}",
                 "in_stock": item.get("in_stock") == "1",
+                "regular_price": None,
             })
 
         return results

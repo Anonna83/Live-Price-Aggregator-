@@ -101,6 +101,7 @@ async def search_rio(query: str) -> list:
             "price": price_int,
             "url": url,
             "in_stock": True,
+            "regular_price": None,
         })
 
     return results

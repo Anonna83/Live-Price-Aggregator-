@@ -69,6 +69,7 @@ async def search_rmti(query: str) -> list:
                 "price": price_int,
                 "url": item.get("link", ""),
                 "in_stock": in_stock,
+                "regular_price": None,
             })
 
         return results

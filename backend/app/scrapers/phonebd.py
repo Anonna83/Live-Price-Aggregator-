@@ -53,6 +53,7 @@ async def search_phonebd(query: str) -> list:
                 "price": price_int,
                 "url": item.get("url", ""),
                 "in_stock": True,
+                "regular_price": None,
             })
 
         return results

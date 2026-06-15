@@ -60,6 +60,7 @@ async def search_applegadgets(query: str) -> list:
                 "price": price_int,
                 "url": f"https://www.applegadgetsbd.com/product/{slug}",
                 "in_stock": in_stock,
+                "regular_price": None,
             })
 
         return results

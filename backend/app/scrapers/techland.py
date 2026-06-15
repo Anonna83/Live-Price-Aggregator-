@@ -86,10 +86,27 @@ async def search_techland(query: str) -> list:
         if stock_tag:
             in_stock = "out" not in stock_tag.text.lower()
 
+        # results.append({
+        #     "retailer": "TechLand",
+        #     "name": name,
+        #     "price": price_int,
+        #     "url": url,
+        #     "in_stock": in_stock,
+        # })
+        regular_price = None
+        strike_tag = item.select_one("span.line-through, span.text-gray-400")
+        if strike_tag:
+            raw_strike = re.sub(r"[^\d]", "", strike_tag.text)
+            try:
+                regular_price = int(raw_strike) if raw_strike else None
+            except ValueError:
+                regular_price = None
+
         results.append({
             "retailer": "TechLand",
             "name": name,
             "price": price_int,
+            "regular_price": regular_price,
             "url": url,
             "in_stock": in_stock,
         })
