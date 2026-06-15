@@ -111,3 +111,15 @@ def format_phone_specs_for_frontend(phone: dict) -> dict:
         "camera": camera_formatted,
         "battery": battery_formatted
     }
+
+async def get_budget_phones(max_price: int, limit: int = 20) -> list:
+    collection = _get_collection()
+    cursor = collection.find(
+        {"launch_price_bdt": {"$lte": max_price, "$gt": 0}}
+    ).sort("launch_price_bdt", 1).limit(limit)
+    
+    results = []
+    async for doc in cursor:
+        doc["_id"] = str(doc["_id"])
+        results.append(doc)
+    return results
