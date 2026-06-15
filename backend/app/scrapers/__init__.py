@@ -11,6 +11,7 @@ from .sourceofproduct import search_sourceofproduct
 from .giznext import search_giznext
 from .phonebd import search_phonebd
 from .shopz import search_shopz
+from .mobiledokan import search
 
 __all__ = [
     "search_startech",

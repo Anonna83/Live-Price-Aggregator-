@@ -55,6 +55,7 @@ async def search_shopz(query: str) -> list:
                 "price": price_int,
                 "url": f"https://www.shopz.com.bd/product/{slug}",
                 "in_stock": True,
+                "regular_price": None,
             })
 
         return results

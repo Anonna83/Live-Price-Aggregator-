@@ -36,12 +36,30 @@ async def search_sumash(query: str) -> list:
             name = item.get("name", "")
             if any(kw in name.lower() for kw in skip_keywords):
                 continue
-            price = item.get("discount_price") or item.get("price", 0)
-            price_int = int(float(str(price).replace(",", "")))
+            # price = item.get("discount_price") or item.get("price", 0)
+            # price_int = int(float(str(price).replace(",", "")))
+            # results.append({
+            #     "retailer": "Sumash Tech",
+            #     "name": name,
+            #     "price": price_int,
+            #     "url": f"https://sumashtech.com/product/{item.get('slug', '')}",
+            #     "in_stock": item.get("status") == 1,
+            # })
+            regular = item.get("price", 0)
+            sale = item.get("discount_price") or regular
+
+            try:
+                price_int = int(float(str(sale).replace(",", "")))
+                regular_price = int(float(str(regular).replace(",", "")))
+            except:
+                price_int = 0
+                regular_price = 0
+
             results.append({
                 "retailer": "Sumash Tech",
                 "name": name,
                 "price": price_int,
+                "regular_price": regular_price if regular_price > price_int else None,
                 "url": f"https://sumashtech.com/product/{item.get('slug', '')}",
                 "in_stock": item.get("status") == 1,
             })
