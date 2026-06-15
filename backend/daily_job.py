@@ -71,6 +71,7 @@ async def run_daily_job():
             total_clicks,
             json.dumps(top_queries)
         )
+        
 
         print(f"✅ daily_summary updated!")
         print(f"   📅 Date: {date.today()}")

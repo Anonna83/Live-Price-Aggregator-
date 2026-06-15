@@ -12,9 +12,18 @@ async def search_shopz(query: str) -> list:
     }
 
     skip_keywords = [
-        "case", "cover", "charger", "cable", "earphone", "buds",
-        "glass", "protector", "holder", "adapter", "power bank",
-        "pitaka", "baseus", "esr", "momax", "spigen", "camera"
+        # accessories
+        "case", "cover", "charger", "cable", "earphone",
+        "buds", "glass", "protector", "holder", "adapter",
+        "hub", "stand", "power bank", "tempered", "screen",
+        # laptops & others
+        "laptop", "notebook", "macbook", "chromebook",
+        "tablet", "ipad", "watch", "smartwatch", "band",
+        "monitor", "keyboard", "mouse", "router", "modem",
+        "printer", "scanner", "camera", "speaker", "headphone",
+        "headset", "airpods", "processor", "ram", "ssd", "hdd",
+        "graphics", "gpu", "cpu", "motherboard", "cooler",
+        "ups", "charger", "tv", "television",
     ]
 
     try:
@@ -46,6 +55,7 @@ async def search_shopz(query: str) -> list:
                 "price": price_int,
                 "url": f"https://www.shopz.com.bd/product/{slug}",
                 "in_stock": True,
+                "regular_price": None,
             })
 
         return results
