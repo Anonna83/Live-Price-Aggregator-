@@ -36,7 +36,7 @@ function SearchResultsContent() {
       // API_BASE_URL না থাকলে ডিফল্ট পাইথন পোর্ট ৮০০০ ব্যাকআপ হিসেবে কাজ করবে
       const baseUrl = API_BASE_URL || "http://localhost:8000";
       const url = `${baseUrl}/api/v1/search?q=${encodeURIComponent(query)}`;
-
+      
       try {
         const response = await fetch(url, {
           signal: controller.signal,
@@ -50,7 +50,6 @@ function SearchResultsContent() {
         if (!response.ok) {
           throw new Error(`Server responded with status: ${response.status}`);
         }
-
         const reader = response.body?.getReader();
         if (!reader) {
           throw new Error("Readable stream is not supported or empty.");
@@ -75,7 +74,7 @@ function SearchResultsContent() {
               const dataStr = trimmedLine.slice(6);
               try {
                 const rawData = JSON.parse(dataStr);
-
+console.log("rawdata:",rawData);
                 // ১. ব্যাকএন্ডের শেষ মেসেজ হ্যান্ডেলিং
                 if (rawData.event === "done" || rawData.type === "done") {
                   setIsCompleted(true);
