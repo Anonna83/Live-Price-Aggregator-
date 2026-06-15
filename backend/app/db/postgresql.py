@@ -104,7 +104,9 @@ async def log_search(
 async def log_click(
     norm_query: str,
     retailer: str,
-    ip_hash: str          
+    ip_hash: str,
+    slug: str = None,
+    source: str = "search"
 ) -> None:
     if _pool is None:
         return
@@ -112,9 +114,9 @@ async def log_click(
     async with _pool.acquire() as conn:
         await conn.execute("""
             INSERT INTO click_logs
-                (norm_query, retailer, ip_hash)
-            VALUES ($1, $2, $3)
-        """, norm_query, retailer, ip_hash)
+                (norm_query, retailer, ip_hash, slug, source)
+            VALUES ($1, $2, $3, $4, $5)
+        """, norm_query, retailer, ip_hash, slug, source)
 
 
 # ── Read Functions ────────────────────────────
