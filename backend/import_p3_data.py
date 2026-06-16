@@ -7,7 +7,7 @@ async def main():
     await connect()
     collection = _get_collection()
 
-    with open("phone_specs.json", "r", encoding="utf-8") as f:
+    with open(r"C:\Users\yoga\Desktop\Live-Price-Aggregator-\backend\data\phone_specs.json", "r", encoding="utf-8") as f:
         phones = json.load(f)
 
     print(f"📊 Total in JSON: {len(phones)}")

@@ -1,38 +1,53 @@
 import React from "react";
+import Link from "next/link";
 
 export default function Footer() {
   return (
-    <footer className="bg-white dark:bg-[#0F172A] border-t border-slate-200 dark:border-slate-800 py-8 transition-colors duration-200 mt-auto">
+    <footer className="bg-[#0b0f19] text-slate-400 border-t border-slate-800/60 py-8 transition-colors duration-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row justify-between items-center gap-6">
-          
-          {/* বামদিকের কপিরাইট এবং ডেসক্রিপশন */}
-          <div className="text-center md:text-left space-y-1">
-            <h4 className="font-black text-slate-900 dark:text-white text-base">
-              TechPrice <span className="text-teal-600 dark:text-teal-400">BD</span>
-            </h4>
-            <p className="text-xs text-slate-500 dark:text-slate-400 max-w-md leading-relaxed">
-              © {new Date().getFullYear()} TechPrice BD. Prices are subject to change. Verified data is fetched daily to ensure accuracy for our Bangladeshi users.
+        
+        {/* টপ সেকশন: লোগো, ডেসক্রিপশন ও কুইক লিংক */}
+        <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 pb-6 border-b border-slate-800/60">
+          <div className="max-w-sm">
+            <Link href="/" className="flex items-center gap-1.5 font-black text-lg tracking-tight text-white mb-1.5">
+              <span className="bg-teal-500 text-slate-900 p-1 rounded-lg text-[10px] flex items-center justify-center w-5 h-5 font-extrabold">
+                ⚡
+              </span>
+              <span>
+                MOBI<span className="text-teal-400">DEAL</span>
+              </span>
+            </Link>
+            <p className="text-[11px] leading-relaxed text-slate-500">
+              Bangladesh's smartest phone price comparison. No ads, no bias — just the best price. Made in Bangladesh ❲🇧🇩❳
             </p>
           </div>
 
-          {/* ডানদিকের পলিসি লিংকসমূহ */}
-          <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-xs font-bold text-slate-500 dark:text-slate-400">
-            <a href="/about" className="hover:text-teal-600 dark:hover:text-teal-400 transition-colors">About Us</a>
-            <a href="/contact" className="hover:text-teal-600 dark:hover:text-teal-400 transition-colors">Contact</a>
-            <a href="/price-disclaimer" className="hover:text-teal-600 dark:hover:text-teal-400 transition-colors">Price Disclaimer</a>
-            <a href="/privacy-policy" className="hover:text-teal-600 dark:hover:text-teal-400 transition-colors">Privacy Policy</a>
-            <a href="/terms-of-service" className="hover:text-teal-600 dark:hover:text-teal-400 transition-colors">Terms of Service</a>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[11px] font-bold">
+            <Link href="/about" className="hover:text-teal-400 transition-colors">About Us</Link>
+            <Link href="/how-it-works" className="hover:text-teal-400 transition-colors">How it works</Link>
+            <Link href="/price-disclaimer" className="hover:text-teal-400 transition-colors">Disclaimer</Link>
+            <Link href="/privacy-policy" className="hover:text-teal-400 transition-colors">Privacy Policy</Link>
+            <Link href="/contact" className="hover:text-teal-400 transition-colors">Contact</Link>
+          </div>
+        </div>
+
+        {/* বটম সেকশন: কপিরাইট, সিকিউরিটি ও আপডেট স্ট্যাটাস */}
+        <div className="flex flex-col sm:flex-row justify-between items-center gap-4 pt-6 text-[10px]">
+          <div className="text-slate-500 font-medium text-center sm:text-left">
+            © {new Date().getFullYear()} MobiDeal. Prices are subject to change. Verified data is fetched daily to ensure accuracy.
           </div>
 
+          <div className="flex items-center gap-4 bg-slate-900/40 px-3 py-1.5 rounded-xl border border-slate-800">
+            <span className="flex items-center gap-1.5 font-bold text-amber-500/90 tracking-wide uppercase">
+              <span className="text-xs">🔒</span> SECURE DATA
+            </span>
+            <span className="w-1 h-1 bg-slate-700 rounded-full"></span>
+            <span className="flex items-center gap-1.5 font-bold text-orange-400/90 tracking-wide uppercase">
+              <span className="text-xs">⚡</span> LAST UPDATE: 2M AGO
+            </span>
+          </div>
         </div>
-
-        {/* সিকিউরিটি ব্যাজ পার্ট */}
-        <div className="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800/60 flex flex-wrap justify-center gap-4 text-[11px] font-bold text-slate-400 uppercase tracking-wider">
-          <span className="flex items-center gap-1">🔒 Secure Data</span>
-          <span>•</span>
-          <span>⚡ Last Update: 2m ago</span>
-        </div>
+        
       </div>
     </footer>
   );
