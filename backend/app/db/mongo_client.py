@@ -3,6 +3,7 @@ import re
 from collections import Counter
 from motor.motor_asyncio import AsyncIOMotorClient
 from dotenv import load_dotenv
+
 load_dotenv()
 _client = None
 
@@ -12,9 +13,14 @@ async def connect():
     db_name = os.getenv("MONGODB_DB_NAME", "bd_tech_aggregator")
     _client = AsyncIOMotorClient(url)
     print(f"MongoDB connected: {db_name}")
+    
     collection = _client[db_name]["phone_specs"]
+    
+    # ইনডেক্সিং: slug এর জন্য ইউনিক এবং ফিল্টারিং এর জন্য কম্পাউন্ড ইনডেক্স
     await collection.create_index("slug", unique=True)
-    print("Slug index created")
+    await collection.create_index([("brand", 1), ("launch_price_bdt", 1)])
+    
+    print("Slug and Brand-Price indexes created")
 
 async def disconnect():
     global _client
@@ -88,7 +94,6 @@ def format_phone_specs_for_frontend(phone: dict) -> dict:
     battery_formatted = f"{battery_mah} mAh" if battery_mah else "N/A"
     if os_info != "N/A":
         battery_formatted += f" ({os_info})"
-    # image_url — empty string হলে None দাও
     image_url = phone.get("image_url") or None
     return {
         "processor": processor,
@@ -97,12 +102,10 @@ def format_phone_specs_for_frontend(phone: dict) -> dict:
         "display": phone.get("display", "N/A"),
         "camera": camera_formatted,
         "battery": battery_formatted,
-        "image_url": image_url        # ✅ নতুন field
+        "image_url": image_url
     }
 
-
 async def get_budget_phones(max_price: int, limit: int = 20) -> list:
-    """launch_price_bdt <= max_price এমন phones, price অনুযায়ী ascending sorted"""
     collection = _get_collection()
     cursor = collection.find(
         {"launch_price_bdt": {"$gt": 0, "$lte": max_price}}
@@ -120,12 +123,6 @@ async def get_budget_phones(max_price: int, limit: int = 20) -> list:
     return results
 
 async def get_brands() -> list:
-    """
-    সব distinct brand, প্রতিটার phone count সহ, alphabetically sorted।
-    Brand name এর casing data এ inconsistent (OPPO/Oppo, itel/Itel ইত্যাদি),
-    তাই case-insensitive group করে সবচেয়ে common casing টা display name
-    হিসেবে দেখানো হচ্ছে, যাতে P1 এর dropdown এ duplicate-looking entry না আসে।
-    """
     collection = _get_collection()
     pipeline = [
         {"$match": {"brand": {"$nin": [None, ""]}}},
@@ -142,13 +139,34 @@ async def get_brands() -> list:
         results.append({"brand": display_name, "count": doc["count"]})
     return results
 
+async def get_products_filtered(brand: str = None, min_price: int = None, max_price: int = None, limit: int = 20, page: int = 1):
+    collection = _get_collection()
+    query = {}
+    
+    if brand:
+        # মাল্টিপল ব্র্যান্ড সাপোর্টের জন্য লজিক
+        brand_list = brand.split(',')
+        if len(brand_list) > 1:
+            query["brand"] = {"$in": brand_list}
+        else:
+            query["brand"] = brand
+        
+    if min_price is not None or max_price is not None:
+        price_query = {}
+        if min_price is not None: price_query["$gte"] = min_price
+        if max_price is not None: price_query["$lte"] = max_price
+        query["launch_price_bdt"] = price_query
+
+    skip = (page - 1) * limit
+    cursor = collection.find(query).sort("launch_price_bdt", 1).skip(skip).limit(limit)
+    
+    results = []
+    async for doc in cursor:
+        doc["_id"] = str(doc["_id"])
+        results.append(doc)
+    return results
 
 async def suggest_phones(query: str, limit: int = 8) -> list:
-    """
-    Lightweight typeahead/autocomplete — price ছাড়া, শুধু name match।
-    Multi-word query (যেমন "redmi 13c") কে token দিয়ে split করে প্রতিটা token
-    brand বা model এ থাকতে হবে (AND across tokens, OR across fields)।
-    """
     tokens = [t for t in query.strip().split() if t]
     if not tokens:
         return []
