@@ -5,49 +5,65 @@ from app.api.v1.phones import fetch_prices_with_fallback
 
 router = APIRouter()
 
-async def build_model_result(slug: str, key: str):
+async def build_model_result(slug: str):
     specs = await get_phone_specs(slug)
     prices = await fetch_prices_with_fallback(slug, specs) if specs else []
     lowest = prices[0]["price"] if prices else None
 
-    return key, {
+    formatted_specs = format_phone_specs_for_frontend(specs) if specs else {}
+
+    # offers list build করা
+    offers = [
+        {
+            "retailer_name": p.get("retailer_name") or p.get("shop_name") or "Unknown",
+            "price_bdt": p.get("price"),
+            "product_url": p.get("url") or p.get("product_url") or "#",
+            "availability": p.get("availability", "in_stock")
+        }
+        for p in prices
+    ] if prices else []
+
+    return {
+        "id": slug,
         "slug": slug,
-        "title": specs.get("model") if specs else None,
+        "product_title": specs.get("model") if specs else slug,
         "brand": specs.get("brand") if specs else None,
-        "specs": format_phone_specs_for_frontend(specs) if specs else {},
+        "image_url": specs.get("image_url") if specs else None,
+        # specs গুলো flat করে দেওয়া হচ্ছে
+        "processor": formatted_specs.get("processor"),
+        "ram": formatted_specs.get("ram"),
+        "storage": formatted_specs.get("storage"),
+        "display": formatted_specs.get("display"),
+        "camera": formatted_specs.get("camera"),
+        "battery": formatted_specs.get("battery"),
         "lowest_price_bdt": lowest,
+        "offers": offers,
         "found": specs is not None
     }
 
 @router.get("/compare")
 async def compare(
-    phones: Optional[str] = Query(None, description="Comma-separated slugs, e.g. ?phones=slug1,slug2"),
-    m1: Optional[str] = Query(None, description="Deprecated: use ?phones instead"),
-    m2: Optional[str] = Query(None, description="Deprecated: use ?phones instead"),
+    phones: Optional[str] = Query(None),
+    m1: Optional[str] = Query(None),
+    m2: Optional[str] = Query(None),
 ):
     if phones:
         slugs = [s.strip() for s in phones.split(",") if s.strip()]
     elif m1 and m2:
         slugs = [m1, m2]
     else:
-        raise HTTPException(
-            status_code=400,
-            detail="Provide ?phones=slug1,slug2 (preferred) or ?m1=...&m2=... (deprecated)"
-        )
+        raise HTTPException(status_code=400, detail="Provide ?phones=slug1,slug2 or ?m1=...&m2=...")
 
     if len(slugs) < 2:
-        raise HTTPException(status_code=400, detail="At least 2 phone slugs required for comparison")
+        raise HTTPException(status_code=400, detail="At least 2 phone slugs required")
 
-    # Currently only 2-way comparison supported
-    slug1, slug2 = slugs[0], slugs[1]
+    result1 = await build_model_result(slugs[0])
+    result2 = await build_model_result(slugs[1])
 
-    _, model1 = await build_model_result(slug1, "model1")
-    _, model2 = await build_model_result(slug2, "model2")
-
-    if not model1["found"] and not model2["found"]:
+    if not result1["found"] and not result2["found"]:
         raise HTTPException(status_code=404, detail="Both models not found")
 
     return {
-        "model1": model1,
-        "model2": model2
+        "product1": result1,
+        "product2": result2
     }

@@ -24,6 +24,19 @@ NOISE_TOKENS = [
     'price', 'buy', 'online', 'shop', 'store', 'dhaka'
 ]
 
+# ── slug generation এর জন্য আলাদা noise list ──
+# এখানে 4g/5g/lte ইচ্ছাকৃতভাবে বাদ দেওয়া হয়নি — MongoDB canonical slug এ
+# network-type একটা real variant (যেমন xiaomi-redmi-note-13-4g), noise না।
+# matching/scoring এর normalize()/NOISE_TOKENS এ হাত দেওয়া হয়নি, সেটা আলাদা concern।
+SLUG_NOISE_TOKENS = [
+    'black', 'white', 'blue', 'silver', 'gold', 'green',
+    'purple', 'pink', 'red', 'orange', 'yellow', 'gray', 'grey',
+    'official', 'bangladesh', 'titanium', 'bd', 'smartphone',
+    'rom', 'ram', 'new', 'latest', 'original',
+    'price', 'buy', 'online', 'shop', 'store', 'dhaka',
+    'in', 'for', 'the', 'with', 'a', 'an', 'of', 'and'
+]
+
 SUB_BRAND_MAP = {
     'redmi' : 'xiaomi',
     'galaxy': 'samsung',
@@ -58,8 +71,38 @@ def normalize(text: str) -> str:
     return ' '.join(words)
 
 def make_slug(title: str) -> str:
-    normalized = normalize(title)
-    return re.sub(r'[^a-z0-9]+', '-', normalized).strip('-')
+    """
+    আগে এখানে normalize() রিইউজ করা হতো, যেটা SUB_BRAND_MAP দিয়ে "redmi"কে
+    "xiaomi" দিয়ে replace করে দিতো — ফলে slug হতো "xiaomi-13c", কিন্তু MongoDB
+    এর canonical slug "xiaomi-redmi-13c" (sub-brand নাম রাখা থাকে)। এই mismatch
+    এর কারণে compare/search কখনো price বা image মেলাতে পারতো না।
+
+    এখন বদলে sub-brand কে replace না করে parent brand টা prefix হিসেবে যোগ
+    করা হচ্ছে (না থাকলে) — এতে slug সবসময় canonical pattern এর সাথে মেলে,
+    title তে "Xiaomi" লেখা থাকুক বা না থাকুক।
+    """
+    text = title.lower()
+    text = re.sub(r'\d+\s*gb|\d+\s*tb', ' ', text)
+    text = re.sub(r'[^\w\s]', ' ', text)
+    text = re.sub(r'\s+', ' ', text)
+    words = text.strip().split()
+
+    for sub, parent in SUB_BRAND_MAP.items():
+        if sub in words and parent not in words:
+            words.insert(0, parent)
+            break
+
+    seen = set()
+    deduped = []
+    for w in words:
+        if w not in seen:
+            deduped.append(w)
+            seen.add(w)
+    words = deduped
+
+    words = [w for w in words if w not in SLUG_NOISE_TOKENS]
+    slug_text = ' '.join(words)
+    return re.sub(r'[^a-z0-9]+', '-', slug_text).strip('-')
 
 def extract_model_numbers(text: str) -> set:
     return set(re.findall(r'\b[a-z]?\d+[a-z]?\b', text.lower()))
