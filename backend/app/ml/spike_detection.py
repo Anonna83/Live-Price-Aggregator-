@@ -30,6 +30,14 @@ def detect_spikes(df):
         else:
             z_score = None
 
+        if len(counts) >= 2:
+            prev_count = int(counts[-2])
+            velocity = round(
+                (counts[-1] - prev_count) / (prev_count + 1e-9) * 100, 2
+            )
+        else:
+            velocity = 0.0
+
         if len(counts) < 3:
             if len(counts) >= 2:
                 pct_change = (counts[-1] - counts[-2]) / (counts[-2] + 1e-9) * 100
@@ -45,6 +53,7 @@ def detect_spikes(df):
                 "current_count": current_count,
                 "baseline_mean": baseline_mean,
                 "z_score": z_score,
+                "velocity": velocity,
                 "is_spike": bool(is_spike),
                 "anomaly_score": anomaly_score,
                 "method": "percentage_change"
@@ -67,6 +76,7 @@ def detect_spikes(df):
             "current_count": current_count,
             "baseline_mean": baseline_mean,
             "z_score": z_score,
+            "velocity": velocity,
             "is_spike": is_spike,
             "anomaly_score": round(latest_score, 4),
             "method": "isolation_forest"

@@ -11,6 +11,7 @@ venv/
 env/
 ENV/
 backend/scratch/
+backend/test/
 .env/
 
 # Testing & Coverage reports (Apnar testing execution caches)
@@ -88,3 +89,4 @@ test-results/
 *.joblib
 models/
 ml_cache/
+backend/test_mongo.py
