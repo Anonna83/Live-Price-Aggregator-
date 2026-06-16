@@ -2,6 +2,7 @@ import asyncio
 import aiohttp
 import json
 import re
+import os
 from bs4 import BeautifulSoup
 
 HEADERS = {
@@ -100,8 +101,16 @@ async def get_phone_specs(session: aiohttp.ClientSession, url: str) -> dict:
             break
 
     # image
-    img_tag = soup.select_one("img.product-img, img[src*='mobiledokan']")
-    image_url = img_tag.get("src") or img_tag.get("data-src", "") if img_tag else ""
+    img_tag = soup.select_one(".featured-img-container .swiper-slide-active img")
+    
+    # Fallback to any image in the featured container if swiper hasn't initialized
+    if not img_tag:
+        img_tag = soup.select_one(".featured-img-container img")
+        
+    image_url = ""
+    if img_tag:
+        # Check data-src (for lazy loading) then src
+        image_url = img_tag.get("data-src") or img_tag.get("src") or ""
 
     slug = url.rstrip("/").split("/")[-1]
 
@@ -192,9 +201,18 @@ async def run_mobiledokan_scraper():
             await asyncio.sleep(0.3)  # rate limiting
 
     # JSON save করো
-    with open("phone_specs.json", "w", encoding="utf-8") as f:
+    output_dir = "backend/data"
+    file_path = os.path.join(output_dir, "phone_specs.json")
+
+    # Create the directory if it doesn't exist
+    if not os.path.exists(output_dir):
+        os.makedirs(output_dir)
+
+    # JSON save
+    with open(file_path, "w", encoding="utf-8") as f:
         json.dump(all_phones, f, indent=2, ensure_ascii=False)
 
     print(f"\n✅ Total scraped: {len(all_phones)}")
+    print(f"📂 Data saved to: {file_path}")
     return all_phones
 
