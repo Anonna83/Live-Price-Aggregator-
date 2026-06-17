@@ -1,6 +1,6 @@
 from fastapi import APIRouter, HTTPException, Query
 from typing import Optional
-from app.db.mongo_client import get_phone_specs, format_phone_specs_for_frontend
+from app.db.mongo_client import get_phone_specs, format_phone_specs_for_frontend, get_effective_price
 from app.api.v1.phones import fetch_prices_with_fallback
 
 router = APIRouter()
@@ -9,6 +9,10 @@ async def build_model_result(slug: str):
     specs = await get_phone_specs(slug)
     prices = await fetch_prices_with_fallback(slug, specs) if specs else []
     lowest = prices[0]["price"] if prices else None
+
+    # retailer live prices খালি থাকলে specs এর last_known_price/launch_price_bdt এ fallback
+    if lowest is None and specs:
+        lowest = get_effective_price(specs)
 
     formatted_specs = format_phone_specs_for_frontend(specs) if specs else {}
 

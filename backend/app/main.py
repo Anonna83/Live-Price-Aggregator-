@@ -6,13 +6,13 @@ from fastapi.middleware.cors import CORSMiddleware
 from slowapi import Limiter
 from slowapi.util import get_remote_address
 from slowapi.errors import RateLimitExceeded
-from app.api.v1 import search, admin, redirect, compare
 from app.core.config import settings
 from app.db.mongo_client import connect as mongo_connect, disconnect as mongo_disconnect
 from app.db.postgresql import connect as pg_connect, disconnect as pg_disconnect
-from app.api.v1 import phones
-from app.api.v1 import clicks
-from app.api.v1 import brands
+# ── ফিক্স: products.router বাদ দেওয়া হলো — এটা phones.router-এর /products
+# এর সাথে duplicate route ছিল, এবং দুর্বল validation (brand multi-select
+# split logic ছিল না) থাকায় conflict-এর সময় win করলে empty result দিত।
+from app.api.v1 import search, admin, redirect, compare, phones, clicks, brands
 
 limiter = Limiter(key_func=get_remote_address)
 

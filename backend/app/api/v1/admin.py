@@ -155,3 +155,44 @@ async def post_trending_ml(
 async def get_trending_ml(x_admin_key: str = Header(...)):
     verify_admin(x_admin_key)
     return ml_trending_store
+
+
+# --- Weekly Snapshot (P5 request: admin dashboard weekly trend view) ---
+
+class WeeklySnapshot(BaseModel):
+    date: date
+    generated_at: datetime
+    total_clusters: int
+    spike_count: int
+    dead_count: int
+    regret_count: int
+    intent_distribution: dict[str, int] = {}
+    top_queries: list[dict] = []
+
+
+weekly_snapshot_store: list[WeeklySnapshot] = []
+
+
+@router.post("/weekly-snapshot")
+async def post_weekly_snapshot(
+    data: WeeklySnapshot,
+    x_admin_key: str = Header(...)
+):
+    verify_admin(x_admin_key)
+    global weekly_snapshot_store
+
+    # dedupe: same date এ আগের snapshot থাকলে সরিয়ে নতুনটা রাখা (latest wins)
+    weekly_snapshot_store = [s for s in weekly_snapshot_store if s.date != data.date]
+    weekly_snapshot_store.append(data)
+
+    # date অনুযায়ী sort করে শেষ 7 দিনের মধ্যে cap রাখা
+    weekly_snapshot_store.sort(key=lambda s: s.date)
+    weekly_snapshot_store = weekly_snapshot_store[-7:]
+
+    return {"status": "ok", "date": data.date}
+
+
+@router.get("/weekly-snapshot")
+async def get_weekly_snapshot(x_admin_key: str = Header(...)):
+    verify_admin(x_admin_key)
+    return weekly_snapshot_store

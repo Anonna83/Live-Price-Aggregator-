@@ -1,46 +1,95 @@
 from rapidfuzz import fuzz
 from app.models.schemas import ProductResult
+from app.db.mongo_client import get_images_for_slugs
 import re
 
 NON_PHONE_KEYWORDS = [
     'case', 'cover', 'protector', 'charger', 'cable', 'adapter',
     'earphone', 'headphone', 'speaker', 'controller', 'gamepad',
-    'power bank', 'hub', 'microphone', 'interface', 'stand',
+    'power bank', 'powerbank', 'hub', 'microphone', 'interface', 'stand',
     'holder', 'mount', 'lens', 'tripod', 'keyboard', 'mouse',
     'screen protector', 'tempered glass', 'wallet', 'bag', 'pouch',
     'monitor', 'tv', 'television', 'oven', 'microwave', 'soundbar',
     'subwoofer', 'earbuds', 'toner', 'ddr', 'laptop ram',
     'tablet', 'watch', 'smart watch', 'refrigerator', 'washing machine',
     'air conditioner', 'ac', 'printer', 'router', 'switch', 'buds', 'tab',
+    'skin', 'sticker', 'flip cover', 'back cover', 'silicone case',
+    'memory card', 'sim tray', 'sim adapter', 'otg', 'pendrive',
+    'memory card', 'micro sd', 'usb hub', 'docking station',
+    'laptop', 'notebook', 'pc', 'desktop', 'projector', 'drone',
+    'gaming console', 'playstation', 'xbox', 'nintendo', 'air fryer',
 ]
 
+# ── strengthened: storage variant gulo aro comprehensive (digit + unit
+# combination, space/no-space, ROM/RAM combined notation jeমন "8/128",
+# "8+128" common retailer listing-e dekha jay) ──
 NOISE_TOKENS = [
-    '256gb', '128gb', '512gb', '1tb', '2tb', '64gb',
-    '8gb', '12gb', '16gb', '6gb',
+    '32gb', '64gb', '128gb', '256gb', '512gb', '1tb', '2tb',
+    '2gb', '3gb', '4gb', '6gb', '8gb', '12gb', '16gb', '18gb', '24gb',
     'black', 'white', 'blue', 'silver', 'gold', 'green',
     'purple', 'pink', 'red', 'orange', 'yellow', 'gray', 'grey',
-    'official', 'bangladesh', 'titanium', 'bd', 'smartphone',
-    'rom', 'ram', '5g', '4g', 'lte', 'new', 'latest', 'original',
-    'price', 'buy', 'online', 'shop', 'store', 'dhaka'
+    'midnight', 'starlight', 'titanium', 'graphite', 'sierra',
+    'lavender', 'mint', 'cream', 'jet black', 'phantom black',
+    'aurora', 'sunset', 'ocean blue', 'forest green', 'rose gold',
+    'champagne', 'bronze', 'copper', 'navy', 'maroon', 'beige',
+    'official', 'bangladesh', 'bd', 'smartphone', 'mobile', 'phone',
+    'rom', 'ram', '5g', '4g', '3g', 'lte', 'nfc', 'dual sim',
+    'new', 'latest', 'original', 'genuine', 'authentic', 'brand new',
+    'unlocked', 'global version', 'international version', 'edition',
+    'price', 'buy', 'online', 'shop', 'store', 'dhaka', 'bd price',
+    'in bd', 'bangladesh price', 'best price', 'lowest price',
+    'with warranty', 'warranty', 'official warranty', '1 year warranty',
+    'pta approved', 'box pack', 'full box', 'fullbox',
+    'fresh stock', 'in stock', 'free delivery', 'free shipping',
+    'limited edition', 'special edition', 'exclusive',
 ]
 
-# ── slug generation এর জন্য আলাদা noise list ──
-# এখানে 4g/5g/lte ইচ্ছাকৃতভাবে বাদ দেওয়া হয়নি — MongoDB canonical slug এ
-# network-type একটা real variant (যেমন xiaomi-redmi-note-13-4g), noise না।
-# matching/scoring এর normalize()/NOISE_TOKENS এ হাত দেওয়া হয়নি, সেটা আলাদা concern।
+# ── strengthened: slug-er jonno aro tight, কারণ slug e kono brand/color/
+# storage thaka uchit na, kintu connector word ar marketing fluff bad
+# dewa jate same phone alada slug na পায় ──
 SLUG_NOISE_TOKENS = [
     'black', 'white', 'blue', 'silver', 'gold', 'green',
     'purple', 'pink', 'red', 'orange', 'yellow', 'gray', 'grey',
-    'official', 'bangladesh', 'titanium', 'bd', 'smartphone',
-    'rom', 'ram', 'new', 'latest', 'original',
+    'midnight', 'starlight', 'titanium', 'graphite', 'sierra',
+    'lavender', 'mint', 'cream', 'aurora', 'sunset', 'rose gold',
+    'champagne', 'bronze', 'copper', 'navy', 'maroon', 'beige',
+    'official', 'bangladesh', 'bd', 'smartphone', 'mobile', 'phone',
+    'rom', 'ram', 'new', 'latest', 'original', 'genuine', 'authentic',
+    'unlocked', 'global', 'international', 'edition', 'version',
     'price', 'buy', 'online', 'shop', 'store', 'dhaka',
-    'in', 'for', 'the', 'with', 'a', 'an', 'of', 'and'
+    'warranty', 'pta', 'approved', 'box', 'pack', 'fullbox', 'full',
+    'fresh', 'stock', 'free', 'delivery', 'shipping',
+    'limited', 'special', 'exclusive', 'brand',
+    'in', 'for', 'the', 'with', 'a', 'an', 'of', 'and', 'on', 'at'
 ]
 
+# ── strengthened: aro common sub-brand/series codename map kora hoyeche,
+# jate ekই phone retailer-bhede vinno naam-e listed thakleo same canonical
+# brand-e map hoy (e.g. "Note 13" Xiaomi-r series, "M14" Samsung-er) ──
 SUB_BRAND_MAP = {
-    'redmi' : 'xiaomi',
-    'galaxy': 'samsung',
-    'poco'  : 'xiaomi',
+    'redmi'  : 'xiaomi',
+    'poco'   : 'xiaomi',
+    'mi'     : 'xiaomi',
+    'galaxy' : 'samsung',
+    'narzo'  : 'realme',
+    'nord'   : 'oppo',
+    'reno'   : 'oppo',
+    'find'   : 'oppo',
+    'magic'  : 'honor',
+    'mate'   : 'huawei',
+    'nova'   : 'huawei',
+    'p series': 'huawei',
+    'rog'    : 'asus',
+    'zenfone': 'asus',
+    'iqoo'   : 'vivo',
+    'y series': 'vivo',
+    'v series': 'vivo',
+    'edge'   : 'motorola',
+    'moto'   : 'motorola',
+    'razr'   : 'motorola',
+    'pixel'  : 'google',
+    'iphone' : 'apple',
+    'ipad'   : 'apple',
 }
 
 def is_phone(title: str) -> bool:
@@ -71,16 +120,6 @@ def normalize(text: str) -> str:
     return ' '.join(words)
 
 def make_slug(title: str) -> str:
-    """
-    আগে এখানে normalize() রিইউজ করা হতো, যেটা SUB_BRAND_MAP দিয়ে "redmi"কে
-    "xiaomi" দিয়ে replace করে দিতো — ফলে slug হতো "xiaomi-13c", কিন্তু MongoDB
-    এর canonical slug "xiaomi-redmi-13c" (sub-brand নাম রাখা থাকে)। এই mismatch
-    এর কারণে compare/search কখনো price বা image মেলাতে পারতো না।
-
-    এখন বদলে sub-brand কে replace না করে parent brand টা prefix হিসেবে যোগ
-    করা হচ্ছে (না থাকলে) — এতে slug সবসময় canonical pattern এর সাথে মেলে,
-    title তে "Xiaomi" লেখা থাকুক বা না থাকুক।
-    """
     text = title.lower()
     text = re.sub(r'\d+\s*gb|\d+\s*tb', ' ', text)
     text = re.sub(r'[^\w\s]', ' ', text)
@@ -122,7 +161,7 @@ def tier1_score(query: str, title: str) -> float:
 
     return base_score
 
-def filter_results(query: str, results: list[ProductResult]) -> list[ProductResult]:
+async def filter_results(query: str, results: list[ProductResult]) -> list[ProductResult]:
     confident = []
     ambiguous = []
 
@@ -153,4 +192,19 @@ def filter_results(query: str, results: list[ProductResult]) -> list[ProductResu
             print(f"[SemanticMatcher] failed: {e}")
 
     confident.sort(key=lambda x: x.match_score, reverse=True)
+
+    # ── নতুন: confident result গুলোর base_model_slug দিয়ে MongoDB থেকে
+    # canonical phone image batch lookup করে attach করা। scraper-এর raw
+    # result-এ কখনো phone-এর নিজের ছবি থাকে না (retailer-এর product photo
+    # থাকে), তাই এই lookup ছাড়া image_url সবসময় None থেকে যেত।
+    unique_slugs = list({r.base_model_slug for r in confident if r.base_model_slug})
+    if unique_slugs:
+        try:
+            slug_to_image = await get_images_for_slugs(unique_slugs)
+            for result in confident:
+                if result.base_model_slug:
+                    result.image_url = slug_to_image.get(result.base_model_slug)
+        except Exception as e:
+            print(f"[FuzzyMatcher] image lookup failed: {e}")
+
     return confident

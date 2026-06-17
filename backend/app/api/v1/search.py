@@ -2,19 +2,17 @@ from fastapi import APIRouter, Query, Request
 from fastapi.responses import StreamingResponse
 from slowapi import Limiter
 from slowapi.util import get_remote_address
-from app.services.orchestrator import run_all_scrapers
+from app.services.orchestrator import run_all_scrapers_streaming
 from app.services.cache import get_cached, set_cached
 from app.services.search_logger import log_search
 from app.services.fuzzy_matcher import normalize
 from app.api.v1.redirect import register_url
-from app.db.mongo_client import get_phone_specs
+from app.db.mongo_client import suggest_phones
 import json, hashlib
-from app.db.mongo_client import get_phone_specs, suggest_phones
 
 limiter = Limiter(key_func=get_remote_address)
 router = APIRouter()
 
-# পুরনো/irrelevant model গুলো বাদ দেওয়ার জন্য
 EXCLUDED_SLUG_KEYWORDS = [
     "3g", "3gs", "iphone-4", "iphone-5", "iphone-6", "iphone-7", "iphone-8",
     "iphone-x-", "iphone-xr", "iphone-xs", "iphone-se-1", "iphone-se-2",
@@ -29,27 +27,7 @@ def is_outdated(slug: str) -> bool:
     return any(kw in slug_lower for kw in EXCLUDED_SLUG_KEYWORDS)
 
 
-async def get_image_for_slug(slug: str, image_cache: dict) -> str | None:
-    """
-    base_model_slug দিয়ে MongoDB থেকে image_url বের করো।
-    একই request এর মধ্যে dedup করার জন্য local cache (dict) ব্যবহার করা হয়েছে,
-    যাতে একই slug এর জন্য বারবার MongoDB hit না হয়।
-    """
-    if not slug:
-        return None
-    if slug in image_cache:
-        return image_cache[slug]
-    specs = await get_phone_specs(slug)
-    image_url = specs.get("image_url") if specs else None
-    image_cache[slug] = image_url
-    return image_url
-
-
 def pick_best_product(cached_results: list) -> dict | None:
-    """
-    Trending এর জন্য সবচেয়ে relevant product বেছে নাও।
-    Priority: in_stock > match_score বেশি > পুরনো model বাদ > মাঝামাঝি দাম
-    """
     valid = [
         r for r in cached_results
         if r.get("price_bdt", 0) > 0
@@ -57,20 +35,16 @@ def pick_best_product(cached_results: list) -> dict | None:
     ]
 
     if not valid:
-        # সব outdated হলে অন্তত in_stock টা দাও
         valid = [r for r in cached_results if r.get("price_bdt", 0) > 0]
 
     if not valid:
         return None
 
-    # in_stock কে priority দাও
     in_stock = [r for r in valid if r.get("availability") == "in_stock"]
     pool = in_stock if in_stock else valid
 
-    # match_score দিয়ে sort করো, তারপর মাঝামাঝি দামেরটা নাও
     pool_sorted = sorted(pool, key=lambda x: x.get("match_score", 0), reverse=True)
 
-    # top match_score গুলোর মধ্যে median price এর কাছের টা নাও
     top_matches = pool_sorted[:10]
     prices = sorted([r["price_bdt"] for r in top_matches])
     median_price = prices[len(prices) // 2]
@@ -107,29 +81,25 @@ async def search(request: Request, q: str = Query(..., max_length=150)):
         return StreamingResponse(cached_stream(), media_type="text/event-stream")
 
     async def live_stream():
-        results = await run_all_scrapers(q)
-
-        image_cache: dict = {}
         serialized = []
-        for result in results:
-            product_id = hashlib.md5(result.product_url.encode()).hexdigest()[:8]
-            register_url(result.retailer_name.lower(), product_id, result.product_url)
 
-            data = result.model_dump()
-            data["scraped_at"] = result.scraped_at.isoformat()
-            data["product_id"] = product_id
+        async for batch in run_all_scrapers_streaming(q):
+            for result in batch:
+                product_id = hashlib.md5(result.product_url.encode()).hexdigest()[:8]
+                register_url(result.retailer_name.lower(), product_id, result.product_url)
 
-            # MongoDB থেকে image_url enrich করো (base_model_slug দিয়ে)
-            data["image_url"] = await get_image_for_slug(data.get("base_model_slug"), image_cache)
+                data = result.model_dump()
+                data["scraped_at"] = result.scraped_at.isoformat()
+                data["product_id"] = product_id
 
-            serialized.append(data)
-            yield f"data: {json.dumps(data)}\n\n"
+                serialized.append(data)
+                yield f"data: {json.dumps(data)}\n\n"
 
         await set_cached(q, serialized)
         await log_search(
             raw_query=q,
             norm_query=normalize(q),
-            result_count=len(results),
+            result_count=len(serialized),
             ip=ip
         )
         yield 'data: {"event":"done","cached":false}\n\n'
@@ -146,6 +116,7 @@ async def search_suggest(
     """SSE না — সাধারণ JSON, কোনো scraper/price fetch হয় না, শুধু MongoDB name-match।"""
     results = await suggest_phones(q, limit=limit)
     return results
+
 @router.get("/trending")
 async def trending():
     from app.db.postgresql import get_trending
