@@ -62,7 +62,7 @@ async def search_pickaboo(query: str) -> list:
                 "name": item.get("title", ""),
                 "price": price_int,
                 "regular_price": list_price if list_price > price_int else None,
-                "url": f"https://pickaboo.com/{item.get('url_key', '')}",
+                "url": f"https://pickaboo.com/product-detail/{item.get('url_key', '')}",
                 "in_stock": int(item.get("quantity", 0)) > 0,
             })
         return results
