@@ -2,6 +2,8 @@ import asyncio
 import requests
 import math
 import os
+import json
+from datetime import datetime
 from dotenv import load_dotenv
 from fetch_data import fetch_search_logs
 from query_clustering import cluster_queries
@@ -13,6 +15,7 @@ load_dotenv()
 
 TRENDING_ML_URL = os.getenv("TRENDING_ML_URL")
 ADMIN_SECRET_KEY = os.getenv("ADMIN_SECRET_KEY")
+SNAPSHOT_DIR = os.path.join(os.path.dirname(__file__), "snapshots")
 
 
 def sanitize(value):
@@ -113,34 +116,118 @@ def build_payload(cluster_df, spike_df, regret_df, dead_df):
     return trending
 
 
-async def main():
-    df = await fetch_search_logs()
+def save_daily_snapshot(payload):
+    os.makedirs(SNAPSHOT_DIR, exist_ok=True)
+    today = datetime.utcnow().strftime("%Y-%m-%d")
+    snapshot_path = os.path.join(SNAPSHOT_DIR, f"ml_snapshot_{today}.json")
 
-    cluster_df = cluster_queries(df)
-    spike_df = detect_spikes(df)
-    regret_df = detect_regrets(df)
-    dead_df = detect_dead_queries(df)
+    snapshot = {
+        "date": today,
+        "generated_at": datetime.utcnow().isoformat(),
+        "total_clusters": len(payload),
+        "spike_count": sum(1 for p in payload if p["is_spike"]),
+        "dead_count": sum(1 for p in payload if p["is_dead"]),
+        "regret_count": sum(1 for p in payload if p["is_regret"]),
+        "top_queries": payload[:10],
+        "intent_distribution": {},
+    }
 
-    payload = build_payload(cluster_df, spike_df, regret_df, dead_df)
-
-    print(f"\nPosting {len(payload)} trending queries...")
-    for item in payload[:5]:
-        print(
-            f"  {item['query']}: intent={item['intent']} | "
-            f"quality={item['quality_label']} | "
-            f"velocity={item['velocity']}% | "
-            f"regret={item['is_regret']} | "
-            f"dead={item['is_dead']}"
+    for item in payload:
+        intent = item["intent"]
+        snapshot["intent_distribution"][intent] = (
+            snapshot["intent_distribution"].get(intent, 0) + item["cluster_size"]
         )
 
-    response = requests.post(
-        TRENDING_ML_URL,
-        json=payload,
-        headers={"X-Admin-Key": ADMIN_SECRET_KEY}
+    with open(snapshot_path, "w") as f:
+        json.dump(snapshot, f, indent=2)
+
+    print(f"Snapshot saved: {snapshot_path}")
+    return snapshot_path
+
+def post_weekly_snapshot(payload):
+    today = datetime.utcnow().strftime("%Y-%m-%d")
+    generated_at = datetime.utcnow().isoformat()
+
+    intent_distribution: dict = {}
+    for item in payload:
+        intent = item["intent"]
+        intent_distribution[intent] = (
+            intent_distribution.get(intent, 0) + item["cluster_size"]
+        )
+
+    snapshot = {
+        "date": today,
+        "generated_at": generated_at,
+        "total_clusters": len(payload),
+        "spike_count": sum(1 for p in payload if p["is_spike"]),
+        "dead_count": sum(1 for p in payload if p["is_dead"]),
+        "regret_count": sum(1 for p in payload if p["is_regret"]),
+        "intent_distribution": intent_distribution,
+        "top_queries": payload[:10],
+    }
+
+    weekly_url = os.getenv("TRENDING_ML_URL", "").replace(
+        "trending-ml", "weekly-snapshot"
     )
 
-    print(f"Status: {response.status_code}")
-    print(f"Response: {response.text}")
+    response = requests.post(
+        weekly_url,
+        json=snapshot,
+        headers={"X-Admin-Key": ADMIN_SECRET_KEY}
+    )
+    print(f"Weekly snapshot status: {response.status_code}")
+    return snapshot
+
+async def main():
+    print("=== Daily ML Pipeline ===")
+    daily_df = await fetch_search_logs(mode="daily")
+
+    if daily_df.empty:
+        print("No daily data found. Skipping daily pipeline.")
+    else:
+        cluster_df = cluster_queries(daily_df)
+        spike_df = detect_spikes(daily_df)
+        regret_df = detect_regrets(daily_df)
+        dead_df = detect_dead_queries(daily_df)
+
+        payload = build_payload(cluster_df, spike_df, regret_df, dead_df)
+
+        print(f"\nPosting {len(payload)} trending queries...")
+        for item in payload[:5]:
+            print(
+                f"  {item['query']}: intent={item['intent']} | "
+                f"quality={item['quality_label']} | "
+                f"velocity={item['velocity']}% | "
+                f"regret={item['is_regret']} | "
+                f"dead={item['is_dead']}"
+            )
+
+        response = requests.post(
+            TRENDING_ML_URL,
+            json=payload,
+            headers={"X-Admin-Key": ADMIN_SECRET_KEY}
+        )
+        print(f"Daily Status: {response.status_code}")
+        print(f"Daily Response: {response.text}")
+
+        save_daily_snapshot(payload)
+
+    print("\n=== Weekly ML Pipeline ===")
+    weekly_df = await fetch_search_logs(mode="weekly")
+
+    if weekly_df.empty:
+        print("No weekly data found. Skipping weekly snapshot.")
+    else:
+        weekly_cluster_df = cluster_queries(weekly_df)
+        weekly_spike_df = detect_spikes(weekly_df)
+        weekly_regret_df = detect_regrets(weekly_df)
+        weekly_dead_df = detect_dead_queries(weekly_df)
+
+        weekly_payload = build_payload(
+            weekly_cluster_df, weekly_spike_df, weekly_regret_df, weekly_dead_df
+        )
+
+        post_weekly_snapshot(weekly_payload)
 
 
 if __name__ == "__main__":
