@@ -1,7 +1,15 @@
+from typing import Optional
 from fastapi import APIRouter, HTTPException, Query
-from app.db.mongo_client import get_phone_specs, format_phone_specs_for_frontend, get_budget_phones
+from app.db.mongo_client import (
+    get_phone_specs,
+    format_phone_specs_for_frontend,
+    get_budget_phones,
+    get_products_filtered,
+    get_population_stats,
+)
 from app.services.cache import get_cached
 from app.db.postgresql import get_trending
+
 
 router = APIRouter()
 
@@ -35,7 +43,6 @@ def get_all_prices_from_cache(cached_results: list, filter_slug: str = None) -> 
         if not retailer or price <= 0:
             continue
 
-        # exact slug match filter
         if filter_slug and slug != filter_slug:
             continue
 
@@ -56,20 +63,17 @@ def get_all_prices_from_cache(cached_results: list, filter_slug: str = None) -> 
 async def fetch_prices_with_fallback(slug: str, phone: dict) -> list:
     """Multiple strategies দিয়ে Redis থেকে prices খোঁজো"""
 
-    # Strategy 1: exact slug (e.g. "iphone-15")
     cached = await get_cached(slug)
     prices = get_all_prices_from_cache(cached, filter_slug=slug) if cached else []
     if prices:
         return prices
 
-    # Strategy 2: slug → space separated (e.g. "iphone 15")
     slug_query = slug.replace("-", " ")
     cached = await get_cached(slug_query)
     prices = get_all_prices_from_cache(cached, filter_slug=slug) if cached else []
     if prices:
         return prices
 
-    # Strategy 3: model only (e.g. "iPhone 15")
     model = phone.get("model", "")
     if model:
         cached = await get_cached(model)
@@ -77,7 +81,6 @@ async def fetch_prices_with_fallback(slug: str, phone: dict) -> list:
         if prices:
             return prices
 
-    # Strategy 4: brand + model (e.g. "Apple iPhone 15")
     brand = phone.get("brand", "")
     if brand and model:
         cached = await get_cached(f"{brand} {model}")
@@ -86,7 +89,11 @@ async def fetch_prices_with_fallback(slug: str, phone: dict) -> list:
             return prices
 
     return []
-
+@router.get("/phones/population-status")
+async def population_status():
+    """P3-এর scraper কতটা phone_specs populate করেছে দেখার জন্য —
+    browser/Swagger দিয়ে hit করো, MongoDB tool লাগবে না"""
+    return await get_population_stats()
 
 @router.get("/phones/popular")
 async def get_popular():
@@ -124,17 +131,67 @@ async def get_popular():
             continue
         seen_slugs.add(slug)
 
+        # ── নতুন: একই slug-এর সব valid retailer offer একসাথে collect করা।
+        # আগে শুধু "best" (highest match_score) একটা retailer রাখা হতো,
+        # বাকি retailer-গুলো ফেলে দেওয়া হতো — এখন "Available At" শপ
+        # বাটনগুলোর জন্য পুরো list দরকার।
+        same_slug_offers = [r for r in valid if r.get("base_model_slug") == slug]
+        seen_retailers: dict = {}
+        for r in same_slug_offers:
+            retailer = r.get("retailer_name")
+            if not retailer:
+                continue
+            price = r.get("price_bdt", 0)
+            # একই retailer একাধিকবার থাকলে সবচেয়ে কম দামটা রাখা
+            if retailer not in seen_retailers or price < seen_retailers[retailer]["price_bdt"]:
+                seen_retailers[retailer] = {
+                    "retailer_name": retailer,
+                    "price_bdt": price,
+                    "product_url": r.get("product_url"),
+                    "availability": r.get("availability"),
+                }
+        offers = sorted(seen_retailers.values(), key=lambda x: x["price_bdt"])
+
+        # cache-এ image_url থাকে না, তাই phone_specs থেকে real image নেওয়া
+        phone_doc = await get_phone_specs(slug)
+        image_url = phone_doc.get("image_url") if phone_doc else None
+
         result.append({
             "query": query,
             "searchCount": row["count"],
             "name": best.get("product_title"),
             "slug": slug,
+            "image": image_url,
             "price": best.get("price_bdt"),
             "retailer": best.get("retailer_name"),
+            "offers": offers,
             "productUrl": f"/product/{slug}",
         })
 
     return result
+
+
+@router.get("/products")
+async def get_products(
+    brand: Optional[str] = Query(None, description="Comma-separated brand names, e.g. ?brand=Xiaomi,Samsung"),
+    min_price: Optional[int] = Query(None, ge=0),
+    max_price: Optional[int] = Query(None, ge=0),
+    limit: int = Query(20, gt=0, le=100),
+    page: int = Query(1, gt=0),
+):
+    """
+    Catalog/browse endpoint — brand আর price range filter সাপোর্ট করে।
+    P1 এর "By Budget" / "By Brands" পেজের জন্য (lib/api.ts: getProducts())।
+    ⚠️ Price live scrape হয় (P3 এর scraper এখনো চালু হয়নি), তাই বেশিরভাগ
+    ফোনের price 0/null থাকবে যতক্ষণ না scraper populate করে।
+    min_price/max_price filter দেওয়া হলে শুধু known-price ফোন ফিরবে;
+    filter ছাড়া কল করলে price থাকুক বা না থাকুক সব ফোন (brand filter মেনে) ফিরবে।
+    P1-কে price 0/null হলে UI-তে "Price unavailable" দেখানোর কথা বলা হয়েছে।
+    """
+    products = await get_products_filtered(
+        brand=brand, min_price=min_price, max_price=max_price, limit=limit, page=page
+    )
+    return {"count": len(products), "products": products}
 
 
 @router.get("/phones/budget")
