@@ -16,7 +16,6 @@ async def connect():
     
     collection = _client[db_name]["phone_specs"]
     
-    # ইনডেক্সিং: slug এর জন্য ইউনিক এবং ফিল্টারিং এর জন্য কম্পাউন্ড ইনডেক্স
     await collection.create_index("slug", unique=True)
     await collection.create_index([("brand", 1), ("launch_price_bdt", 1)])
     
@@ -105,20 +104,34 @@ def format_phone_specs_for_frontend(phone: dict) -> dict:
         "image_url": image_url
     }
 
+def get_effective_price(phone: dict) -> int | None:
+    if not phone:
+        return None
+    return phone.get("last_known_price") or phone.get("launch_price_bdt")
+
 async def get_budget_phones(max_price: int, limit: int = 20) -> list:
     collection = _get_collection()
-    cursor = collection.find(
-        {"launch_price_bdt": {"$gt": 0, "$lte": max_price}}
-    ).sort("launch_price_bdt", 1).limit(limit)
+    pipeline = [
+        {"$addFields": {
+            "effective_price": {"$ifNull": ["$last_known_price", "$launch_price_bdt"]}
+        }},
+        {"$match": {
+            "effective_price": {"$gt": 0, "$lte": max_price}
+        }},
+        {"$sort": {"effective_price": 1}},
+        {"$limit": limit}
+    ]
 
     results = []
-    async for doc in cursor:
+    async for doc in collection.aggregate(pipeline):
         results.append({
             "slug": doc.get("slug"),
             "brand": doc.get("brand"),
             "model": doc.get("model"),
             "image_url": doc.get("image_url"),
             "launch_price_bdt": doc.get("launch_price_bdt"),
+            "last_known_price": doc.get("last_known_price"),
+            "price_bdt": doc.get("effective_price"),
         })
     return results
 
@@ -141,28 +154,39 @@ async def get_brands() -> list:
 
 async def get_products_filtered(brand: str = None, min_price: int = None, max_price: int = None, limit: int = 20, page: int = 1):
     collection = _get_collection()
-    query = {}
-    
+    pipeline = []
+
+    match_stage = {}
     if brand:
-        # মাল্টিপল ব্র্যান্ড সাপোর্টের জন্য লজিক
         brand_list = brand.split(',')
         if len(brand_list) > 1:
-            query["brand"] = {"$in": brand_list}
+            match_stage["brand"] = {"$in": brand_list}
         else:
-            query["brand"] = brand
-        
+            match_stage["brand"] = brand
+    if match_stage:
+        pipeline.append({"$match": match_stage})
+
+    pipeline.append({"$addFields": {
+        "effective_price": {"$ifNull": ["$last_known_price", "$launch_price_bdt"]}
+    }})
+
     if min_price is not None or max_price is not None:
-        price_query = {}
-        if min_price is not None: price_query["$gte"] = min_price
-        if max_price is not None: price_query["$lte"] = max_price
-        query["launch_price_bdt"] = price_query
+        price_range = {}
+        if min_price is not None:
+            price_range["$gte"] = min_price
+        if max_price is not None:
+            price_range["$lte"] = max_price
+        pipeline.append({"$match": {"effective_price": price_range}})
 
     skip = (page - 1) * limit
-    cursor = collection.find(query).sort("launch_price_bdt", 1).skip(skip).limit(limit)
-    
+    pipeline.append({"$sort": {"effective_price": 1}})
+    pipeline.append({"$skip": skip})
+    pipeline.append({"$limit": limit})
+
     results = []
-    async for doc in cursor:
+    async for doc in collection.aggregate(pipeline):
         doc["_id"] = str(doc["_id"])
+        doc["price_bdt"] = doc.get("effective_price")
         results.append(doc)
     return results
 
@@ -194,3 +218,30 @@ async def suggest_phones(query: str, limit: int = 8) -> list:
             "image_url": doc.get("image_url"),
         })
     return results
+
+async def get_population_stats() -> dict:
+    collection = _get_collection()
+    total = await collection.count_documents({})
+    seeded = await collection.count_documents({"launch_price_bdt": {"$gt": 0}})
+    scraped = await collection.count_documents({"last_known_price": {"$gt": 0}})
+    has_image = await collection.count_documents({"image_url": {"$nin": [None, ""]}})
+    return {
+        "total_phones": total,
+        "manually_seeded_launch_price": seeded,
+        "scraper_populated_last_known_price": scraped,
+        "still_unpopulated": total - seeded,
+        "phones_with_image_url": has_image,
+    }
+
+async def get_images_for_slugs(slugs: list[str]) -> dict:
+    if not slugs:
+        return {}
+    collection = _get_collection()
+    cursor = collection.find(
+        {"slug": {"$in": slugs}},
+        {"slug": 1, "image_url": 1}
+    )
+    result = {}
+    async for doc in cursor:
+        result[doc["slug"]] = doc.get("image_url")
+    return result
