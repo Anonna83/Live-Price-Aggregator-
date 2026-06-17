@@ -49,9 +49,9 @@ export default function ScraperTable() {
       method: "PATCH",
       headers: getAdminHeaders(),
       body: JSON.stringify({
-        scraper: scraper.scraper_name,
+        scraper_name: `search_${scraper.scraper_name}`,
         enabled: !scraper.enabled,
-      }),
+        }),
     })
       .then((r) => r.json())
       .then(() => {
