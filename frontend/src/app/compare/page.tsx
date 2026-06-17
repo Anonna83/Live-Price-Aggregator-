@@ -47,6 +47,10 @@ export default function ComparisonPage() {
 
   const backendUrl = process.env.NEXT_PUBLIC_API_URL || "https://survey-manned-catacomb.ngrok-free.dev";
 
+  // ── ফিক্স: আগে heavy /search (SSE, live scraper trigger, 10/min limit)
+  // hit হচ্ছিল typeahead-এর জন্য, যেটা দ্রুত 429 দিচ্ছিল। এখন lightweight
+  // /search/suggest — কোনো scraper চালায় না, শুধু MongoDB name-match,
+  // limit ও বেশি (30/min)।
   const handleSearch = async (
     query: string,
     setResults: React.Dispatch<React.SetStateAction<Product[]>>,
@@ -57,45 +61,23 @@ export default function ComparisonPage() {
     setLoading(true);
     try {
       const response = await fetch(
-        `${backendUrl}/api/v1/search?q=${encodeURIComponent(query)}`,
-        { headers: { 'ngrok-skip-browser-warning': 'true', 'Accept': 'text/event-stream' } }
+        `${backendUrl}/api/v1/search/suggest?q=${encodeURIComponent(query)}&limit=10`,
+        { headers: { 'ngrok-skip-browser-warning': 'true' } }
       );
       if (!response.ok) throw new Error("API Error");
 
-      const reader = response.body?.getReader();
-      if (!reader) return;
+      const data = await response.json();
 
-      const decoder = new TextDecoder();
-      let buffer = "";
-      const fetched: Product[] = [];
+      // suggest_phones() রিটার্ন করে: [{ slug, brand, model, image_url }, ...]
+      const fetched: Product[] = (Array.isArray(data) ? data : [])
+        .filter((r: any) => r?.slug)
+        .map((r: any) => ({
+          id: r.slug,
+          product_title: `${r.brand || ""} ${r.model || ""}`.trim(),
+          image_url: r.image_url,
+        }));
 
-      while (true) {
-        const { done, value } = await reader.read();
-        if (done) break;
-        buffer += decoder.decode(value, { stream: true });
-        const lines = buffer.split("\n");
-        buffer = lines.pop() || "";
-        for (const line of lines) {
-          const trimmed = line.trim();
-          if (trimmed.startsWith("data: ")) {
-            try {
-              const raw = JSON.parse(trimmed.slice(6));
-              if (raw.product_id) {
-                fetched.push({
-                  id: raw.product_id,
-                  product_title: raw.product_title || raw.title || raw.name,
-                  price_bdt: raw.price_bdt || raw.price,
-                  image_url: raw.image_url,
-                  ...raw
-                });
-              }
-            } catch (_) {}
-          }
-        }
-      }
-
-      const unique = Array.from(new Map(fetched.map(p => [p.id, p])).values());
-      setResults(unique.slice(0, 10));
+      setResults(fetched.slice(0, 10));
     } catch (e) {
       console.error("Search failed", e);
       setResults([]);
@@ -114,7 +96,6 @@ export default function ComparisonPage() {
     return () => clearTimeout(t);
   }, [searchQuery2]);
 
-  // দুটো product select হলে compare API call
   useEffect(() => {
     if (!product1?.id || !product2?.id) return;
 
@@ -125,10 +106,12 @@ export default function ComparisonPage() {
           `${backendUrl}/api/v1/compare?m1=${product1.id}&m2=${product2.id}`,
           { headers: { 'ngrok-skip-browser-warning': 'true' } }
         );
-        if (!res.ok) return;
+        if (!res.ok) {
+          console.error("Compare API failed:", res.status);
+          return;
+        }
         const data = await res.json();
 
-        // specs + offers merge করা — আগের search data হারাবে না
         if (data.product1) setProduct1(prev => ({ ...prev, ...data.product1 }));
         if (data.product2) setProduct2(prev => ({ ...prev, ...data.product2 }));
       } catch (e) {
@@ -155,10 +138,8 @@ export default function ComparisonPage() {
         </p>
       </div>
 
-      {/* Search Selectors */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto mb-12 bg-slate-50 dark:bg-slate-800/50 p-6 rounded-2xl border border-slate-200 dark:border-slate-700">
 
-        {/* Slot 1 */}
         <div className="relative">
           <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-2">
             Select First Product
@@ -172,7 +153,8 @@ export default function ComparisonPage() {
               setProduct1(null);
               setIsOpen1(true);
             }}
-            onFocus={() => setIsOpen1(true)}
+            onFocus={() => { if (!product1) setIsOpen1(true); }}
+            onBlur={() => setTimeout(() => setIsOpen1(false), 200)}
             className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-white outline-none focus:border-teal-500"
           />
           {isOpen1 && !product1 && (
@@ -185,15 +167,15 @@ export default function ComparisonPage() {
                 results1.map((p) => (
                   <div
                     key={p.id}
-                    onClick={() => { setProduct1(p); setSearchQuery1(""); setIsOpen1(false); }}
+                    onMouseDown={() => { setProduct1(p); setSearchQuery1(""); setIsOpen1(false); }}
                     className="p-3 hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer border-b border-slate-100 dark:border-slate-800 last:border-0 flex justify-between items-center"
                   >
                     <span className="text-sm font-medium text-slate-800 dark:text-slate-200 truncate max-w-[75%]">
-                      {p.product_title || p.title || p.name || "Unnamed"}
+                      {p.product_title || "Unnamed"}
                     </span>
-                    {(p.price_bdt || p.price) && (
+                    {p.price_bdt && (
                       <span className="text-xs font-bold text-teal-600 dark:text-teal-400">
-                        ৳ {(p.price_bdt || p.price)!.toLocaleString()}
+                        ৳ {p.price_bdt.toLocaleString()}
                       </span>
                     )}
                   </div>
@@ -203,7 +185,6 @@ export default function ComparisonPage() {
           )}
         </div>
 
-        {/* Slot 2 */}
         <div className="relative">
           <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-2">
             Select Second Product
@@ -217,7 +198,8 @@ export default function ComparisonPage() {
               setProduct2(null);
               setIsOpen2(true);
             }}
-            onFocus={() => setIsOpen2(true)}
+            onFocus={() => { if (!product2) setIsOpen2(true); }}
+            onBlur={() => setTimeout(() => setIsOpen2(false), 200)}
             className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-white outline-none focus:border-teal-500"
           />
           {isOpen2 && !product2 && (
@@ -230,15 +212,15 @@ export default function ComparisonPage() {
                 results2.map((p) => (
                   <div
                     key={p.id}
-                    onClick={() => { setProduct2(p); setSearchQuery2(""); setIsOpen2(false); }}
+                    onMouseDown={() => { setProduct2(p); setSearchQuery2(""); setIsOpen2(false); }}
                     className="p-3 hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer border-b border-slate-100 dark:border-slate-800 last:border-0 flex justify-between items-center"
                   >
                     <span className="text-sm font-medium text-slate-800 dark:text-slate-200 truncate max-w-[75%]">
-                      {p.product_title || p.title || p.name || "Unnamed"}
+                      {p.product_title || "Unnamed"}
                     </span>
-                    {(p.price_bdt || p.price) && (
+                    {p.price_bdt && (
                       <span className="text-xs font-bold text-teal-600 dark:text-teal-400">
-                        ৳ {(p.price_bdt || p.price)!.toLocaleString()}
+                        ৳ {p.price_bdt.toLocaleString()}
                       </span>
                     )}
                   </div>
@@ -249,7 +231,6 @@ export default function ComparisonPage() {
         </div>
       </div>
 
-      {/* Compare Table */}
       {loadingCompare ? (
         <div className="max-w-4xl mx-auto text-center py-12">
           <p className="text-sm font-bold text-teal-600 animate-pulse">Loading comparison data...</p>
