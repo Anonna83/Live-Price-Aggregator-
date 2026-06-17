@@ -5,11 +5,11 @@ import { getAdminHeaders } from "@/lib/auth";
 
 const API_BASE = process.env.NEXT_PUBLIC_API_BASE_URL || "";
 
-interface CacheFlushButtonProps {
+interface Props {
   onFlushComplete?: () => void;
 }
 
-export default function CacheFlushButton({ onFlushComplete }: CacheFlushButtonProps) {
+export default function CacheFlushButton({ onFlushComplete }: Props) {
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
   const [isError, setIsError] = useState(false);
