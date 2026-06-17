@@ -4,11 +4,44 @@ import React from "react";
 import { ProductResult } from "@/lib/api";
 
 interface PriceCardProps {
-  product: ProductResult & { product_url?: string };
+  product: ProductResult & {
+    product_url?: string;
+    product_title: string;
+    availability?: string;
+    retailer_logo?: string;
+    retailer_name: string;
+    price_bdt: number;
+    match_score?: number;
+    image_url?: string;
+  };
+}
+
+// ── আগে এই ফাংশন "mobiledokan" শব্দ থাকলেই পুরো URL-কে placeholder
+// ধরে নিত, যেটা ভুল ছিল — mobiledokan.com-এ হোস্ট করা real product photo-ও
+// এই কারণে বাদ পড়ে যেত। এখন শুধু known/literal placeholder filename pattern
+// চেক করা হচ্ছে, পুরো domain না।
+function isKnownPlaceholder(url?: string): boolean {
+  if (!url) return false;
+  const lower = url.toLowerCase();
+  return (
+    lower.includes("no-image") ||
+    lower.includes("no_image") ||
+    lower.includes("placeholder") ||
+    lower.includes("default-image") ||
+    lower.includes("noimage") ||
+    lower.includes("coming-soon") ||
+    lower.includes("not-available")
+  );
 }
 
 export default function PriceCard({ product }: PriceCardProps) {
   const isAvailable = product.availability === "in_stock";
+
+  // ── নতুন: price live scrape হয় (P3 scraper এখনো চালু হয়নি), তাই অনেক
+  // ফোনের price_bdt এখন 0/null/undefined। আগে এটা সরাসরি "৳ 0" দেখাত,
+  // যেটা ভুল/confusing তথ্য। এখন price না থাকলে স্পষ্টভাবে
+  // "Price unavailable" দেখানো হচ্ছে এবং Buy Now বাটন disable থাকছে।
+  const hasPrice = typeof product.price_bdt === "number" && product.price_bdt > 0;
 
   const formatPrice = (amount: number) => {
     return new Intl.NumberFormat("en-BD", {
@@ -16,14 +49,21 @@ export default function PriceCard({ product }: PriceCardProps) {
     }).format(amount);
   };
 
-  // ব্যাকঅ্যান্ড ইমেজ সর্ট করার আগ পর্যন্ত ডাইনামিক প্লেসহোল্ডার URL
   const placeholderUrl = `https://placehold.co/300x400/f1f5f9/475569?text=${encodeURIComponent(product.product_title)}`;
+  const displayImage =
+    product.image_url && !isKnownPlaceholder(product.image_url)
+      ? product.image_url
+      : placeholderUrl;
+
+  const handleImageError = (e: React.SyntheticEvent<HTMLImageElement>) => {
+    e.currentTarget.src = placeholderUrl;
+  };
+
+  const canBuy = isAvailable && hasPrice && !!product.product_url;
 
   return (
     <div className="bg-white dark:bg-brand-darkCard border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm hover:shadow-md transition-all duration-200 flex flex-col justify-between group h-full">
-      
       <div>
-        {/* ১. কার্ডের হেডার: শপের লোগো, নাম এবং স্টক স্ট্যাটাস */}
         <div className="flex justify-between items-center mb-4">
           <div className="flex items-center gap-2">
             {product.retailer_logo && (
@@ -49,16 +89,15 @@ export default function PriceCard({ product }: PriceCardProps) {
           </span>
         </div>
 
-        {/* ২. নতুন সংযোজন: প্লেসহোল্ডার ইমেজ বক্স */}
         <div className="relative w-full h-44 bg-slate-50 dark:bg-slate-800/40 flex items-center justify-center rounded-xl mb-4 overflow-hidden p-2">
           <img 
-            src={placeholderUrl} 
+            src={displayImage} 
             alt={product.product_title} 
             className="max-w-full max-h-full object-contain group-hover:scale-105 transition-transform duration-300"
+            onError={handleImageError}
           />
         </div>
 
-        {/* ৩. প্রোডাক্ট টাইটেল ও ম্যাচ স্কোর */}
         <div className="mb-5">
           <h3 className="font-bold text-base text-slate-800 dark:text-slate-100 line-clamp-2 group-hover:text-teal-600 dark:group-hover:text-teal-400 transition-colors duration-150 leading-snug">
             {product.product_title}
@@ -72,36 +111,44 @@ export default function PriceCard({ product }: PriceCardProps) {
         </div>
       </div>
 
-      {/* ৪. প্রাইস এবং সলিড অ্যাকশন বাটন */}
       <div className="flex items-center justify-between pt-4 border-t border-slate-100 dark:border-slate-800/60">
         <div className="flex flex-col">
           <span className="text-[11px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider">
             Price
           </span>
-          <span className="text-xl font-black text-slate-900 dark:text-white tracking-tight">
-            ৳ {formatPrice(product.price_bdt)}
-          </span>
+          {hasPrice ? (
+            <span className="text-xl font-black text-slate-900 dark:text-white tracking-tight">
+              ৳ {formatPrice(product.price_bdt)}
+            </span>
+          ) : (
+            <span className="text-sm font-bold text-slate-400 dark:text-slate-500 italic">
+              Price unavailable
+            </span>
+          )}
         </div>
 
         <a
-          href={product.product_url || "#"}
-          target="_blank"
+          href={canBuy ? product.product_url : "#"}
+          target={canBuy ? "_blank" : undefined}
           rel="noopener noreferrer"
+          aria-disabled={!canBuy}
           className={`px-5 py-2.5 font-bold text-xs uppercase tracking-wider text-white dark:text-brand-darkBg rounded-xl transition-all shadow-sm flex items-center gap-1 ${
-            isAvailable
+            canBuy
               ? "bg-teal-600 dark:bg-teal-400 hover:bg-teal-700 dark:hover:bg-teal-500 cursor-pointer"
-              : "bg-slate-400 dark:bg-slate-700 cursor-not-allowed line-through opacity-60"
+              : "bg-slate-400 dark:bg-slate-700 cursor-not-allowed opacity-60"
           }`}
-          onClick={(e) => {
-            if (!isAvailable || !product.product_url) {
+          onClick={(e: React.MouseEvent<HTMLAnchorElement>) => {
+            if (!canBuy) {
               e.preventDefault();
             }
           }}
         >
-          Buy Now
-          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2.5} stroke="currentColor" className="w-3.5 h-3.5">
-            <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
-          </svg>
+          {hasPrice ? "Buy Now" : "Check Back Soon"}
+          {canBuy && (
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2.5} stroke="currentColor" className="w-3.5 h-3.5">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+            </svg>
+          )}
         </a>
       </div>
     </div>
