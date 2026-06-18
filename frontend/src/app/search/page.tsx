@@ -2,7 +2,27 @@
 
 import React, { useState, useEffect, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
-import { API_BASE_URL, ProductResult } from "@/lib/api"; 
+import { API_BASE_URL } from "@/lib/api"; 
+import Image from "next/image";
+
+// Local ProductResult type because '@/lib/api' has no exported member 'ProductResult'
+interface ProductResult {
+  product_id: string;
+  product_title: string;
+  price_bdt: number;
+  retailer_name: string;
+  retailer_logo?: string;
+  product_url?: string;
+  availability: string;
+  match_score?: number;
+  scraped_at?: string;
+  _id: string;
+  slug: string;
+  brand?: string;
+  model: string;
+  image_url?: string; // Added image_url field
+}
+
 import ProgressCounter from "@/components/search/ProgressCounter";
 import PriceCard from "@/components/search/PriceCard";
 import SkeletonLoader from "@/components/search/SkeletonLoader";
@@ -16,7 +36,7 @@ function SearchResultsContent() {
   const [currentShopsChecked, setCurrentShopsChecked] = useState<number>(0);
   const [totalShops, setTotalShops] = useState<number>(15);
   const [isCompleted, setIsCompleted] = useState<boolean>(false);
-  const [error, setError] = useState<string | null>(null); // নতুন এরর স্টেট
+  const [error, setError] = useState<string | null>(null);
 
   const [sortOrder, setSortOrder] = useState<"asc" | "desc">("asc");
   const [inStockOnly, setInStockOnly] = useState<boolean>(false);
@@ -28,12 +48,11 @@ function SearchResultsContent() {
     setLoading(true);
     setCurrentShopsChecked(0);
     setIsCompleted(false);
-    setError(null); // নতুন সার্চে আগের এরর রিসেট
+    setError(null);
 
     const controller = new AbortController();
 
     async function connectStream() {
-      // API_BASE_URL না থাকলে ডিফল্ট পাইথন পোর্ট ৮০০০ ব্যাকআপ হিসেবে কাজ করবে
       const baseUrl = API_BASE_URL || "http://localhost:8000";
       const url = `${baseUrl}/api/v1/search?q=${encodeURIComponent(query)}`;
       
@@ -42,7 +61,7 @@ function SearchResultsContent() {
           signal: controller.signal,
           headers: {
             'Accept': 'text/event-stream',
-            'Cache-Control': 'no-cache', // Next.js বাফার/ক্যাশিং জনিত Failed to fetch রোধ করতে
+            'Cache-Control': 'no-cache',
             'Pragma': 'no-cache'
           }
         });
@@ -74,8 +93,8 @@ function SearchResultsContent() {
               const dataStr = trimmedLine.slice(6);
               try {
                 const rawData = JSON.parse(dataStr);
-console.log("rawdata:",rawData);
-                // ১. ব্যাকএন্ডের শেষ মেসেজ হ্যান্ডেলিং
+                console.log("rawdata:", rawData);
+
                 if (rawData.event === "done" || rawData.type === "done") {
                   setIsCompleted(true);
                   setLoading(false);
@@ -86,15 +105,20 @@ console.log("rawdata:",rawData);
                   return;
                 }
 
-                // ২. প্রোগ্রেস আপডেট
                 if (rawData.type === "progress") {
                   setCurrentShopsChecked(rawData.currentChecked);
                   if (rawData.totalShops) setTotalShops(rawData.totalShops);
                 } 
                 
-                // ৩. প্রোডাক্ট অবজেক্ট পুশ
                 else if (rawData.product_id && rawData.product_title) {
                   const mappedProduct: ProductResult = {
+                    _id: rawData._id || rawData.product_id,
+                    slug: rawData.slug ||
+                      rawData.product_title
+                        .toString()
+                        .toLowerCase()
+                        .replace(/\s+/g, "-")
+                        .replace(/[^a-z0-9-]/g, ""),
                     product_id: rawData.product_id,
                     product_title: rawData.product_title,
                     price_bdt: rawData.price_bdt,
@@ -103,7 +127,9 @@ console.log("rawdata:",rawData);
                     product_url: rawData.product_url,
                     availability: rawData.availability,
                     match_score: rawData.match_score || 0,
-                    scraped_at: rawData.scraped_at || ""
+                    scraped_at: rawData.scraped_at || "",
+                    model: "",
+                    image_url: rawData.image_url || "" // Added image_url mapping
                   };
 
                   setLoading(false);
@@ -115,7 +141,7 @@ console.log("rawdata:",rawData);
                   });
                 }
               } catch (parseError) {
-                // Heartbeat বা ফাকা লাইনের এরর ইগনোর করা হলো
+                // Heartbeat or empty line errors ignored
               }
             }
           }
@@ -124,7 +150,7 @@ console.log("rawdata:",rawData);
         if (err.name !== 'AbortError') {
           console.error("Stream reading error:", err);
           setError("Failed to connect to the scraping server. Please ensure the backend is running and CORS is allowed.");
-          setIsCompleted(false); // এরর খেলে ফেক কমপ্লিশন দেখানো বন্ধ
+          setIsCompleted(false);
         }
         setLoading(false);
       }
@@ -137,7 +163,6 @@ console.log("rawdata:",rawData);
     };
   }, [query]);
 
-  // ফিল্টার ও সর্ট লজিক
   const filteredProducts = products
     .filter((p) => (inStockOnly ? p.availability === "in_stock" : true))
     .sort((a, b) => {
@@ -174,7 +199,6 @@ console.log("rawdata:",rawData);
         />
       )}
 
-      {/* সার্ভার ডাউন বা কানেকশন এরর ইউআই */}
       {error && (
         <div className="max-w-xl mx-auto my-6 p-5 border border-red-200 bg-red-50 dark:bg-red-950/20 dark:border-red-900/50 rounded-2xl text-center">
           <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-10 h-10 text-red-500 mx-auto mb-3">
@@ -185,7 +209,6 @@ console.log("rawdata:",rawData);
         </div>
       )}
 
-      {/* Sort ও Filter UI কন্ট্রোল */}
       {!loading && products.length > 0 && !error && (
         <div className="flex flex-wrap items-center justify-between gap-4 bg-slate-50 dark:bg-slate-800/50 p-4 rounded-xl border border-slate-200 dark:border-slate-700 mb-6">
           <div className="flex items-center gap-3">
@@ -230,7 +253,7 @@ console.log("rawdata:",rawData);
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {filteredProducts.map((product) => (
-            <PriceCard key={product.product_id} product={product} />
+            <PriceCard key={product.product_id} product={{ ...product, brand: product.brand || "" }} />
           ))}
         </div>
       )}

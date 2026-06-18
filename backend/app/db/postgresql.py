@@ -46,8 +46,18 @@ async def _create_tables():
                 norm_query TEXT,
                 retailer VARCHAR(100),
                 ip_hash VARCHAR(64),
+                slug TEXT,
+                source VARCHAR(20) DEFAULT 'search',
                 created_at TIMESTAMPTZ DEFAULT NOW()
             )
+        """)
+
+        # Existing DB-তে যদি click_logs আগের schema দিয়ে already create হয়ে থাকে,
+        # উপরের CREATE TABLE তা স্পর্শ করবে না — তাই migrate করে দেওয়া হলো
+        await conn.execute("""
+            ALTER TABLE click_logs
+            ADD COLUMN IF NOT EXISTS slug TEXT,
+            ADD COLUMN IF NOT EXISTS source VARCHAR(20) DEFAULT 'search'
         """)
 
         await conn.execute("""
@@ -72,7 +82,6 @@ async def _create_tables():
                 error_message TEXT
             )
         """)
-
 
 # ── IP Hashing (DB-10) ──────────────────────────────────────
 

@@ -7,21 +7,21 @@ const teamMembers = [
     name:"Nishat Tasneem",
     role: "Frontend developer",
     university: "BUP, ICT Graduate",
-    image: "/images/team/sakib.jpg", // public ফোল্ডার থেকে পাথ
+   image: "/logos/nishat.jpeg", 
   },
   {
     id: 2,
     name: "Fabiha Tasnim",
     role: "Backend Developer",
     university: "BUP, ICT Graduate",
-    image: "/images/team/jannat.jpg",
+    image: "/logos/fabiha.png",
   },
   {
     id: 3,
     name: "Lobib Wasef",
     role: "Data Analyst",
     university: "BUP, ICT Graduate",
-    image: "/images/team/rakib.jpg",
+    image: "/logos/lobib.jpeg",
   },
   {
     id: 4,
@@ -42,7 +42,7 @@ const teamMembers = [
     name: "Anonna Tanjum",
     role: "QA Engineer",
     university: "BUP, ICT Graduate",
-    image: "/images/team/nusrat.jpg",
+    image: "/logos/anonna.jpeg",
   },
 ];
 
@@ -65,11 +65,11 @@ export default function ContactPage() {
         {/* ব্র্যানস্টেশনস লোগো ও টাইটেল সেকশন */}
         <div className="flex flex-col items-center justify-center mb-12">
           <div className="bg-white px-8 py-4 rounded-2xl border border-slate-200 shadow-sm mb-6 flex items-center justify-center">
-            <Image 
-              src="https://placehold.co/180x50/1e293b/ffffff?text=Branstations" 
-              alt="Branstations Logo" 
-              width={180} 
-              height={50} 
+            <Image
+              src="/logos/Brain-station-23-ltd.jpg"
+              alt="Branstations Logo"
+              width={180}
+              height={50}
               className="object-contain"
             />
           </div>

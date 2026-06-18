@@ -55,7 +55,7 @@ export default function Navbar() {
             <Link href="/brands" className={getLinkStyle("/brands")}>By Brands</Link>
             <Link href="/budget" className={getLinkStyle("/budget")}>By Budget</Link>
             <Link href="/compare" className={getLinkStyle("/compare")}>Compare</Link>
-            <Link href="/top-deals" className={getLinkStyle("/top-deals")}>Top Deals</Link>
+            <Link href="/about" className={getLinkStyle("/about")}>About us</Link>
           </div>
 
           {/* 🔍 ३. ডেক্সটপ সার্চবার এবং সাইন ইন বাটন */}
@@ -101,7 +101,7 @@ export default function Navbar() {
             <Link href="/brands" onClick={() => setIsOpen(false)} className={getMobileLinkStyle("/brands")}>By Brands</Link>
             <Link href="/budget" onClick={() => setIsOpen(false)} className={getMobileLinkStyle("/budget")}>By Budget</Link>
             <Link href="/compare" onClick={() => setIsOpen(false)} className={getMobileLinkStyle("/compare")}>Compare</Link>
-            <Link href="/top-deals" onClick={() => setIsOpen(false)} className={getMobileLinkStyle("/top-deals")}>Top Deals</Link>
+            <Link href="/about" onClick={() => setIsOpen(false)} className={getMobileLinkStyle("/about")}>About us</Link>
           </div>
 
           {/* মোবাইল ভিউ সার্চবার */}
