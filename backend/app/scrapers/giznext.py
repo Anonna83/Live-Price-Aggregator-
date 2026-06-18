@@ -1,5 +1,6 @@
 import asyncio
 import aiohttp
+from keywords import skip_keywords
 
 async def search_giznext(query: str) -> list:
     url = "https://api.giznext.com/api/v1/elastic/search"
@@ -13,20 +14,7 @@ async def search_giznext(query: str) -> list:
         "Referer": "https://giznext.com/",
         "Origin": "https://giznext.com",
     }
-    skip_keywords = [
-        # accessories
-        "case", "cover", "charger", "cable", "earphone",
-        "buds", "glass", "protector", "holder", "adapter",
-        "hub", "stand", "power bank", "tempered", "screen",
-        # laptops & others
-        "laptop", "notebook", "macbook", "chromebook",
-        "tablet", "ipad", "watch", "smartwatch", "band",
-        "monitor", "keyboard", "mouse", "router", "modem",
-        "printer", "scanner", "camera", "speaker", "headphone",
-        "headset", "airpods", "processor", "ram", "ssd", "hdd",
-        "graphics", "gpu", "cpu", "motherboard", "cooler",
-        "ups", "charger", "tv", "television",
-    ]
+
     try:
         async with aiohttp.ClientSession() as session:
             async with session.get(url, params=params, headers=headers) as resp:

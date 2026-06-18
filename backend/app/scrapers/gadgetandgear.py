@@ -1,4 +1,5 @@
 import aiohttp
+from keywords import skip_keywords
 
 
 async def search_gadgetgear(query: str) -> list:
@@ -10,20 +11,7 @@ async def search_gadgetgear(query: str) -> list:
         "Referer": "https://gadgetandgear.com/",
         "Origin": "https://gadgetandgear.com",
     }
-    skip_keywords = [
-        # accessories
-        "case", "cover", "charger", "cable", "earphone",
-        "buds", "glass", "protector", "holder", "adapter",
-        "hub", "stand", "power bank", "tempered", "screen",
-        # laptops & others
-        "laptop", "notebook", "macbook", "chromebook",
-        "tablet", "ipad", "watch", "smartwatch", "band",
-        "monitor", "keyboard", "mouse", "router", "modem",
-        "printer", "scanner", "camera", "speaker", "headphone",
-        "headset", "airpods", "processor", "ram", "ssd", "hdd",
-        "graphics", "gpu", "cpu", "motherboard", "cooler",
-        "ups", "charger", "tv", "television",
-    ]    
+
     try:
         async with aiohttp.ClientSession() as session:
             async with session.get(url, params=params, headers=headers) as resp:
@@ -35,16 +23,7 @@ async def search_gadgetgear(query: str) -> list:
             name = item.get("name") or item.get("title") or item.get("text", "")
             if any(kw in name.lower() for kw in skip_keywords):
                 continue
-            # price = item.get("discounted_price") or item.get("price", 0)
-            # price_int = int(float(str(price).replace(",", "")))
-            # in_stock = "stock" in item.get("stockStatus", "").lower()
-            # results.append({
-            #     "retailer": "Gadget & Gear",
-            #     "name": item.get("name", ""),
-            #     "price": price_int,
-            #     "url": f"https://gadgetandgear.com/product/{item.get('slug', '')}",
-            #     "in_stock": in_stock,
-            # })
+
             regular = item.get("price", 0)
             sale = item.get("discounted_price") or regular
 
