@@ -1,0 +1,30 @@
+name: Weekly ML Snapshot
+
+on:
+  schedule:
+    - cron: '0 1 * * *'  # রোজ রাত ১টায় UTC (বাংলাদেশ সকাল ৭টা)
+  workflow_dispatch:      # Manual run এর জন্য
+
+jobs:
+  weekly-ml:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install -r backend/requirements.txt
+
+      - name: Run weekly ML pipeline
+        working-directory: backend/app/ml
+        run: python post_trending.py --mode weekly
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          TRENDING_ML_URL: ${{ secrets.TRENDING_ML_URL }}
+          ADMIN_SECRET_KEY: ${{ secrets.ADMIN_SECRET_KEY }}
