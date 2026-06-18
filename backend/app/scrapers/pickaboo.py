@@ -1,10 +1,25 @@
 import aiohttp
+import os
+from dotenv import load_dotenv
+
+ROOT_DIR = os.path.dirname(
+    os.path.dirname(
+        os.path.dirname(
+            os.path.dirname(os.path.abspath(__file__))
+        )
+    )
+)
+load_dotenv(os.path.join(ROOT_DIR, ".env"))
 
 
 async def search_pickaboo(query: str) -> list:
+    api_key = os.getenv("PICKABOO_API_KEY", "")
+    if not api_key:
+        print("Pickaboo: API key missing")
+        return []
     url = "https://searchserverapi.com/getresults"
     params = {
-        "api_key": "6W7Z0N7U0T",
+        "api_key": api_key,
         "q": query,
         "maxResults": 20,
         "startIndex": 0,
@@ -41,15 +56,7 @@ async def search_pickaboo(query: str) -> list:
             name = item.get("name") or item.get("title") or item.get("text", "")
             if any(kw in name.lower() for kw in skip_keywords):
                 continue
-            # price_int = int(float(str(item.get("price", 0)).replace(",", "")))
-            # in_stock = int(item.get("quantity", 0)) > 0
-            # results.append({
-            #     "retailer": "Pickaboo",
-            #     "name": item.get("title", ""),
-            #     "price": price_int,
-            #     "url": f"https://pickaboo.com/product-detail/{item.get('url_key', '')}",
-            #     "in_stock": in_stock,
-            # })
+            
             try:
                 price_int = int(float(str(item.get("price", 0)).replace(",", "")))
                 list_price = int(float(str(item.get("list_price", 0)).replace(",", "")))
