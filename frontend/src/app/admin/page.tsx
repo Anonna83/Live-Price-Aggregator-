@@ -18,6 +18,7 @@ import WeeklyClusterInsight from "./_components/WeeklyClusterInsight";
 import WeeklyTrendingChart from "./_components/WeeklyTrendingChart";
 import WeeklyIntentChart from "./_components/WeeklyIntentChart";
 import WeeklyBreakdownTable from "./_components/WeeklyBreakdownTable";
+import ClickStatsPanel from "./_components/ClickStatsPanel";
 
 function Tooltip({
   children,
@@ -162,8 +163,8 @@ export default function AdminDashboard() {
   const [isRefreshing, setIsRefreshing] = useState(false);
 
   const overviewRef = useRef<HTMLDivElement>(null);
-  const mlInsightsRef = useRef<HTMLDivElement>(null);
   const scrapersRef = useRef<HTMLDivElement>(null);
+  const mlInsightsRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!autoRefresh) return;
@@ -179,8 +180,8 @@ export default function AdminDashboard() {
     "ctrl+d": () => setActiveView("daily"),
     "ctrl+w": () => setActiveView("weekly"),
     "ctrl+1": () => scrollToSection(overviewRef, "overview"),
-    "ctrl+2": () => scrollToSection(mlInsightsRef, "ml-insights"),
-    "ctrl+3": () => scrollToSection(scrapersRef, "scrapers"),
+    "ctrl+2": () => scrollToSection(scrapersRef, "scrapers"),
+    "ctrl+3": () => scrollToSection(mlInsightsRef, "ml-insights"),
   });
 
   useEffect(() => {
@@ -188,8 +189,8 @@ export default function AdminDashboard() {
       const scrollPosition = window.scrollY + 120;
       const sections = [
         { id: "overview", ref: overviewRef },
-        { id: "ml-insights", ref: mlInsightsRef },
         { id: "scrapers", ref: scrapersRef },
+        { id: "ml-insights", ref: mlInsightsRef },
       ];
       for (const section of sections) {
         if (section.ref.current) {
@@ -244,20 +245,20 @@ export default function AdminDashboard() {
       ),
     },
     {
-      id: "ml-insights",
-      label: "ML Insights",
-      icon: (
-        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
-        </svg>
-      ),
-    },
-    {
       id: "scrapers",
       label: "Scrapers",
       icon: (
         <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+        </svg>
+      ),
+    },
+    {
+      id: "ml-insights",
+      label: "ML Insights",
+      icon: (
+        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
         </svg>
       ),
     },
@@ -276,8 +277,9 @@ export default function AdminDashboard() {
       </button>
 
       <aside
-        className={`fixed top-0 left-0 h-full w-64 bg-white border-r border-gray-200 flex flex-col justify-between transition-transform duration-300 z-40 shadow-sm ${sidebarOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"
-          }`}
+        className={`fixed top-0 left-0 h-full w-64 bg-white border-r border-gray-200 flex flex-col justify-between transition-transform duration-300 z-40 shadow-sm ${
+          sidebarOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"
+        }`}
       >
         <div>
           <div className="px-6 py-5 border-b border-gray-100 flex justify-between items-center bg-[#064e3b]">
@@ -304,15 +306,16 @@ export default function AdminDashboard() {
                   onClick={() => {
                     if (link.id === "overview")
                       scrollToSection(overviewRef, link.id);
-                    else if (link.id === "ml-insights")
-                      scrollToSection(mlInsightsRef, link.id);
                     else if (link.id === "scrapers")
                       scrollToSection(scrapersRef, link.id);
+                    else if (link.id === "ml-insights")
+                      scrollToSection(mlInsightsRef, link.id);
                   }}
-                  className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all ${activeSection === link.id
+                  className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all ${
+                    activeSection === link.id
                       ? "bg-[#064e3b] text-white shadow-md"
                       : "text-slate-600 hover:bg-slate-50 hover:text-[#064e3b]"
-                    }`}
+                  }`}
                 >
                   {link.icon}
                   {link.label}
@@ -330,8 +333,9 @@ export default function AdminDashboard() {
                 <div className="flex items-center justify-between text-sm">
                   <span className="text-slate-500">Auto-refresh</span>
                   <span
-                    className={`font-medium text-xs ${autoRefresh ? "text-emerald-600" : "text-slate-400"
-                      }`}
+                    className={`font-medium text-xs ${
+                      autoRefresh ? "text-emerald-600" : "text-slate-400"
+                    }`}
                   >
                     {autoRefresh ? "ON" : "OFF"}
                   </span>
@@ -399,8 +403,7 @@ export default function AdminDashboard() {
                     <kbd className="px-1.5 py-0.5 bg-slate-100 rounded text-[10px] font-mono border border-slate-200">
                       Ctrl+R
                     </kbd>{" "}
-                    refresh
-                    {" "}
+                    refresh{" "}
                     <kbd className="px-1.5 py-0.5 bg-slate-100 rounded text-[10px] font-mono border border-slate-200">
                       Ctrl+L
                     </kbd>{" "}
@@ -409,15 +412,15 @@ export default function AdminDashboard() {
                 </p>
               </div>
               <div className="flex flex-col gap-3 w-full lg:w-auto">
-                {/* Row 1 — Daily/Weekly toggle বড় করে */}
                 <div className="flex justify-end">
                   <div className="flex items-center bg-slate-100 rounded-xl p-1.5 border border-slate-200 gap-1">
                     <button
                       onClick={() => setActiveView("daily")}
-                      className={`flex items-center gap-2 text-sm px-6 py-2.5 rounded-lg font-semibold transition-all ${activeView === "daily"
+                      className={`flex items-center gap-2 text-sm px-6 py-2.5 rounded-lg font-semibold transition-all ${
+                        activeView === "daily"
                           ? "bg-[#064e3b] text-white shadow-md"
                           : "text-slate-500 hover:text-slate-700 hover:bg-white"
-                        }`}
+                      }`}
                     >
                       <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
@@ -426,10 +429,11 @@ export default function AdminDashboard() {
                     </button>
                     <button
                       onClick={() => setActiveView("weekly")}
-                      className={`flex items-center gap-2 text-sm px-6 py-2.5 rounded-lg font-semibold transition-all ${activeView === "weekly"
+                      className={`flex items-center gap-2 text-sm px-6 py-2.5 rounded-lg font-semibold transition-all ${
+                        activeView === "weekly"
                           ? "bg-[#064e3b] text-white shadow-md"
                           : "text-slate-500 hover:text-slate-700 hover:bg-white"
-                        }`}
+                      }`}
                     >
                       <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
@@ -438,15 +442,14 @@ export default function AdminDashboard() {
                     </button>
                   </div>
                 </div>
-
-                {/* Row 2 — বাকি buttons */}
                 <div className="flex items-center gap-2 flex-wrap justify-end">
                   <button
                     onClick={() => setAutoRefresh(!autoRefresh)}
-                    className={`flex items-center gap-2 text-sm px-3 py-2 rounded-lg transition-all ${autoRefresh
+                    className={`flex items-center gap-2 text-sm px-3 py-2 rounded-lg transition-all ${
+                      autoRefresh
                         ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
                         : "bg-white border border-gray-200 text-slate-600 hover:border-emerald-300"
-                      }`}
+                    }`}
                   >
                     <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
@@ -483,6 +486,7 @@ export default function AdminDashboard() {
           </div>
         </div>
 
+        {/* 1. Overview */}
         <div ref={overviewRef} className="scroll-mt-24">
           <div className="flex items-center gap-3 mb-2">
             <h2 className="text-xl font-bold text-slate-800">Overview</h2>
@@ -499,6 +503,9 @@ export default function AdminDashboard() {
               <div className="mt-6">
                 <MetricCards key={`metrics-${refreshKey}`} />
               </div>
+              <div className="mt-6">
+                <ClickStatsPanel key={`clicks-${refreshKey}`} activeView={activeView} />
+              </div>
             </>
           ) : (
             <>
@@ -506,15 +513,37 @@ export default function AdminDashboard() {
               <div className="mt-6">
                 <WeeklyMetricCards />
               </div>
+              <div className="mt-6">
+                <ClickStatsPanel key={`clicks-${refreshKey}`} activeView={activeView} />
+              </div>
             </>
           )}
         </div>
 
-        <div ref={mlInsightsRef} className="scroll-mt-24 mt-12">
+        {/* 2. Scrapers */}
+        <div ref={scrapersRef} className="scroll-mt-24 mt-12">
+          <div className="flex items-center gap-3 mb-2">
+            <h2 className="text-xl font-bold text-slate-800">Scrapers</h2>
+            <span className="text-xs text-slate-400 font-mono bg-slate-100 px-2 py-0.5 rounded-lg border border-slate-200">
+              Ctrl+2
+            </span>
+          </div>
+          <p className="text-slate-500 text-sm mb-6">
+            Monitor scraper health and performance
+          </p>
+          {activeView === "daily" ? (
+            <ScraperTable key={`scraper-${refreshKey}`} />
+          ) : (
+            <WeeklyBreakdownTable />
+          )}
+        </div>
+
+        {/* 3. ML Insights */}
+        <div ref={mlInsightsRef} className="scroll-mt-24 mt-12 pb-10">
           <div className="flex items-center gap-3 mb-2">
             <h2 className="text-xl font-bold text-slate-800">ML Insights</h2>
             <span className="text-xs text-slate-400 font-mono bg-slate-100 px-2 py-0.5 rounded-lg border border-slate-200">
-              Ctrl+2
+              Ctrl+3
             </span>
           </div>
           <p className="text-slate-500 text-sm mb-6">
@@ -548,23 +577,6 @@ export default function AdminDashboard() {
                 </Tooltip>
               </div>
             </>
-          )}
-        </div>
-
-        <div ref={scrapersRef} className="scroll-mt-24 mt-12 pb-10">
-          <div className="flex items-center gap-3 mb-2">
-            <h2 className="text-xl font-bold text-slate-800">Scrapers</h2>
-            <span className="text-xs text-slate-400 font-mono bg-slate-100 px-2 py-0.5 rounded-lg border border-slate-200">
-              Ctrl+3
-            </span>
-          </div>
-          <p className="text-slate-500 text-sm mb-6">
-            Monitor scraper health and performance
-          </p>
-          {activeView === "daily" ? (
-            <ScraperTable key={`scraper-${refreshKey}`} />
-          ) : (
-            <WeeklyBreakdownTable />
           )}
         </div>
 

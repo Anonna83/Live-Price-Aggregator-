@@ -1,8 +1,8 @@
 "use client";
 
 import {
-  AreaChart,
-  Area,
+  LineChart,
+  Line,
   XAxis,
   YAxis,
   Tooltip,
@@ -29,28 +29,23 @@ interface CustomTooltipProps {
 function CustomTooltip({ active, payload, label }: CustomTooltipProps) {
   if (!active || !payload || !payload.length) return null;
 
+  const sorted = [...payload]
+    .filter((p) => p.value != null)
+    .sort((a, b) => a.value - b.value);
+
   return (
     <div className="bg-white border border-gray-200 rounded-xl shadow-lg p-4 text-xs min-w-52">
       <p className="font-bold text-slate-700 mb-3 text-sm">{label}</p>
       <div className="flex flex-col gap-2">
-        {payload
-          .filter((p: any) => p.value > 0)
-          .sort((a: any, b: any) => b.value - a.value)
-          .map((p: any) => (
-            <div
-              key={p.dataKey}
-              className="flex items-center justify-between gap-6"
-            >
-              <div className="flex items-center gap-2">
-                <div
-                  className="w-2.5 h-2.5 rounded-full"
-                  style={{ background: p.color }}
-                />
-                <span className="text-slate-600 capitalize">{p.dataKey}</span>
-              </div>
-              <span className="font-bold text-slate-800">{p.value}</span>
+        {sorted.map((p: any) => (
+          <div key={p.dataKey} className="flex items-center justify-between gap-6">
+            <div className="flex items-center gap-2">
+              <div className="w-2.5 h-2.5 rounded-full" style={{ background: p.color }} />
+              <span className="text-slate-600 capitalize">{p.dataKey}</span>
             </div>
-          ))}
+            <span className="font-bold text-slate-800">#{p.value}</span>
+          </div>
+        ))}
       </div>
     </div>
   );
@@ -65,9 +60,7 @@ export default function WeeklyTrendingChart() {
     );
   }
 
-  if (data.length === 0) {
-    return null;
-  }
+  if (data.length === 0) return null;
 
   const allQueries: Record<string, number> = {};
   data.forEach((d) => {
@@ -81,26 +74,36 @@ export default function WeeklyTrendingChart() {
     .slice(0, 5)
     .map(([query]) => query);
 
+  // প্রতিটা দিনে query গুলোকে rank করো (1 = most searched)
   const chartData = data.map((d) => {
-    const entry: Record<string, any> = {
-      date: d.date.slice(5),
-    };
+    const entry: Record<string, any> = { date: d.date.slice(5) };
+
+    const dayQueries = [...d.top_queries].sort(
+      (a, b) => b.cluster_size - a.cluster_size
+    );
+
     top5Queries.forEach((query) => {
-      const match = d.top_queries.find((q) => q.query === query);
-      entry[query] = match?.cluster_size ?? 0;
+      const rankIndex = dayQueries.findIndex((q) => q.query === query);
+      entry[query] = rankIndex === -1 ? null : rankIndex + 1;
     });
+
     return entry;
   });
 
   const totalSpikes = data.reduce((sum, d) => sum + d.spike_count, 0);
+  const maxRank = Math.max(
+    ...chartData.flatMap((d) =>
+      top5Queries.map((q) => d[q] ?? 0).filter(Boolean)
+    )
+  );
 
   return (
     <div className="bg-white border border-gray-200 rounded-xl p-6 mb-8">
       <div className="flex items-center justify-between mb-6">
         <div>
-          <h2 className="text-slate-800 font-semibold">Weekly Query Trends</h2>
+          <h2 className="text-slate-800 font-semibold">Weekly Query Rankings</h2>
           <p className="text-xs text-slate-400 mt-0.5">
-            Daily search volume for top 5 queries over the past {data.length} days.
+            Rank position of top 5 queries over {data.length} days — lower is better.
           </p>
         </div>
         {totalSpikes > 0 && (
@@ -111,33 +114,10 @@ export default function WeeklyTrendingChart() {
       </div>
 
       <ResponsiveContainer width="100%" height={280}>
-        <AreaChart
+        <LineChart
           data={chartData}
-          margin={{ top: 4, right: 16, left: 0, bottom: 4 }}
+          margin={{ top: 8, right: 16, left: 0, bottom: 4 }}
         >
-          <defs>
-            {top5Queries.map((query, index) => (
-              <linearGradient
-                key={query}
-                id={`gradient-${index}`}
-                x1="0"
-                y1="0"
-                x2="0"
-                y2="1"
-              >
-                <stop
-                  offset="5%"
-                  stopColor={QUERY_COLORS[index % QUERY_COLORS.length]}
-                  stopOpacity={0.2}
-                />
-                <stop
-                  offset="95%"
-                  stopColor={QUERY_COLORS[index % QUERY_COLORS.length]}
-                  stopOpacity={0}
-                />
-              </linearGradient>
-            ))}
-          </defs>
           <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" />
           <XAxis
             dataKey="date"
@@ -146,24 +126,28 @@ export default function WeeklyTrendingChart() {
             tickLine={false}
           />
           <YAxis
+            reversed
+            domain={[1, maxRank + 1]}
+            tickCount={maxRank + 1}
             tick={{ fontSize: 11, fill: "#94a3b8" }}
             axisLine={false}
             tickLine={false}
+            tickFormatter={(v) => `#${v}`}
           />
           <Tooltip content={<CustomTooltip />} />
           {top5Queries.map((query, index) => (
-            <Area
+            <Line
               key={query}
               type="monotone"
               dataKey={query}
               stroke={QUERY_COLORS[index % QUERY_COLORS.length]}
               strokeWidth={2.5}
-              fill={`url(#gradient-${index})`}
-              dot={{ r: 4, fill: QUERY_COLORS[index % QUERY_COLORS.length], strokeWidth: 0 }}
-              activeDot={{ r: 6, strokeWidth: 2, stroke: "#fff" }}
+              dot={{ r: 5, fill: QUERY_COLORS[index % QUERY_COLORS.length], strokeWidth: 2, stroke: "#fff" }}
+              activeDot={{ r: 7, strokeWidth: 2, stroke: "#fff" }}
+              connectNulls={false}
             />
           ))}
-        </AreaChart>
+        </LineChart>
       </ResponsiveContainer>
 
       <div className="flex items-center gap-4 mt-4 flex-wrap">

@@ -62,7 +62,7 @@ export default function ClusterInsightPanel() {
 
   if (loading) {
     return (
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+      <div className="grid grid-cols-2 gap-4 mb-8">
         {[1, 2, 3, 4, 5, 6].map((i) => (
           <div
             key={i}
@@ -177,7 +177,7 @@ export default function ClusterInsightPanel() {
           ))}
         </div>
       </div>
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div className="grid grid-cols-2 gap-4">
         {stats.map((stat) => (
           <Tooltip key={stat.label} text={stat.tooltip}>
             <div

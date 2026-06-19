@@ -112,7 +112,7 @@ export default function WeeklyClusterInsight() {
           ))}
         </div>
       </div>
-      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+      <div className="grid grid-cols-2 gap-4">
         {stats.map((stat) => (
           <div
             key={stat.label}
