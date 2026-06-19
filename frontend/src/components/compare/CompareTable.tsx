@@ -44,6 +44,8 @@ interface CompareTableProps {
   product2: Product | null;
 }
 
+
+
 export default function CompareTable({ product1, product2 }: CompareTableProps) {
   
   // ১. ডাইনামিক নাম ডিটেকশন হেল্পার (undefined এরর প্রোটেকশন)
@@ -161,101 +163,7 @@ export default function CompareTable({ product1, product2 }: CompareTableProps) 
       </div>
 
       {/* ----------------- শর্ত ২ ও ৩: শপ লিস্ট টেবিল (Ascending Sort + Buy Now) ----------------- */}
-      <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-700 overflow-hidden shadow-xs">
-        <div className="p-4 bg-slate-50 dark:bg-slate-800/50 border-b border-slate-200 dark:border-slate-700">
-          <h2 className="text-base font-black text-slate-800 dark:text-white uppercase tracking-wider flex items-center gap-2">
-            🛒 Available Shop Offers & Pricing
-          </h2>
-        </div>
-        
-        <div className="overflow-x-auto">
-          <table className="w-full text-left border-collapse table-fixed min-w-[600px]">
-            <thead>
-              <tr className="bg-slate-50/50 dark:bg-slate-800/30 text-slate-500 dark:text-slate-400 font-extrabold text-xs uppercase tracking-wider border-b border-slate-200 dark:border-slate-700">
-                <th className="p-4 w-1/4 border-r border-slate-200 dark:border-slate-700">Retailers</th>
-                <th className="p-4 w-3/8 border-r border-slate-200 dark:border-slate-700 text-center text-slate-800 dark:text-white normal-case font-black text-sm">
-                  {product1 ? getTitle(product1) : "Product 1 Offers"}
-                </th>
-                <th className="p-4 w-3/8 text-center text-slate-800 dark:text-white normal-case font-black text-sm">
-                  {product2 ? getTitle(product2) : "Product 2 Offers"}
-                </th>
-              </tr>
-            </thead>
-            
-            <tbody className="divide-y divide-slate-100 dark:divide-slate-800 text-sm font-semibold">
-              <tr>
-                <td className="p-4 font-black text-slate-600 dark:text-slate-400 align-top border-r border-slate-100 dark:border-slate-800 bg-slate-50/10 dark:bg-slate-800/5">
-                  Offers List <br />
-                  <span className="text-[10px] font-normal text-emerald-600 dark:text-emerald-400 block mt-1 normal-case">
-                    ↑ Sorted from lowest price
-                  </span>
-                </td>
-                
-                {/* Product 1 শপগুলোর ডাইনামিক ও সর্টেড লিস্ট */}
-                <td className="p-3 align-top border-r border-slate-100 dark:border-slate-800">
-                  {product1 && getSortedOffers(product1).length > 0 ? (
-                    <div className="flex flex-col gap-2.5">
-                      {getSortedOffers(product1).map((offer, index) => (
-                        <div key={index} className="flex items-center justify-between p-3 bg-slate-50 dark:bg-slate-800/40 rounded-xl border border-slate-200/60 dark:border-slate-700/50 shadow-2xs hover:border-teal-500/30 transition-all">
-                          <div className="flex flex-col min-w-0 flex-1 pr-2">
-                            <span className="text-xs uppercase font-black text-slate-700 dark:text-slate-300 truncate">
-                              {offer.retailer_name}
-                            </span>
-                            <span className={`text-[10px] font-bold ${offer.availability === "in_stock" || offer.availability === "Available" ? "text-emerald-500" : "text-rose-500"}`}>
-                              {offer.availability === "in_stock" || offer.availability === "Available" ? "● In Stock" : "● Out of Stock"}
-                            </span>
-                          </div>
-                          <div className="flex items-center gap-3 shrink-0">
-                            <span className="text-sm font-black text-teal-600 dark:text-teal-400">
-                              ৳{(offer.price_bdt ?? 0).toLocaleString()}
-                            </span>
-                            <Link href={offer.product_url} target="_blank" className="px-3 py-1.5 bg-teal-600 hover:bg-teal-700 text-white text-xs font-black rounded-lg transition-colors shadow-2xs">
-                              Buy Now
-                            </Link>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  ) : (
-                    <div className="text-center py-8 text-xs text-slate-400 dark:text-slate-500 font-bold">- No Shop Offers Found -</div>
-                  )}
-                </td>
-
-                {/* Product 2 শপগুলোর ডাইনামিক ও সর্টেড লিস্ট */}
-                <td className="p-3 align-top">
-                  {product2 && getSortedOffers(product2).length > 0 ? (
-                    <div className="flex flex-col gap-2.5">
-                      {getSortedOffers(product2).map((offer, index) => (
-                        <div key={index} className="flex items-center justify-between p-3 bg-slate-50 dark:bg-slate-800/40 rounded-xl border border-slate-200/60 dark:border-slate-700/50 shadow-2xs hover:border-teal-500/30 transition-all">
-                          <div className="flex flex-col min-w-0 flex-1 pr-2">
-                            <span className="text-xs uppercase font-black text-slate-700 dark:text-slate-300 truncate">
-                              {offer.retailer_name}
-                            </span>
-                            <span className={`text-[10px] font-bold ${offer.availability === "in_stock" || offer.availability === "Available" ? "text-emerald-500" : "text-rose-500"}`}>
-                              {offer.availability === "in_stock" || offer.availability === "Available" ? "● In Stock" : "● Out of Stock"}
-                            </span>
-                          </div>
-                          <div className="flex items-center gap-3 shrink-0">
-                            <span className="text-sm font-black text-teal-600 dark:text-teal-400">
-                              ৳{(offer.price_bdt ?? 0).toLocaleString()}
-                            </span>
-                            <Link href={offer.product_url} target="_blank" className="px-3 py-1.5 bg-teal-600 hover:bg-teal-700 text-white text-xs font-black rounded-lg transition-colors shadow-2xs">
-                              Buy Now
-                            </Link>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  ) : (
-                    <div className="text-center py-8 text-xs text-slate-400 dark:text-slate-500 font-bold">- No Shop Offers Found -</div>
-                  )}
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-
+      
       {/* ----------------- শর্ত ৪: SIDE-BY-SIDE SPECIFICATION TABLE ----------------- */}
       <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-700 overflow-hidden shadow-xs">
         <div className="p-4 bg-slate-50 dark:bg-slate-800/50 border-b border-slate-200 dark:border-slate-700">

@@ -1,4 +1,5 @@
 import asyncio
+import argparse
 import requests
 import math
 import os
@@ -141,14 +142,16 @@ def save_daily_snapshot(payload):
     with open(snapshot_path, "w") as f:
         json.dump(snapshot, f, indent=2)
 
-    print(f"Snapshot saved: {snapshot_path}")
+    print(f"Daily snapshot saved: {snapshot_path}")
     return snapshot_path
 
-def post_weekly_snapshot(payload):
-    today = datetime.utcnow().strftime("%Y-%m-%d")
-    generated_at = datetime.utcnow().isoformat()
 
-    intent_distribution: dict = {}
+def save_weekly_snapshot(payload):
+    os.makedirs(SNAPSHOT_DIR, exist_ok=True)
+    today = datetime.utcnow().strftime("%Y-%m-%d")
+    snapshot_path = os.path.join(SNAPSHOT_DIR, f"weekly_{today}.json")
+
+    intent_distribution = {}
     for item in payload:
         intent = item["intent"]
         intent_distribution[intent] = (
@@ -157,7 +160,7 @@ def post_weekly_snapshot(payload):
 
     snapshot = {
         "date": today,
-        "generated_at": generated_at,
+        "generated_at": datetime.utcnow().isoformat(),
         "total_clusters": len(payload),
         "spike_count": sum(1 for p in payload if p["is_spike"]),
         "dead_count": sum(1 for p in payload if p["is_dead"]),
@@ -165,6 +168,16 @@ def post_weekly_snapshot(payload):
         "intent_distribution": intent_distribution,
         "top_queries": payload[:10],
     }
+
+    with open(snapshot_path, "w") as f:
+        json.dump(snapshot, f, indent=2)
+
+    print(f"Weekly snapshot saved: {snapshot_path}")
+    return snapshot_path, snapshot
+
+
+def post_weekly_snapshot(payload):
+    snapshot_path, snapshot = save_weekly_snapshot(payload)
 
     weekly_url = os.getenv("TRENDING_ML_URL", "").replace(
         "trending-ml", "weekly-snapshot"
@@ -175,60 +188,81 @@ def post_weekly_snapshot(payload):
         json=snapshot,
         headers={"X-Admin-Key": ADMIN_SECRET_KEY}
     )
-    print(f"Weekly snapshot status: {response.status_code}")
+    print(f"Weekly snapshot POST status: {response.status_code}")
     return snapshot
 
-async def main():
+
+async def run_daily():
     print("=== Daily ML Pipeline ===")
     daily_df = await fetch_search_logs(mode="daily")
 
     if daily_df.empty:
         print("No daily data found. Skipping daily pipeline.")
-    else:
-        cluster_df = cluster_queries(daily_df)
-        spike_df = detect_spikes(daily_df)
-        regret_df = detect_regrets(daily_df)
-        dead_df = detect_dead_queries(daily_df)
+        return
 
-        payload = build_payload(cluster_df, spike_df, regret_df, dead_df)
+    cluster_df = cluster_queries(daily_df)
+    spike_df = detect_spikes(daily_df)
+    regret_df = detect_regrets(daily_df)
+    dead_df = detect_dead_queries(daily_df)
 
-        print(f"\nPosting {len(payload)} trending queries...")
-        for item in payload[:5]:
-            print(
-                f"  {item['query']}: intent={item['intent']} | "
-                f"quality={item['quality_label']} | "
-                f"velocity={item['velocity']}% | "
-                f"regret={item['is_regret']} | "
-                f"dead={item['is_dead']}"
-            )
+    payload = build_payload(cluster_df, spike_df, regret_df, dead_df)
 
-        response = requests.post(
-            TRENDING_ML_URL,
-            json=payload,
-            headers={"X-Admin-Key": ADMIN_SECRET_KEY}
+    print(f"\nPosting {len(payload)} trending queries...")
+    for item in payload[:5]:
+        print(
+            f"  {item['query']}: intent={item['intent']} | "
+            f"quality={item['quality_label']} | "
+            f"velocity={item['velocity']}% | "
+            f"regret={item['is_regret']} | "
+            f"dead={item['is_dead']}"
         )
-        print(f"Daily Status: {response.status_code}")
-        print(f"Daily Response: {response.text}")
 
-        save_daily_snapshot(payload)
+    response = requests.post(
+        TRENDING_ML_URL,
+        json=payload,
+        headers={"X-Admin-Key": ADMIN_SECRET_KEY}
+    )
+    print(f"Daily POST status: {response.status_code}")
+    print(f"Daily POST response: {response.text}")
 
-    print("\n=== Weekly ML Pipeline ===")
+    save_daily_snapshot(payload)
+
+
+async def run_weekly():
+    print("=== Weekly ML Pipeline ===")
     weekly_df = await fetch_search_logs(mode="weekly")
 
     if weekly_df.empty:
         print("No weekly data found. Skipping weekly snapshot.")
-    else:
-        weekly_cluster_df = cluster_queries(weekly_df)
-        weekly_spike_df = detect_spikes(weekly_df)
-        weekly_regret_df = detect_regrets(weekly_df)
-        weekly_dead_df = detect_dead_queries(weekly_df)
+        return
 
-        weekly_payload = build_payload(
-            weekly_cluster_df, weekly_spike_df, weekly_regret_df, weekly_dead_df
-        )
+    weekly_cluster_df = cluster_queries(weekly_df)
+    weekly_spike_df = detect_spikes(weekly_df)
+    weekly_regret_df = detect_regrets(weekly_df)
+    weekly_dead_df = detect_dead_queries(weekly_df)
 
-        post_weekly_snapshot(weekly_payload)
+    weekly_payload = build_payload(
+        weekly_cluster_df, weekly_spike_df, weekly_regret_df, weekly_dead_df
+    )
+
+    post_weekly_snapshot(weekly_payload)
+
+
+async def main(mode="both"):
+    if mode in ("daily", "both"):
+        await run_daily()
+
+    if mode in ("weekly", "both"):
+        await run_weekly()
 
 
 if __name__ == "__main__":
-    asyncio.run(main())
+    parser = argparse.ArgumentParser(description="TechPrice BD ML Pipeline")
+    parser.add_argument(
+        "--mode",
+        choices=["daily", "weekly", "both"],
+        default="both",
+        help="Run mode: daily, weekly, or both (default: both)"
+    )
+    args = parser.parse_args()
+    asyncio.run(main(args.mode))

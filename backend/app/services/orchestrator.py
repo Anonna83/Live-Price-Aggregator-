@@ -35,12 +35,15 @@ SCRAPER_FUNCTIONS = [
 
 PLAYWRIGHT_SCRAPERS = {search_rio, search_techland}
 
-# --- Scraper status tracking ---
+_playwright_executor = concurrent.futures.ThreadPoolExecutor(max_workers=4)
+
+SCRAPER_TIMEOUT_SECONDS = 9
+
 SCRAPER_STATUS = {
     fn.__name__: {
         "enabled": True,
         "last_run": None,
-        "last_status": None,  # "success" / "error"
+        "last_status": None,
         "last_result_count": 0,
     }
     for fn in SCRAPER_FUNCTIONS
@@ -69,10 +72,12 @@ async def _safe_run(fn, query: str) -> list:
     try:
         if fn in PLAYWRIGHT_SCRAPERS:
             loop = asyncio.get_event_loop()
-            with concurrent.futures.ThreadPoolExecutor() as pool:
-                results = await loop.run_in_executor(pool, _run_in_thread, fn, query)
+            results = await asyncio.wait_for(
+                loop.run_in_executor(_playwright_executor, _run_in_thread, fn, query),
+                timeout=SCRAPER_TIMEOUT_SECONDS
+            )
         else:
-            results = await fn(query)
+            results = await asyncio.wait_for(fn(query), timeout=SCRAPER_TIMEOUT_SECONDS)
 
         product_results = [_to_product_result(r) for r in results]
 
@@ -81,6 +86,12 @@ async def _safe_run(fn, query: str) -> list:
         SCRAPER_STATUS[name]["last_result_count"] = len(product_results)
 
         return product_results
+    except asyncio.TimeoutError:
+        print(f"[Scraper] {name} timed out after {SCRAPER_TIMEOUT_SECONDS}s")
+        SCRAPER_STATUS[name]["last_run"] = datetime.now(timezone.utc).isoformat()
+        SCRAPER_STATUS[name]["last_status"] = "timeout"
+        SCRAPER_STATUS[name]["last_result_count"] = 0
+        return []
     except Exception as e:
         print(f"[Scraper] {name} failed: {e}")
         SCRAPER_STATUS[name]["last_run"] = datetime.now(timezone.utc).isoformat()
@@ -90,6 +101,7 @@ async def _safe_run(fn, query: str) -> list:
 
 
 async def run_all_scrapers(query: str) -> list[ProductResult]:
+    """পুরনো behavior — admin/trending-এর মতো জায়গায় full-batch result দরকার হলে এটা থাকছে।"""
     active_scrapers = [
         fn for fn in SCRAPER_FUNCTIONS if SCRAPER_STATUS[fn.__name__]["enabled"]
     ]
@@ -103,4 +115,28 @@ async def run_all_scrapers(query: str) -> list[ProductResult]:
 
     all_results = [r for r in all_results if r.price_bdt > 0]
 
-    return filter_results(query, all_results)
+    return await filter_results(query, all_results)
+
+
+async def run_all_scrapers_streaming(query: str):
+    """
+    নতুন: প্রতিটা scraper শেষ হওয়ার সাথে সাথেই তার batch filter+sort+
+    image-enrich করে yield করে। TechLand-এর মতো slow scraper-এর জন্য
+    আর পুরো request আটকে থাকবে না — fast scraper-গুলোর data সাথে সাথে যাবে।
+
+    Trade-off: প্রতি batch আলাদাভাবে sort হয় (global sort না)।
+    """
+    active_scrapers = [
+        fn for fn in SCRAPER_FUNCTIONS if SCRAPER_STATUS[fn.__name__]["enabled"]
+    ]
+
+    tasks = [asyncio.create_task(_safe_run(fn, query)) for fn in active_scrapers]
+
+    for completed in asyncio.as_completed(tasks):
+        batch = await completed
+        batch = [r for r in batch if r.price_bdt > 0]
+        if not batch:
+            continue
+        filtered_batch = await filter_results(query, batch)
+        if filtered_batch:
+            yield filtered_batch

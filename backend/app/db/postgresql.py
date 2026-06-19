@@ -52,6 +52,14 @@ async def _create_tables():
             )
         """)
 
+        # Existing DB-তে যদি click_logs আগের schema দিয়ে already create হয়ে থাকে,
+        # উপরের CREATE TABLE তা স্পর্শ করবে না — তাই migrate করে দেওয়া হলো
+        await conn.execute("""
+            ALTER TABLE click_logs
+            ADD COLUMN IF NOT EXISTS slug TEXT,
+            ADD COLUMN IF NOT EXISTS source VARCHAR(20) DEFAULT 'search'
+        """)
+
         await conn.execute("""
             CREATE TABLE IF NOT EXISTS click_events (
                 id SERIAL PRIMARY KEY,
@@ -96,8 +104,12 @@ async def _create_tables():
             )
         """)
 
+<<<<<<< HEAD
 
 # ── IP Hashing ──────────────────────────────────────────────
+=======
+# ── IP Hashing (DB-10) ──────────────────────────────────────
+>>>>>>> b13a7d9c3213c7dbedb30a986353dbd3865ae2ef
 
 def hash_ip(ip: str) -> str:
     salt = os.getenv("SERVER_SALT", "default_salt")

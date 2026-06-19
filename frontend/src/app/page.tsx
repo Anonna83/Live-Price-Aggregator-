@@ -1,252 +1,260 @@
 import Link from "next/link";
 import SearchBar from "@/components/homepage/SearchBar";
 import TrendingChips from "@/components/homepage/TrendingChips";
+import PopularPhoneCard from "@/components/homepage/popularphonecard";
 
-// 📌 সাময়িক মক ডাটা (API রেডি না হওয়া পর্যন্ত)
-const MOCK_TRENDING_DEALS = [
-  {
-    count: 245,
-    product: {
-      name: "Samsung Galaxy S24 Ultra 5G (12/256GB)",
-      price: 125000,
-      productUrl: "https://www.gadgetandgear.com",
-      slug: "samsung-galaxy-s24-ultra",
-      retailer: "Gadget & Gear",
-      retailer_logo: "https://placehold.co/40x40/e2e8f0/334155"
-    }
-  },
-  {
-    count: 180,
-    product: {
-      name: "Apple iPhone 15 Pro (128GB) - Natural Titanium",
-      price: 118500,
-      productUrl: "https://applegadgetsbd.com",
-      slug: "apple-iphone-15-pro",
-      retailer: "Apple Gadgets BD",
-      retailer_logo: "https://placehold.co/40x40/e2e8f0/334155"
-    }
-  },
-  {
-    count: 142,
-    product: {
-      name: "Xiaomi 14 Pro (12/512GB) Black",
-      price: 95000,
-      productUrl: "https://mistorebd.com",
-      slug: "xiaomi-14-pro",
-      retailer: "Mi Store BD",
-      retailer_logo: "https://placehold.co/40x40/e2e8f0/334155"
-    }
-  },
-  {
-    count: 95,
-    product: {
-      name: "OnePlus 12 (16/512GB) Flowy Emerald",
-      price: 88000,
-      productUrl: "https://www.jamunagroup.com",
-      slug: "oneplus-12",
-      retailer: "Jamuna Electronics",
-      retailer_logo: "https://placehold.co/40x40/e2e8f0/334155"
-    }
+async function getPopularPhones() {
+  const baseUrl = process.env.NEXT_PUBLIC_API_URL;
+  try {
+    const res = await fetch(`${baseUrl}/api/v1/phones/popular`, {
+      cache: 'no-store',
+    });
+    if (!res.ok) return [];
+    return await res.json();
+  } catch (error) {
+    console.error("Error fetching popular phones:", error);
+    return [];
   }
-];
+}
 
-// শপ লিস্ট ডাটা
 const SHOPS = [
-  "StarTech", "TechLand", "Pickaboo", "Gadget & Gear",
-  "PhoneBD", "Apple Gadgets", "GizNext", "Dazzle",
-  "RIO", "RMTI", "ShopZ", "Sumash Tech"
+  { name: "StarTech", icon: "⭐" },
+  { name: "TechLand", icon: "💻" },
+  { name: "Pickaboo", icon: "🛍️" },
+  { name: "Gadget & Gear", icon: "📱" },
+  { name: "PhoneBD", icon: "📞" },
+  { name: "Apple Gadgets", icon: "🍎" },
+  { name: "GizNext", icon: "⚡" },
+  { name: "Dazzle", icon: "✨" },
+  { name: "RIO", icon: "🌊" },
+  { name: "RMTI", icon: "🏢" },
+  { name: "ShopZ", icon: "🛒" },
+  { name: "Sumash Tech", icon: "🔧" }
 ];
 
 export default async function HomePage() {
-  let trendingDeals: any[] = MOCK_TRENDING_DEALS;
+  const popularPhones = await getPopularPhones();
 
   return (
-    <div className="bg-slate-50 dark:bg-brand-darkBg min-h-screen text-slate-900 dark:text-slate-100 transition-colors duration-200">
-      
-      {/* ১. Hero Section, SearchBar & Chips */}
-      <section className="flex flex-col items-center justify-center min-h-[60vh] px-4 pt-12 pb-16">
-        <span className="mb-4 px-3 py-1 text-xs font-bold uppercase tracking-widest text-teal-700 bg-teal-50 rounded-full dark:bg-teal-950/40 dark:text-teal-400">
-          Price Aggregator v1.0
-        </span>
+    <>
+      <div className="bg-gradient-to-b from-white via-slate-50 to-white dark:from-slate-950 dark:via-slate-900 dark:to-slate-950 min-h-screen transition-colors duration-200">
 
-        <div className="max-w-3xl mx-auto text-center mb-8">
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-slate-900 dark:text-white mb-4 leading-tight">
-            Smartest Tech Deals <br />
-            <span className="text-teal-600 dark:text-teal-400">
-              Across Bangladesh Instantly.
-            </span>
-          </h1>
-          <p className="text-base sm:text-lg text-slate-500 dark:text-slate-400 max-w-2xl mx-auto font-medium">
-            Real-time prices from verified stores across Dhaka and nationwide. <br className="hidden sm:inline" />
-            Compare specs, price drops, and find your next device.
-          </p>
-        </div>
-
-        <div className="w-full max-w-3xl">
-          <SearchBar />
-          <TrendingChips />
-        </div>
-      </section>
-
-      {/* ২. Section: Trending Tech Deals (Popular Now Items) */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 border-t border-slate-200/60 dark:border-slate-800/60">
-        <div className="flex justify-between items-center mb-8">
-          <div>
-            <h2 className="text-2xl font-black text-slate-900 dark:text-white">🔥 Popular Now</h2>
-            <p className="text-xs text-slate-400 dark:text-slate-500 font-semibold mt-0.5">Most popular devices highly requested by users</p>
+        {/* Hero Section with Enhanced Design */}
+        <section className="relative flex flex-col items-center justify-center min-h-[65vh] px-4 pt-16 pb-20 overflow-hidden">
+          {/* Background Decorative Elements */}
+          <div className="absolute inset-0 overflow-hidden pointer-events-none">
+            <div className="absolute -top-40 -right-40 w-96 h-96 bg-teal-200/20 dark:bg-teal-500/10 rounded-full blur-3xl"></div>
+            <div className="absolute -bottom-40 -left-40 w-96 h-96 bg-blue-200/20 dark:bg-blue-500/10 rounded-full blur-3xl"></div>
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-gradient-to-r from-teal-100/5 to-blue-100/5 dark:from-teal-500/5 dark:to-blue-500/5 rounded-full blur-3xl"></div>
           </div>
-          <Link href="/top-deals" className="text-xs font-bold text-teal-600 dark:text-teal-400 hover:underline">View all &rarr;</Link>
-        </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {trendingDeals.map((item: any, index: number) => {
-            const product = item.product;
-            const productName = product?.name || "Unnamed Product";
-            const productPrice = product?.price || 0;
-            const productLink = product?.productUrl || (product?.slug ? `/product/${product.slug}` : "#");
+          <div className="relative z-10 text-center">
+            <div className="inline-flex items-center gap-2 px-4 py-2 bg-teal-50 dark:bg-teal-950/40 border border-teal-200/50 dark:border-teal-800/50 rounded-full mb-6">
+              <span className="relative flex h-2 w-2">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-teal-400 opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-teal-500"></span>
+              </span>
+              <span className="text-xs font-bold uppercase tracking-widest text-teal-700 dark:text-teal-400">
+                Real-time Price Aggregator
+              </span>
+            </div>
+
+            <h1 className="text-5xl sm:text-6xl lg:text-7xl font-black tracking-tight text-slate-900 dark:text-white mb-6 leading-[1.1]">
+              Smartest Tech Deals
+              <span className="block mt-2 bg-gradient-to-r from-teal-600 to-emerald-600 dark:from-teal-400 dark:to-emerald-400 bg-clip-text text-transparent">
+                Across Bangladesh
+              </span>
+            </h1>
             
-            const placeholderUrl = `https://placehold.co/300x400/f1f5f9/475569?text=${encodeURIComponent(productName)}`;
+            <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-2xl mx-auto font-medium leading-relaxed">
+              Real-time prices from verified stores across Dhaka and nationwide.
+              <span className="block sm:inline"> Compare specs, price drops, and find your next device.</span>
+            </p>
 
-            return (
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-4 text-sm">
+              <div className="flex items-center gap-2 text-slate-500 dark:text-slate-400">
+                <svg className="w-5 h-5 text-teal-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <span>13+ Retailers</span>
+              </div>
+              <div className="w-px h-4 bg-slate-300 dark:bg-slate-600"></div>
+              <div className="flex items-center gap-2 text-slate-500 dark:text-slate-400">
+                <svg className="w-5 h-5 text-teal-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+                </svg>
+                <span>Live Prices</span>
+              </div>
+              <div className="w-px h-4 bg-slate-300 dark:bg-slate-600"></div>
+              <div className="flex items-center gap-2 text-slate-500 dark:text-slate-400">
+                <svg className="w-5 h-5 text-teal-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <span>Real-time Updates</span>
+              </div>
+            </div>
+          </div>
+
+          
+            <div className=" rounded-2xl p-5 border-white/20">
+              <SearchBar />
+            
+            <div className="mt-4">
+              <TrendingChips />
+            </div>
+          </div>
+
+          {/* Ad Placement - Top */}
+          
+        </section>
+
+        {/* Popular Phones Section with Enhanced Design */}
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+          <div className="flex justify-between items-center mb-10">
+            <div>
+              <div className="flex items-center gap-3 mb-2">
+                <span className="text-2xl">🔥</span>
+                <h2 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">
+                  Popular Now
+                </h2>
+              </div>
+              <p className="text-sm text-slate-500 dark:text-slate-400 font-medium">
+                Most popular devices highly requested by users
+              </p>
+            </div>
+
+           
+              <svg className="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7" />
+              </svg>
+           
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {popularPhones.length > 0 ? (
+              popularPhones.map((phone: any, index: number) => (
+                <PopularPhoneCard key={phone.slug || index} phone={phone} />
+              ))
+            ) : (
+              <div className="col-span-full text-center py-12">
+                <p className="text-slate-400 dark:text-slate-500">
+                  No popular phones available at the moment.
+                </p>
+              </div>
+            )}
+          </div>
+
+          
+        </section>
+      </div>
+
+      {/* How It Works Section with Enhanced Design */}
+      <div className="bg-white dark:bg-slate-900 py-20 px-4 sm:px-6 lg:px-8 border-t border-slate-200/60 dark:border-slate-800/60">
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center mb-16">
+            <span className="inline-block px-4 py-1.5 bg-teal-50 dark:bg-teal-950/40 text-teal-700 dark:text-teal-400 text-xs font-bold uppercase tracking-widest rounded-full mb-4">
+              How It Works
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white mb-3">
+              Find Your Perfect Phone in 4 Steps
+            </h2>
+            <p className="text-slate-500 dark:text-slate-400 text-sm max-w-md mx-auto">
+              A quick guide on how we compare prices across top retailers in Bangladesh
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-20">
+            {[
+              { 
+                step: "1", 
+                title: "Search", 
+                desc: "Type any model name. We check all 13 Bangladeshi retailers live.",
+                icon: "🔍"
+              },
+              { 
+                step: "2", 
+                title: "Compare", 
+                desc: "Results stream in as stores respond. Sort by price or filter in-stock only.",
+                icon: "📊"
+              },
+              { 
+                step: "3", 
+                title: "Analyze", 
+                desc: "Put two phones side by side. Share the link with friends.",
+                icon: "📱"
+              },
+              { 
+                step: "4", 
+                title: "Buy", 
+                desc: "Click 'Buy Now' and go straight to the retailer's page.",
+                icon: "🛒"
+              }
+            ].map((item, idx) => (
               <div 
-                key={product?.slug || product?.id || index} 
-                className="bg-white dark:bg-brand-darkCard border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm hover:shadow-md transition-all duration-200 flex flex-col justify-between group h-full"
+                key={idx} 
+                className="group relative bg-gradient-to-b from-slate-50 to-white dark:from-slate-800/50 dark:to-slate-800/30 p-8 rounded-2xl border border-slate-200/80 dark:border-slate-700/50 hover:shadow-xl hover:border-teal-200 dark:hover:border-teal-800/50 transition-all duration-300"
               >
-                <div>
-                  <div className="flex justify-between items-center mb-4">
-                    <div className="flex items-center gap-2">
-                      {product?.retailer_logo && (
-                        <img 
-                          src={product.retailer_logo} 
-                          alt={product?.retailer || "Retailer"} 
-                          className="w-5 h-5 object-contain rounded-md"
-                        />
-                      )}
-                      <span className="text-xs font-black text-slate-700 dark:text-slate-300 tracking-tight uppercase">
-                        {product?.retailer || "Gadget Store"}
-                      </span>
+                <div className="flex flex-col items-center text-center">
+                  <div className="relative mb-5">
+                    <div className="absolute inset-0 bg-teal-500/10 rounded-full blur-xl group-hover:blur-2xl transition-all"></div>
+                    <div className="relative w-16 h-16 bg-gradient-to-br from-teal-100 to-teal-50 dark:from-teal-900/30 dark:to-teal-800/20 rounded-2xl flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+                      {item.icon}
                     </div>
-                    <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-400">
-                      In Stock
+                  </div>
+                  <div className="flex items-center gap-2 mb-2">
+                    <span className="text-xs font-bold text-teal-600 dark:text-teal-400 bg-teal-100 dark:bg-teal-900/30 px-2.5 py-0.5 rounded-full">
+                      Step {item.step}
                     </span>
                   </div>
-
-                  <div className="relative w-full h-44 bg-slate-50 dark:bg-slate-800/40 flex items-center justify-center rounded-xl mb-4 overflow-hidden p-2">
-                    <img 
-                      src={product?.image || placeholderUrl} 
-                      alt={productName} 
-                      className="max-w-full max-h-full object-contain group-hover:scale-105 transition-transform duration-300"
-                    />
-                  </div>
-
-                  <div className="mb-5">
-                    <h3 className="font-bold text-sm text-slate-800 dark:text-slate-100 line-clamp-2 group-hover:text-teal-600 dark:group-hover:text-teal-400 transition-colors duration-150 leading-snug">
-                      {productName}
-                    </h3>
-                    <span className="text-[10px] text-teal-600 dark:text-teal-400 font-semibold block mt-1 tracking-wide">
-                      🔥 Searched {item.count} times
-                    </span>
-                  </div>
-                </div>
-
-                <div className="flex items-center justify-between pt-4 border-t border-slate-100 dark:border-slate-800/60">
-                  <div className="flex flex-col">
-                    <span className="text-[11px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider">Price</span>
-                    <span className="text-lg font-black text-slate-900 dark:text-white tracking-tight">
-                      {productPrice > 0 ? `৳ ${productPrice.toLocaleString()}` : "Price N/A"}
-                    </span>
-                  </div>
-
-                  <a
-                    href={productLink}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="px-5 py-2.5 font-bold text-xs uppercase tracking-wider text-white dark:text-brand-darkBg rounded-xl transition-all shadow-sm flex items-center gap-1 bg-teal-600 dark:bg-teal-400 hover:bg-teal-700 dark:hover:bg-teal-500 cursor-pointer"
-                  >
-                    Buy Now
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2.5} stroke="currentColor" className="w-3.5 h-3.5">
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
-                    </svg>
-                  </a>
+                  <h3 className="font-bold text-base text-slate-800 dark:text-white mb-2">
+                    {item.title}
+                  </h3>
+                  <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+                    {item.desc}
+                  </p>
                 </div>
               </div>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* 🛒 ৩. Section: Shops we check for you */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 border-t border-slate-200/60 dark:border-slate-800/60">
-        <div className="flex justify-between items-center mb-6">
-          <h2 className="text-xl font-black text-slate-900 dark:text-white tracking-tight">Shops we check for you</h2>
-          <div className="flex items-center gap-2 bg-emerald-50 dark:bg-emerald-950/40 px-3 py-1 rounded-full">
-            <span className="w-2 h-2 bg-emerald-500 rounded-full animate-pulse"></span>
-            <span className="text-[10px] font-extrabold text-emerald-700 dark:text-emerald-400 tracking-wider uppercase">All live</span>
+            ))}
           </div>
-        </div>
-        
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
-          {SHOPS.map((shop, idx) => (
-            <div 
-              key={idx} 
-              className="bg-white dark:bg-brand-darkCard border border-slate-200/80 dark:border-slate-800 rounded-xl px-5 py-3 flex items-center gap-3 shadow-sm"
-            >
-              <span className="w-2.5 h-2.5 bg-teal-500 rounded-full shrink-0"></span>
-              <span className="text-xs font-bold text-slate-700 dark:text-slate-300">{shop}</span>
+
+          {/* Shop Checking Section with Enhanced Design */}
+          <div className="bg-gradient-to-br from-slate-50 to-white dark:from-slate-800/50 dark:to-slate-800/30 p-8 md:p-10 rounded-2xl border border-slate-200/80 dark:border-slate-700/50 shadow-sm">
+            <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
+              <div>
+                <h2 className="text-xl font-black text-slate-800 dark:text-white flex items-center gap-2">
+                  <span>🏪</span> Trusted Retailers
+                </h2>
+                <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                  We check these stores for the best deals
+                </p>
+              </div>
+              <div className="flex items-center gap-2 px-4 py-2 bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/30 rounded-full">
+                <span className="relative flex h-2 w-2">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                </span>
+                <span className="text-xs font-bold text-emerald-700 dark:text-emerald-400">
+                  All Active
+                </span>
+              </div>
             </div>
-          ))}
+
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
+              {SHOPS.map((shop, idx) => (
+                <div 
+                  key={idx} 
+                  className="group bg-white dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 hover:border-teal-300 dark:hover:border-teal-700 py-3 px-4 rounded-xl text-xs font-medium text-slate-700 dark:text-slate-300 flex items-center gap-2 hover:shadow-md hover:-translate-y-0.5 transition-all duration-200"
+                >
+                  <span className="text-base">{shop.icon}</span>
+                  <span>{shop.name}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+        
         </div>
-      </section>
-
-      {/* ⚙️ ৪. Section: How MobiDeal works */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 pb-20 border-t border-slate-200/60 dark:border-slate-800/60">
-        <div className="text-center mb-12">
-          <h2 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white tracking-tight">How MobiDeal works</h2>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8 relative">
-          {/* স্টেপ ১ */}
-          <div className="flex flex-col items-center text-center p-6 bg-white dark:bg-brand-darkCard border border-slate-200/80 dark:border-slate-800 rounded-2xl shadow-sm relative h-full justify-between">
-            <div className="w-12 h-12 bg-teal-50 dark:bg-teal-950/50 text-teal-600 dark:text-teal-400 rounded-2xl flex items-center justify-center text-lg font-black mb-6">1</div>
-            <div className="text-teal-600 dark:text-teal-400 text-3xl mb-4">🔍</div>
-            <h3 className="font-black text-sm text-slate-800 dark:text-white mb-3">Search a phone</h3>
-            <p className="text-slate-400 dark:text-slate-500 text-xs font-medium leading-relaxed max-w-[200px]">
-              Type any model name. We check all 12 Bangladeshi retailers live.
-            </p>
-          </div>
-
-          {/* স্টেপ ২ */}
-          <div className="flex flex-col items-center text-center p-6 bg-white dark:bg-brand-darkCard border border-slate-200/80 dark:border-slate-800 rounded-2xl shadow-sm relative h-full justify-between">
-            <div className="w-12 h-12 bg-teal-50 dark:bg-teal-950/50 text-teal-600 dark:text-teal-400 rounded-2xl flex items-center justify-center text-lg font-black mb-6">2</div>
-            <div className="text-teal-600 dark:text-teal-400 text-3xl mb-4">📋</div>
-            <h3 className="font-black text-sm text-slate-800 dark:text-white mb-3">Compare prices</h3>
-            <p className="text-slate-400 dark:text-slate-500 text-xs font-medium leading-relaxed max-w-[200px]">
-              Results stream in as stores respond. Sort by price or filter in-stock only.
-            </p>
-          </div>
-
-          {/* স্টেপ ৩ */}
-          <div className="flex flex-col items-center text-center p-6 bg-white dark:bg-brand-darkCard border border-slate-200/80 dark:border-slate-800 rounded-2xl shadow-sm relative h-full justify-between">
-            <div className="w-12 h-12 bg-teal-50 dark:bg-teal-950/50 text-teal-600 dark:text-teal-400 rounded-2xl flex items-center justify-center text-lg font-black mb-6">3</div>
-            <div className="text-teal-600 dark:text-teal-400 text-3xl mb-4">⇄</div>
-            <h3 className="font-black text-sm text-slate-800 dark:text-white mb-3">Compare models</h3>
-            <p className="text-slate-400 dark:text-slate-500 text-xs font-medium leading-relaxed max-w-[200px]">
-              Put two phones side by side. Share the link with friends.
-            </p>
-          </div>
-
-          {/* স্টেপ ৪ */}
-          <div className="flex flex-col items-center text-center p-6 bg-white dark:bg-brand-darkCard border border-slate-200/80 dark:border-slate-800 rounded-2xl shadow-sm relative h-full justify-between">
-            <div className="w-12 h-12 bg-teal-50 dark:bg-teal-950/50 text-teal-600 dark:text-teal-400 rounded-2xl flex items-center justify-center text-lg font-black mb-6">4</div>
-            <div className="text-teal-600 dark:text-teal-400 text-3xl mb-4">↗</div>
-            <h3 className="font-black text-sm text-slate-800 dark:text-white mb-3">Buy at the store</h3>
-            <p className="text-slate-400 dark:text-slate-500 text-xs font-medium leading-relaxed max-w-[200px]">
-              Click "Buy Now" and go straight to the retailer's page.
-            </p>
-          </div>
-        </div>
-      </section>
-
-    </div>
+      </div>
+    </>
   );
 }
