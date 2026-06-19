@@ -61,6 +61,27 @@ async def _create_tables():
         """)
 
         await conn.execute("""
+            CREATE TABLE IF NOT EXISTS click_events (
+                id SERIAL PRIMARY KEY,
+                type VARCHAR(50) NOT NULL,
+                query TEXT NOT NULL,
+                product_id VARCHAR(100) NOT NULL,
+                site VARCHAR(100) NOT NULL,
+                clicked_at TIMESTAMPTZ NOT NULL,
+                created_at TIMESTAMPTZ DEFAULT NOW()
+            )
+        """)
+        await conn.execute("CREATE INDEX IF NOT EXISTS idx_click_events_site ON click_events(site)")
+        await conn.execute("CREATE INDEX IF NOT EXISTS idx_click_events_query ON click_events(query)")
+        await conn.execute("CREATE INDEX IF NOT EXISTS idx_click_events_clicked_at ON click_events(clicked_at)")
+
+        await conn.execute("""
+            ALTER TABLE click_logs
+            ADD COLUMN IF NOT EXISTS slug TEXT,
+            ADD COLUMN IF NOT EXISTS source VARCHAR(20) DEFAULT 'search'
+        """)
+
+        await conn.execute("""
             CREATE TABLE IF NOT EXISTS daily_summary (
                 id SERIAL PRIMARY KEY,
                 summary_date DATE UNIQUE NOT NULL,
@@ -83,7 +104,12 @@ async def _create_tables():
             )
         """)
 
+<<<<<<< HEAD
+
+# ── IP Hashing ──────────────────────────────────────────────
+=======
 # ── IP Hashing (DB-10) ──────────────────────────────────────
+>>>>>>> b13a7d9c3213c7dbedb30a986353dbd3865ae2ef
 
 def hash_ip(ip: str) -> str:
     salt = os.getenv("SERVER_SALT", "default_salt")
@@ -91,13 +117,13 @@ def hash_ip(ip: str) -> str:
     return hashlib.sha256(raw.encode()).hexdigest()
 
 
-# ── Write Functions ───────────────────────────
+# ── Write Functions ─────────────────────────────────────────
 
 async def log_search(
     raw_query: str,
     norm_query: str,
     result_count: int,
-    ip_hash: str          
+    ip_hash: str
 ) -> None:
     if _pool is None:
         return
@@ -128,9 +154,46 @@ async def log_click(
         """, norm_query, retailer, ip_hash, slug, source)
 
 
-# ── Read Functions ────────────────────────────
+async def log_click_event(
+    event_type: str,
+    query: str,
+    product_id: str,
+    site: str,
+    clicked_at
+) -> None:
+    if _pool is None:
+        return
+
+    async with _pool.acquire() as conn:
+        await conn.execute("""
+            INSERT INTO click_events
+                (type, query, product_id, site, clicked_at)
+            VALUES ($1, $2, $3, $4, $5)
+        """, event_type, query, product_id, site, clicked_at)
+
+
+async def log_scraper_health(
+    scraper_name: str,
+    status: str,
+    result_count: int,
+    response_time_ms: int,
+    error_message: str = None
+) -> None:
+    if _pool is None:
+        return
+
+    async with _pool.acquire() as conn:
+        await conn.execute("""
+            INSERT INTO scraper_health
+                (scraper_name, status, result_count, response_time_ms, error_message)
+            VALUES ($1, $2, $3, $4, $5)
+        """, scraper_name, status, result_count, response_time_ms, error_message)
+
+
+# ── Read Functions ──────────────────────────────────────────
 
 async def get_top_queries(hours: int = 24) -> list:
+    """Calendar-day based (UTC midnight থেকে আজ পর্যন্ত), rolling window না।"""
     if _pool is None:
         return []
 
@@ -138,13 +201,42 @@ async def get_top_queries(hours: int = 24) -> list:
         rows = await conn.fetch("""
             SELECT norm_query, COUNT(*) as count
             FROM search_logs
-            WHERE created_at > NOW() - INTERVAL '1 hour' * $1
+            WHERE created_at >= CURRENT_DATE
             GROUP BY norm_query
             ORDER BY count DESC
             LIMIT 10
-        """, hours)
+        """)
 
     return [{"query": r["norm_query"], "count": r["count"]} for r in rows]
+
+
+async def get_total_searches_today() -> int:
+    if _pool is None:
+        return 0
+
+    async with _pool.acquire() as conn:
+        count = await conn.fetchval("""
+            SELECT COUNT(*) FROM search_logs
+            WHERE created_at >= CURRENT_DATE
+              AND created_at < CURRENT_DATE + INTERVAL '1 day'
+        """)
+
+    return count or 0
+
+
+async def get_total_visitors_today() -> int:
+    if _pool is None:
+        return 0
+
+    async with _pool.acquire() as conn:
+        count = await conn.fetchval("""
+            SELECT COUNT(DISTINCT ip_hash) FROM search_logs
+            WHERE created_at >= CURRENT_DATE
+              AND created_at < CURRENT_DATE + INTERVAL '1 day'
+              AND ip_hash IS NOT NULL
+        """)
+
+    return count or 0
 
 
 async def get_daily_summary() -> dict:
@@ -160,6 +252,7 @@ async def get_daily_summary() -> dict:
     if row:
         return dict(row)
     return {"total_searches": 0, "total_clicks": 0}
+
 
 async def get_trending(limit: int = 10) -> list[dict]:
     if _pool is None:
@@ -177,57 +270,8 @@ async def get_trending(limit: int = 10) -> list[dict]:
 
     return [{"query": r["query"], "count": r["count"]} for r in rows]
 
-async def log_scraper_health(
-    scraper_name: str,
-    status: str,
-    result_count: int,
-    response_time_ms: int,
-    error_message: str = None
-) -> None:
-    """
-
-    Example:
-        await log_scraper_health(
-            scraper_name="StarTech",
-            status="success",
-            result_count=8,
-            response_time_ms=1200
-        )
-        await log_scraper_health(
-            scraper_name="Pickaboo",
-            status="fail",
-            result_count=0,
-            response_time_ms=8000,
-            error_message="Timeout after 8s"
-        )
-    """
-    if _pool is None:
-        return
-
-    async with _pool.acquire() as conn:
-        await conn.execute("""
-            INSERT INTO scraper_health
-                (scraper_name, status, result_count, response_time_ms, error_message)
-            VALUES ($1, $2, $3, $4, $5)
-        """, scraper_name, status, result_count, response_time_ms, error_message)
-
 
 async def get_scraper_health() -> list:
-    """
-
-    Return format:
-    [
-        {
-            "scraper_name": "StarTech",
-            "last_run_at": "2026-06-08T12:00:00+00:00",
-            "status": "success",
-            "result_count": 8,
-            "response_time_ms": 1200,
-            "error_message": None
-        },
-        ...
-    ]
-    """
     if _pool is None:
         return []
 
@@ -245,3 +289,49 @@ async def get_scraper_health() -> list:
         """)
 
     return [dict(r) for r in rows]
+
+
+async def get_click_stats(days: int = 7) -> dict:
+    """
+    days=1  → calendar day (CURRENT_DATE, UTC midnight থেকে) — rolling না
+    days>1  → rolling window (last N days)
+    """
+    if _pool is None:
+        return {"total_clicks": 0, "by_site": {}, "by_query": [], "date_range": None}
+
+    if days == 1:
+        date_filter = "clicked_at >= CURRENT_DATE"
+        params = []
+    else:
+        date_filter = "clicked_at > NOW() - INTERVAL '1 day' * $1"
+        params = [days]
+
+    async with _pool.acquire() as conn:
+        totals = await conn.fetchrow(f"""
+            SELECT COUNT(*) as total, MIN(clicked_at) as min_date, MAX(clicked_at) as max_date
+            FROM click_events
+            WHERE {date_filter}
+        """, *params)
+
+        site_rows = await conn.fetch(f"""
+            SELECT site, COUNT(*) as count FROM click_events
+            WHERE {date_filter}
+            GROUP BY site ORDER BY count DESC
+        """, *params)
+
+        query_rows = await conn.fetch(f"""
+            SELECT query, COUNT(*) as count FROM click_events
+            WHERE {date_filter}
+            GROUP BY query ORDER BY count DESC LIMIT 10
+        """, *params)
+
+    date_range = None
+    if totals["min_date"] and totals["max_date"]:
+        date_range = f"{totals['min_date'].date()} to {totals['max_date'].date()}"
+
+    return {
+        "total_clicks": totals["total"] or 0,
+        "by_site": {r["site"]: r["count"] for r in site_rows},
+        "by_query": [{"query": r["query"], "clicks": r["count"]} for r in query_rows],
+        "date_range": date_range
+    }
