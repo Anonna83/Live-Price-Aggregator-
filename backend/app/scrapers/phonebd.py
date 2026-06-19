@@ -1,6 +1,7 @@
 import asyncio
 import aiohttp
 import re
+from keywords import skip_keywords
 
 async def search_phonebd(query: str) -> list:
     url = "https://www.phonebd.net/search/suggestions"
@@ -10,20 +11,6 @@ async def search_phonebd(query: str) -> list:
         "Accept": "application/json",
         "Referer": "https://www.phonebd.net/",
     }
-    skip_keywords = [
-        # accessories
-        "case", "cover", "charger", "cable", "earphone",
-        "buds", "glass", "protector", "holder", "adapter",
-        "hub", "stand", "power bank", "tempered", "screen",
-        # laptops & others
-        "laptop", "notebook", "macbook", "chromebook",
-        "tablet", "ipad", "watch", "smartwatch", "band",
-        "monitor", "keyboard", "mouse", "router", "modem",
-        "printer", "scanner", "camera", "speaker", "headphone",
-        "headset", "airpods", "processor", "ram", "ssd", "hdd",
-        "graphics", "gpu", "cpu", "motherboard", "cooler",
-        "ups", "charger", "tv", "television",
-    ]
     try:
         async with aiohttp.ClientSession() as session:
             async with session.get(url, params=params, headers=headers) as resp:
@@ -55,7 +42,6 @@ async def search_phonebd(query: str) -> list:
                 "in_stock": True,
                 "regular_price": None,
             })
-
         return results
 
     except Exception as e:
