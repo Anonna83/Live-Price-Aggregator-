@@ -130,13 +130,13 @@ export default async function HomePage() {
            
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 lg:grid-cols-6">
             {popularPhones.length > 0 ? (
               popularPhones.map((phone: any, index: number) => (
                 <PopularPhoneCard key={phone.slug || index} phone={phone} />
               ))
             ) : (
-              <div className="col-span-full text-center py-12">
+              <div className="col-span-full text-center py-9">
                 <p className="text-slate-400 dark:text-slate-500">
                   No popular phones available at the moment.
                 </p>
