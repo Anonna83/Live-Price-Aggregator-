@@ -12,7 +12,7 @@ from app.db.postgresql import connect as pg_connect, disconnect as pg_disconnect
 # ── ফিক্স: products.router বাদ দেওয়া হলো — এটা phones.router-এর /products
 # এর সাথে duplicate route ছিল, এবং দুর্বল validation (brand multi-select
 # split logic ছিল না) থাকায় conflict-এর সময় win করলে empty result দিত।
-from app.api.v1 import search, admin, redirect, compare, phones, clicks, brands
+from app.api.v1 import search, admin, redirect, compare, phones, clicks, brands, events
 
 limiter = Limiter(key_func=get_remote_address)
 
@@ -83,6 +83,7 @@ app.include_router(compare.router, prefix="/api/v1")
 app.include_router(phones.router, prefix="/api/v1")
 app.include_router(clicks.router, prefix="/api/v1")
 app.include_router(brands.router, prefix="/api/v1")
+app.include_router(events.router, prefix="/api/v1/events")
 
 @app.get("/health")
 async def health():
