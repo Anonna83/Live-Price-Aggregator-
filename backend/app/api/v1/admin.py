@@ -2,7 +2,7 @@ import json
 from fastapi import APIRouter, Header, HTTPException
 from typing import Optional
 from pydantic import BaseModel
-from datetime import datetime, date
+from datetime import datetime, date, timedelta
 from pathlib import Path
 from app.core.config import settings
 from app.services.cache import get_redis
@@ -70,9 +70,6 @@ async def get_metrics(x_admin_key: str = Header(...)):
         cache_hit_rate = None
 
     top_searches = await get_top_queries(hours=24)
-
-    # ── নতুন: P5-র request অনুযায়ী today's search count ও unique visitor
-    # proxy (distinct ip_hash) যুক্ত করা হলো ──
     total_searches_today = await get_total_searches_today()
     total_visitors_today = await get_total_visitors_today()
 
@@ -98,6 +95,8 @@ async def flush_cache(x_admin_key: str = Header(...)):
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
+
+# --- Scraper Management ---
 
 @router.get("/scrapers")
 async def get_scrapers(x_admin_key: str = Header(...)):
@@ -125,6 +124,8 @@ async def patch_scrapers(data: ScraperToggle, x_admin_key: str = Header(...)):
         "enabled": data.enabled
     }
 
+
+# --- ML Trending ---
 
 class MLTrendingItem(BaseModel):
     query: str
@@ -165,6 +166,8 @@ async def get_trending_ml(x_admin_key: str = Header(...)):
     return ml_trending_store
 
 
+# --- Weekly Snapshot ---
+
 class WeeklySnapshot(BaseModel):
     date: date
     generated_at: datetime
@@ -204,6 +207,9 @@ async def post_weekly_snapshot(
 async def get_weekly_snapshot(x_admin_key: str = Header(...)):
     verify_admin(x_admin_key)
 
+    # BD local time (UTC+6) অনুযায়ী আজকের date — in-progress day exclude
+    bd_today = (datetime.utcnow() + timedelta(hours=6)).date().isoformat()
+
     snapshot_files = sorted(SNAPSHOT_DIR.glob("weekly_*.json")) if SNAPSHOT_DIR.exists() else []
 
     if snapshot_files:
@@ -211,14 +217,18 @@ async def get_weekly_snapshot(x_admin_key: str = Header(...)):
         for path in snapshot_files:
             try:
                 with open(path, "r") as f:
-                    snapshots.append(json.load(f))
+                    data = json.load(f)
+                    if data["date"] != bd_today:  # আজকের date exclude
+                        snapshots.append(data)
             except (json.JSONDecodeError, OSError):
                 continue
         snapshots.sort(key=lambda s: s["date"])
         return snapshots[-7:]
 
-    return weekly_snapshot_store
+    return [s for s in weekly_snapshot_store if s.date.isoformat() != bd_today]
 
+
+# --- Click Stats ---
 
 @router.get("/click-stats")
 async def get_click_stats_endpoint(days: int = 7, x_admin_key: str = Header(...)):
