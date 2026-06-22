@@ -22,9 +22,6 @@ async def search_rmti(query: str) -> list:
         "Origin": "https://rmtibd.com",
         "X-Requested-With": "XMLHttpRequest",
     }
-
-
-
     try:
         async with aiohttp.ClientSession() as session:
             async with session.post(url, params=params, data=data, headers=headers) as resp:
@@ -36,7 +33,6 @@ async def search_rmti(query: str) -> list:
         results = []
 
         for item in products:
-            # title এ HTML tags আছে — strip করো
             raw_title = item.get("title", "")
             name = BeautifulSoup(raw_title, "lxml").get_text().strip()
 
@@ -56,8 +52,8 @@ async def search_rmti(query: str) -> list:
                 "name": name,
                 "price": price_int,
                 "url": item.get("link", ""),
+                "img_url": item.get("image", ""),
                 "in_stock": in_stock,
-                "regular_price": None,
             })
 
         return results

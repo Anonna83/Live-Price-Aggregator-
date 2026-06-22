@@ -20,13 +20,11 @@ async def search_phonebd(query: str) -> list:
 
         results = []
         for item in data:
-            # শুধু product type নাও
             if item.get("type") != "product":
                 continue
             name = item.get("name") or item.get("title") or item.get("text", "")
             if any(kw in name.lower() for kw in skip_keywords):
                 continue
-            # ৳ আর comma remove করো
             raw_price = item.get("price", "0")
             price_int = 0
             try:
@@ -39,8 +37,8 @@ async def search_phonebd(query: str) -> list:
                 "name": item.get("title", ""),
                 "price": price_int,
                 "url": item.get("url", ""),
+                "img_url": item.get("image", ""),
                 "in_stock": True,
-                "regular_price": None,
             })
         return results
 

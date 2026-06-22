@@ -47,7 +47,6 @@ async def search_rio(query: str) -> list:
         finally:
             await browser.close()
 
-    # JSON parse করো
     try:
         data = json.loads(result)
         html = data.get("searchResults", "")
@@ -71,7 +70,6 @@ async def search_rio(query: str) -> list:
 
         url = link.get("href", "")
 
-        # price range থেকে minimum নাও
         price_tag = item.select_one("span.live_search_product_price")
         price_int = 0
         if price_tag:
@@ -82,13 +80,15 @@ async def search_rio(query: str) -> list:
                 except ValueError:
                     price_int = 0
 
+        img_tag = item.select_one("img.live_search_product_image")
+        img_url = img_tag.get("src", "") if img_tag else ""
         results.append({
             "retailer": "Rio International",
             "name": name,
             "price": price_int,
             "url": url,
+            "img_url":img_url,
             "in_stock": True,
-            "regular_price": None,
         })
 
     return results
