@@ -55,6 +55,7 @@ async def search_sourceofproduct(query: str) -> list:
                 "name": name,
                 "price": price_int,
                 "url": item.get("link", ""),
+                "img_url": item.get("image", ""),
                 "in_stock": in_stock,
                 "regular_price": None,
             })
