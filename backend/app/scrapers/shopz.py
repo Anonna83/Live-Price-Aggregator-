@@ -1,6 +1,6 @@
 import asyncio
 import aiohttp
-from keywords import skip_keywords
+from .keywords import skip_keywords
 
 async def search_shopz(query: str) -> list:
     url = "https://www.shopz.com.bd/api/v1/products/search/fast"
@@ -41,8 +41,8 @@ async def search_shopz(query: str) -> list:
                 "name": name,
                 "price": price_int,
                 "url": f"https://www.shopz.com.bd/product/{slug}",
+                "img_url": item.get("image", ""),
                 "in_stock": True,
-                "regular_price": None,
             })
 
         return results

@@ -12,7 +12,7 @@ env/
 ENV/
 backend/scratch/
 backend/test/
-.env/
+.env
 
 # Testing & Coverage reports (Apnar testing execution caches)
 .pytest_cache/
@@ -92,3 +92,4 @@ ml_cache/
 backend/test_mongo.py
 
 echo "backend/app/ml/snapshots/" >> .gitignore"backend/app/ml/snapshots/" 
+backend/.env.example

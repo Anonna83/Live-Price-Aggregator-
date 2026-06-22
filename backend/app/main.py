@@ -6,21 +6,32 @@ from fastapi.middleware.cors import CORSMiddleware
 from slowapi import Limiter
 from slowapi.util import get_remote_address
 from slowapi.errors import RateLimitExceeded
+from apscheduler.schedulers.background import BackgroundScheduler
+from apscheduler.triggers.cron import CronTrigger
+import subprocess
 from app.core.config import settings
 from app.db.mongo_client import connect as mongo_connect, disconnect as mongo_disconnect
 from app.db.postgresql import connect as pg_connect, disconnect as pg_disconnect
-# ── ফিক্স: products.router বাদ দেওয়া হলো — এটা phones.router-এর /products
-# এর সাথে duplicate route ছিল, এবং দুর্বল validation (brand multi-select
-# split logic ছিল না) থাকায় conflict-এর সময় win করলে empty result দিত।
-from app.api.v1 import search, admin, redirect, compare, phones, clicks, brands
+from app.api.v1 import search, admin, redirect, compare, phones, clicks, brands, events
 
 limiter = Limiter(key_func=get_remote_address)
+
+scheduler = BackgroundScheduler(timezone="Asia/Dhaka")
+
+@scheduler.scheduled_job(CronTrigger(hour=23, minute=59))
+def run_weekly_snapshot():
+    subprocess.run(["python", "app/ml/post_trending.py", "--mode", "weekly"])
+
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     await mongo_connect()
     await pg_connect()
+    scheduler.start()
+    print("✅ Scheduler started")
     yield
+    scheduler.shutdown()
+    print("🔌 Scheduler stopped")
     await mongo_disconnect()
     await pg_disconnect()
 
@@ -36,9 +47,6 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-
-# ── Standardized error format: {"error": "...", "code": ...} ──
-# P1 কে এই format confirm করা হয়েছে, সব 4xx/5xx এই shape এ আসবে।
 
 @app.exception_handler(RateLimitExceeded)
 async def rate_limit_handler(request: Request, exc: RateLimitExceeded):
@@ -83,6 +91,8 @@ app.include_router(compare.router, prefix="/api/v1")
 app.include_router(phones.router, prefix="/api/v1")
 app.include_router(clicks.router, prefix="/api/v1")
 app.include_router(brands.router, prefix="/api/v1")
+app.include_router(events.router, prefix="/api/v1/events")
+
 
 @app.get("/health")
 async def health():

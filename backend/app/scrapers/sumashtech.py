@@ -1,6 +1,6 @@
 import aiohttp
 
-from keywords import skip_keywords
+from .keywords import skip_keywords
 
 async def search_sumash(query: str) -> list:
     url = "https://api.sumashtech.com/api/suggestion"
@@ -41,6 +41,7 @@ async def search_sumash(query: str) -> list:
                 "price": price_int,
                 "regular_price": regular_price if regular_price > price_int else None,
                 "url": f"https://sumashtech.com/product/{item.get('slug', '')}",
+                "img_url": item.get("card_image", ""),
                 "in_stock": item.get("status") == 1,
             })
         return results

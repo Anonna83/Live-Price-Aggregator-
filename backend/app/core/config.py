@@ -8,10 +8,11 @@ class Settings(BaseSettings):
     scraper_timeout_seconds: int = 8
     allowed_origin: str = "http://localhost:3000"
     admin_secret_key: str = "changeme"
-
     mongodb_url: str = "mongodb://localhost:27017"
     mongodb_db_name: str = "bd_tech_aggregator"
     server_salt: str = "default_salt"
+
+    pickaboo_api_key: str = ""
 
     class Config:
         env_file = ".env"
