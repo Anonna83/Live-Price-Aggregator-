@@ -41,8 +41,8 @@ async def search_shopz(query: str) -> list:
                 "name": name,
                 "price": price_int,
                 "url": f"https://www.shopz.com.bd/product/{slug}",
+                "img_url": item.get("image", ""),
                 "in_stock": True,
-                "regular_price": None,
             })
 
         return results

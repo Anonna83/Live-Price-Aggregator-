@@ -33,13 +33,15 @@ async def search_startech(query: str) -> list:
 
             regular_price = int(re.sub(r"[^\d]", "", raw_regular) or 0)
             price_int = int(re.sub(r"[^\d]", "", raw_sale) or 0)
-
+            img_raw = item.get("thumb", "")
+            img_url = img_raw.replace("80x80", "500x500")
             results.append({
                 "retailer": "StarTech",
                 "name": name,
                 "price": price_int,
                 "regular_price": regular_price if regular_price != price_int else None,
                 "url": item.get("href", ""),
+                "img_url": img_url,
                 "in_stock": True,
             })
         return results
