@@ -6,11 +6,11 @@ import os
 import json
 from datetime import datetime, timedelta
 from dotenv import load_dotenv
-from fetch_data import fetch_search_logs
-from query_clustering import cluster_queries
-from spike_detection import detect_spikes
-from regret_detection import detect_regrets
-from dead_query_detection import detect_dead_queries
+from app.ml.fetch_data import fetch_search_logs
+from app.ml.query_clustering import cluster_queries
+from app.ml.spike_detection import detect_spikes
+from app.ml.regret_detection import detect_regrets
+from app.ml.dead_query_detection import detect_dead_queries
 
 load_dotenv()
 
