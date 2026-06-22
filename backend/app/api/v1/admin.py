@@ -11,6 +11,8 @@ from app.db.postgresql import (
     get_click_stats,
     get_total_searches_today,
     get_total_visitors_today,
+    get_buy_clicks_summary,   # ← নতুন
+    get_buy_clicks_detail,    # ← নতুন
 )
 from app.services.orchestrator import SCRAPER_STATUS
 
@@ -96,7 +98,7 @@ async def flush_cache(x_admin_key: str = Header(...)):
         raise HTTPException(status_code=500, detail=str(e))
 
 
-# --- Scraper Management ---
+# ── Scraper Management ──────────────────────────────────────
 
 @router.get("/scrapers")
 async def get_scrapers(x_admin_key: str = Header(...)):
@@ -125,7 +127,7 @@ async def patch_scrapers(data: ScraperToggle, x_admin_key: str = Header(...)):
     }
 
 
-# --- ML Trending ---
+# ── ML Trending ─────────────────────────────────────────────
 
 class MLTrendingItem(BaseModel):
     query: str
@@ -166,7 +168,7 @@ async def get_trending_ml(x_admin_key: str = Header(...)):
     return ml_trending_store
 
 
-# --- Weekly Snapshot ---
+# ── Weekly Snapshot ─────────────────────────────────────────
 
 class WeeklySnapshot(BaseModel):
     date: date
@@ -207,7 +209,6 @@ async def post_weekly_snapshot(
 async def get_weekly_snapshot(x_admin_key: str = Header(...)):
     verify_admin(x_admin_key)
 
-    # BD local time (UTC+6) অনুযায়ী আজকের date — in-progress day exclude
     bd_today = (datetime.utcnow() + timedelta(hours=6)).date().isoformat()
 
     snapshot_files = sorted(SNAPSHOT_DIR.glob("weekly_*.json")) if SNAPSHOT_DIR.exists() else []
@@ -218,7 +219,7 @@ async def get_weekly_snapshot(x_admin_key: str = Header(...)):
             try:
                 with open(path, "r") as f:
                     data = json.load(f)
-                    if data["date"] != bd_today:  # আজকের date exclude
+                    if data["date"] != bd_today:
                         snapshots.append(data)
             except (json.JSONDecodeError, OSError):
                 continue
@@ -228,9 +229,33 @@ async def get_weekly_snapshot(x_admin_key: str = Header(...)):
     return [s for s in weekly_snapshot_store if s.date.isoformat() != bd_today]
 
 
-# --- Click Stats ---
+# ── Click Stats (existing) ──────────────────────────────────
 
 @router.get("/click-stats")
 async def get_click_stats_endpoint(days: int = 7, x_admin_key: str = Header(...)):
     verify_admin(x_admin_key)
     return await get_click_stats(days=days)
+
+
+# ── Buy-Click Endpoints (P5 Dashboard) ─────────────────────
+
+@router.get("/buy-clicks/summary")
+async def get_buy_clicks_summary_endpoint(days: int = 7, x_admin_key: str = Header(...)):
+    """
+    Retailer-wise click count + vs_previous_window_pct.
+    ?days=1 → daily, ?days=7 → weekly (default)
+    P5 dashboard-এর summary card/chart-এর জন্য।
+    """
+    verify_admin(x_admin_key)
+    return await get_buy_clicks_summary(days=days)
+
+
+@router.get("/buy-clicks")
+async def get_buy_clicks_detail_endpoint(days: int = 7, x_admin_key: str = Header(...)):
+    """
+    Product + retailer wise click count table।
+    ?days=1 → daily, ?days=7 → weekly (default)
+    P5 dashboard-এর detail table-এর জন্য। Top 100 by click count।
+    """
+    verify_admin(x_admin_key)
+    return await get_buy_clicks_detail(days=days)
