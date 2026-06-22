@@ -1,25 +1,23 @@
-FROM python:3.11-slim
+FROM mcr.microsoft.com/playwright/python:v1.44.0-jammy
 
 WORKDIR /app
-
-# System deps needed for Playwright browsers to run
-RUN apt-get update && apt-get install -y \
-    wget \
-    gnupg \
-    ca-certificates \
-    && rm -rf /var/lib/apt/lists/*
 
 # Install Python deps first (better Docker caching)
 COPY requirements.txt .
 COPY requirements-test.txt .
 RUN pip install --no-cache-dir -r requirements.txt -r requirements-test.txt
 
-# Install Playwright's browser binaries + their OS-level deps
-RUN playwright install --with-deps chromium
+# Browser binaries already bundled in this base image — just confirm chromium present
+RUN playwright install chromium
 
 # Now copy the rest of the app code
 COPY . .
 
+# Scraper/ML modules use bare imports (e.g. "from keywords import ...") assuming
+# their own folder is on the path. Add those folders to PYTHONPATH so they
+# resolve correctly when run as part of the full app package.
+ENV PYTHONPATH="/app/app/scrapers:/app/app/ml:${PYTHONPATH}"
+
 EXPOSE 8000
 
-CMD ["uvicorn", "app.app.main:app", "--host", "0.0.0.0", "--port", "8000", "--reload"]
+CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--reload"]

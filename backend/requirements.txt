@@ -16,3 +16,15 @@ pandas
 scikit-learn
 requests
 kneed
+# FastAPI app (backend core)
+fastapi
+uvicorn
+pydantic
+pydantic-settings
+python-dotenv
+asyncpg
+motor
+redis
+slowapi
+rapidfuzz
+sentence-transformers

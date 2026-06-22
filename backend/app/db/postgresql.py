@@ -104,12 +104,7 @@ async def _create_tables():
             )
         """)
 
-<<<<<<< HEAD
-
-# ── IP Hashing ──────────────────────────────────────────────
-=======
 # ── IP Hashing (DB-10) ──────────────────────────────────────
->>>>>>> b13a7d9c3213c7dbedb30a986353dbd3865ae2ef
 
 def hash_ip(ip: str) -> str:
     salt = os.getenv("SERVER_SALT", "default_salt")
