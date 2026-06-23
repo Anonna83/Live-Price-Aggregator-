@@ -19,3 +19,5 @@ kneed
 rapidfuzz
 motor
 google-genai
+python-dotenv
+asyncpg
