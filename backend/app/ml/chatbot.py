@@ -3,8 +3,8 @@ import os
 from dotenv import load_dotenv
 from google import genai
 from google.genai import types
+from app.db import mongo_client as mongodb
 
-from app.db import mongodb
 
 load_dotenv()
 
