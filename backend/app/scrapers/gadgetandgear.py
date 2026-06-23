@@ -1,6 +1,5 @@
 import aiohttp
-from keywords import skip_keywords
-
+from app.scrapers.keywords import skip_keywords
 
 async def search_gadgetgear(query: str) -> list:
     url = "https://api-v3.gadgetandgear.com/api/v1/product/storefront/search/elasticsearch"

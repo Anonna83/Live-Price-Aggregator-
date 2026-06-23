@@ -1,6 +1,5 @@
 import aiohttp
-from keywords import skip_keywords
-
+from app.scrapers.keywords import skip_keywords
 
 async def search_dazzle(query: str) -> list:
     url = "https://api.dazzle.com.bd/api/v2/products/search"

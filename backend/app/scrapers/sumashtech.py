@@ -1,7 +1,6 @@
 import aiohttp
 
-from keywords import skip_keywords
-
+from app.scrapers.keywords import skip_keywords
 async def search_sumash(query: str) -> list:
     url = "https://api.sumashtech.com/api/suggestion"
     params = {"keyword": query}

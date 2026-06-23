@@ -2,8 +2,7 @@ import asyncio
 import aiohttp
 import re
 from bs4 import BeautifulSoup
-from keywords import skip_keywords
-
+from app.scrapers.keywords import skip_keywords
 async def search_rmti(query: str) -> list:
     url = "https://rmtibd.com/"
     params = {"wc-ajax": "aws_action"}

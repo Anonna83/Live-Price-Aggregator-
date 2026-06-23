@@ -1,8 +1,7 @@
 import asyncio
 import aiohttp
 import re
-from keywords import skip_keywords
-
+from app.scrapers.keywords import skip_keywords
 async def search_phonebd(query: str) -> list:
     url = "https://www.phonebd.net/search/suggestions"
     params = {"q": query}
