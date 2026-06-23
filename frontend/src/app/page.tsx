@@ -2,17 +2,18 @@ import Link from "next/link";
 import SearchBar from "@/components/homepage/SearchBar";
 import TrendingChips from "@/components/homepage/TrendingChips";
 import PopularPhoneCard from "@/components/homepage/popularphonecard";
+import ChatWidget from "@/components/chatbot/ChatWidget";
 
 async function getPopularPhones() {
   const baseUrl = process.env.NEXT_PUBLIC_API_URL;
   try {
-    const res = await fetch(`${baseUrl}/api/v1/phones/popular`, {
+    const res = await fetch(`${baseUrl}/api/v1/phones/popular?limit=5`, {
       cache: 'no-store',
     });
     if (!res.ok) return [];
-    return await res.json();
-  } catch (error) {
-    console.error("Error fetching popular phones:", error);
+    const data = await res.json();
+    return data.slice(0, 5);
+  } catch {
     return [];
   }
 }
@@ -29,7 +30,8 @@ const SHOPS = [
   { name: "RIO", icon: "🌊" },
   { name: "RMTI", icon: "🏢" },
   { name: "ShopZ", icon: "🛒" },
-  { name: "Sumash Tech", icon: "🔧" }
+  { name: "Sumash Tech", icon: "🔧" },
+  { name: "MobileDokan", icon: "🏷️" }
 ];
 
 export default async function HomePage() {
@@ -95,17 +97,14 @@ export default async function HomePage() {
             </div>
           </div>
 
-          
-            <div className=" rounded-2xl p-5 border-white/20">
-              <SearchBar />
-            
+          <div className="rounded-2xl p-5 border-white/20">
+            <SearchBar />
             <div className="mt-4">
               <TrendingChips />
             </div>
           </div>
 
           {/* Ad Placement - Top */}
-          
         </section>
 
         {/* Popular Phones Section with Enhanced Design */}
@@ -123,14 +122,10 @@ export default async function HomePage() {
               </p>
             </div>
 
-           
-              <svg className="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7" />
-              </svg>
-           
+            
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
             {popularPhones.length > 0 ? (
               popularPhones.map((phone: any, index: number) => (
                 <PopularPhoneCard key={phone.slug || index} phone={phone} />
@@ -143,8 +138,6 @@ export default async function HomePage() {
               </div>
             )}
           </div>
-
-          
         </section>
       </div>
 
@@ -233,9 +226,8 @@ export default async function HomePage() {
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                   <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
                 </span>
-                <span className="text-xs font-bold text-emerald-700 dark:text-emerald-400">
-                  All Active
-                </span>
+                
+                
               </div>
             </div>
 
@@ -243,7 +235,11 @@ export default async function HomePage() {
               {SHOPS.map((shop, idx) => (
                 <div 
                   key={idx} 
-                  className="group bg-white dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 hover:border-teal-300 dark:hover:border-teal-700 py-3 px-4 rounded-xl text-xs font-medium text-slate-700 dark:text-slate-300 flex items-center gap-2 hover:shadow-md hover:-translate-y-0.5 transition-all duration-200"
+                  className={
+                    "group bg-white dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 " +
+                    (idx === SHOPS.length - 1 ? "md:col-span-2 lg:col-span-4 flex justify-center " : "") +
+                    "py-3 px-4 rounded-xl text-xs font-medium text-slate-700 dark:text-slate-300 flex items-center gap-2 transition-all duration-200"
+                  }
                 >
                   <span className="text-base">{shop.icon}</span>
                   <span>{shop.name}</span>
@@ -251,10 +247,11 @@ export default async function HomePage() {
               ))}
             </div>
           </div>
-
-        
         </div>
       </div>
+
+      {/* Chat Widget */}
+      <ChatWidget />
     </>
   );
 }
