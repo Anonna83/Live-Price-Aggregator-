@@ -237,6 +237,18 @@ async def run_daily():
 
 async def run_weekly():
     print("=== Weekly ML Pipeline ===")
+
+    bd_time = get_bd_time()
+    today = bd_time.strftime("%Y-%m-%d")
+    existing_snapshot_path = os.path.join(SNAPSHOT_DIR, f"weekly_{today}.json")
+
+    if os.path.exists(existing_snapshot_path):
+        print(
+            f"Weekly snapshot for {today} already exists "
+            f"({existing_snapshot_path}). Skipping weekly pipeline run."
+        )
+        return
+
     weekly_df = await fetch_search_logs(mode="weekly")
 
     if weekly_df.empty:

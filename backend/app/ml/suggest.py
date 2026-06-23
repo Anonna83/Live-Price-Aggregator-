@@ -16,6 +16,8 @@ async def _get_cached_brand_names() -> list:
     if _brand_cache and (now - _brand_cache_updated_at) < BRAND_CACHE_TTL_SECONDS:
         return _brand_cache
     brands_data = await get_brands()
+    if not brands_data:
+        return _brand_cache  # empty হলে stale cache রাখো, update করো না
     _brand_cache = [b["brand"] for b in brands_data]
     _brand_cache_updated_at = now
     return _brand_cache
@@ -55,7 +57,7 @@ async def _try_correct_query(q: str) -> str | None:
         if token.isdigit():
             corrected_tokens.append(token)
             continue
-        best_match = process.extractOne(token, brand_names, scorer=fuzz.ratio)
+        best_match = process.extractOne(token, brand_names, scorer=fuzz.WRatio)  # fix: WRatio
         if (
             best_match
             and best_match[1] >= FUZZY_MATCH_THRESHOLD
