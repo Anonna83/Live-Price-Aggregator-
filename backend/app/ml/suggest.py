@@ -23,25 +23,42 @@ async def _get_cached_brand_names() -> list:
     return _brand_cache
 
 
-async def get_suggestions(q: str, limit: int = 8) -> list:
+async def get_suggestions(q: str, limit: int = 8) -> dict:
     q = (q or "").strip()
     if not q:
-        return []
+        return {
+            "query": q,
+            "normalized_query": q,
+            "suggestions": [],
+            "has_correction": False,
+        }
 
     matches = await suggest_phones(q, limit=limit)
     if matches:
-        return [_format_match(m, "match") for m in matches]
+        return {
+            "query": q,
+            "normalized_query": q,
+            "suggestions": [_format_match(m) for m in matches],
+            "has_correction": False,
+        }
 
     corrected_query = await _try_correct_query(q)
     if corrected_query:
         matches = await suggest_phones(corrected_query, limit=limit)
         if matches:
-            return [
-                _format_match(m, "correction", did_you_mean=corrected_query)
-                for m in matches
-            ]
+            return {
+                "query": q,
+                "normalized_query": corrected_query,
+                "suggestions": [_format_match(m) for m in matches],
+                "has_correction": True,
+            }
 
-    return await _popular_fallback()
+    return {
+        "query": q,
+        "normalized_query": q,
+        "suggestions": await _popular_fallback(),
+        "has_correction": False,
+    }
 
 
 async def _try_correct_query(q: str) -> str | None:
@@ -57,7 +74,7 @@ async def _try_correct_query(q: str) -> str | None:
         if token.isdigit():
             corrected_tokens.append(token)
             continue
-        best_match = process.extractOne(token, brand_names, scorer=fuzz.WRatio)  # fix: WRatio
+        best_match = process.extractOne(token, brand_names, scorer=fuzz.WRatio)
         if (
             best_match
             and best_match[1] >= FUZZY_MATCH_THRESHOLD
@@ -77,15 +94,17 @@ async def _popular_fallback() -> list:
     trending = await get_trending(limit=5)
     return [
         {
-            "suggestion": t["query"],
-            "type": "popular_fallback",
-            "count": t["count"],
+            "text": t["query"],
+            "type": "related",
+            "product_slug": None,
+            "image_url": None,
+            "brand": None,
         }
         for t in trending
     ]
 
 
-def _format_match(phone: dict, suggestion_type: str, did_you_mean: str = None) -> dict:
+def _format_match(phone: dict) -> dict:
     brand = (phone.get("brand") or "").strip()
     model = (phone.get("model") or phone.get("slug") or "Unknown").strip()
     if brand and brand.lower() not in model.lower():
@@ -93,12 +112,10 @@ def _format_match(phone: dict, suggestion_type: str, did_you_mean: str = None) -
     else:
         display_name = model
 
-    result = {
-        "suggestion": display_name,
-        "slug": phone.get("slug"),
+    return {
+        "text": display_name,
+        "type": "product",
+        "product_slug": phone.get("slug"),
         "image_url": phone.get("image_url"),
-        "type": suggestion_type,
+        "brand": brand,
     }
-    if did_you_mean:
-        result["did_you_mean"] = did_you_mean
-    return result
