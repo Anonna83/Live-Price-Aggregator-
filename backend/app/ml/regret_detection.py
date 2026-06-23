@@ -1,7 +1,7 @@
 import pandas as pd
 import asyncio
 from rapidfuzz import fuzz
-from fetch_data import fetch_search_logs
+from app.ml.fetch_data import fetch_search_logs
 
 
 def detect_regrets(df):

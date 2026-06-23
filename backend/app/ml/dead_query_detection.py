@@ -1,6 +1,6 @@
 import pandas as pd
 import asyncio
-from fetch_data import fetch_search_logs
+from app.ml.fetch_data import fetch_search_logs
 
 DEAD_RESULT_THRESHOLD = 2
 MIN_OCCURRENCES = 3

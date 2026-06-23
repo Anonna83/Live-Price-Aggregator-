@@ -6,7 +6,7 @@ from sklearn.cluster import DBSCAN
 from sklearn.preprocessing import normalize
 from sklearn.metrics.pairwise import cosine_distances
 from kneed import KneeLocator
-from fetch_data import fetch_search_logs
+from app.ml.fetch_data import fetch_search_logs
 
 
 def cluster_queries(df):
