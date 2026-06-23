@@ -17,7 +17,6 @@ interface Product {
   title?: string;
   name?: string;
   image_url?: string;
-  // Specs
   processor?: string;
   ram?: string;
   ram_gb?: number;
@@ -35,7 +34,6 @@ interface Product {
   weight_grams?: number;
   launch_price_bdt?: number;
   release_year?: number;
-  // Offers
   offers?: ShopOffer[];
   price?: number;
   price_bdt?: number;
@@ -77,13 +75,15 @@ export default function ComparisonPage() {
       if (!response.ok) throw new Error("API Error");
 
       const data = await response.json();
-      const fetched: Product[] = (Array.isArray(data) ? data : [])
-        .filter((r: any) => r?.slug)
+
+      // /api/v1/search/suggest returns:
+      // { query, normalized_query, suggestions: [{ text, type, product_slug, image_url, brand }], has_correction }
+      const fetched: Product[] = (Array.isArray(data?.suggestions) ? data.suggestions : [])
+        .filter((r: any) => r?.product_slug)
         .map((r: any) => ({
-          id: r.slug,
-          product_title: `${r.brand || ""} ${r.model || ""}`.trim(),
+          id: r.product_slug,
+          product_title: r.text || "",
           image_url: r.image_url,
-          // Include other fields if available from suggest? Not all.
         }));
 
       setResults(fetched.slice(0, 10));
@@ -121,37 +121,36 @@ export default function ComparisonPage() {
         }
         const data = await res.json();
 
-        // Map API fields to our product structure
         const mapProduct = (apiProduct: any): Product => {
-  return {
-    id: apiProduct?.slug || apiProduct?.id || '',
-    product_title: apiProduct?.model || apiProduct?.product_title || '',
-    image_url: apiProduct?.image_url || '',
-    processor: apiProduct?.processor || '',
-    ram: apiProduct?.ram_gb ? `${apiProduct.ram_gb}GB` : apiProduct?.ram || '',
-    storage: Array.isArray(apiProduct?.storage_options) 
-      ? apiProduct.storage_options.join(', ') 
-      : apiProduct?.storage || '',
-    display: apiProduct?.display || '',
-    rear_camera: apiProduct?.rear_camera || '',
-    front_camera: apiProduct?.front_camera || '',
-    camera: apiProduct?.rear_camera 
-      ? `Rear: ${apiProduct.rear_camera} | Front: ${apiProduct.front_camera || 'N/A'}` 
-      : apiProduct?.camera || '',
-    battery: apiProduct?.battery_mah 
-      ? `${apiProduct.battery_mah}mAh` 
-      : apiProduct?.battery || '',
-    os: apiProduct?.os || '',
-    connectivity: apiProduct?.connectivity || '',
-    dimensions: apiProduct?.dimensions || '',
-    weight_grams: apiProduct?.weight_grams || 0,
-    launch_price_bdt: apiProduct?.launch_price_bdt || 0,
-    release_year: apiProduct?.release_year || 0,
-    offers: apiProduct?.offers || [],
-    lowest_price_bdt: apiProduct?.lowest_price_bdt || 0,
-    price_bdt: apiProduct?.price_bdt || 0,
-  };
-};
+          return {
+            id: apiProduct?.slug || apiProduct?.id || '',
+            product_title: apiProduct?.model || apiProduct?.product_title || '',
+            image_url: apiProduct?.image_url || '',
+            processor: apiProduct?.processor || '',
+            ram: apiProduct?.ram_gb ? `${apiProduct.ram_gb}GB` : apiProduct?.ram || '',
+            storage: Array.isArray(apiProduct?.storage_options)
+              ? apiProduct.storage_options.join(', ')
+              : apiProduct?.storage || '',
+            display: apiProduct?.display || '',
+            rear_camera: apiProduct?.rear_camera || '',
+            front_camera: apiProduct?.front_camera || '',
+            camera: apiProduct?.rear_camera
+              ? `Rear: ${apiProduct.rear_camera} | Front: ${apiProduct.front_camera || 'N/A'}`
+              : apiProduct?.camera || '',
+            battery: apiProduct?.battery_mah
+              ? `${apiProduct.battery_mah}mAh`
+              : apiProduct?.battery || '',
+            os: apiProduct?.os || '',
+            connectivity: apiProduct?.connectivity || '',
+            dimensions: apiProduct?.dimensions || '',
+            weight_grams: apiProduct?.weight_grams || 0,
+            launch_price_bdt: apiProduct?.launch_price_bdt || 0,
+            release_year: apiProduct?.release_year || 0,
+            offers: apiProduct?.offers || [],
+            lowest_price_bdt: apiProduct?.lowest_price_bdt || 0,
+            price_bdt: apiProduct?.price_bdt || 0,
+          };
+        };
 
         if (data.product1) setProduct1(prev => ({ ...prev, ...mapProduct(data.product1) }));
         if (data.product2) setProduct2(prev => ({ ...prev, ...mapProduct(data.product2) }));
@@ -178,13 +177,10 @@ export default function ComparisonPage() {
     }
   };
 
-  
-
   return (
     <div className="min-h-screen bg-gradient-to-b from-slate-50 to-white dark:from-slate-950 dark:to-slate-900">
       <div className="max-w-7xl mx-auto px-4 py-8">
-        {/* Header */}
-        <motion.div 
+        <motion.div
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
           className="text-center mb-10"
@@ -197,13 +193,11 @@ export default function ComparisonPage() {
           </p>
         </motion.div>
 
-        {/* Selection Area */}
-        <motion.div 
+        <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto mb-12"
         >
-          {/* Product 1 */}
           <div className="bg-white dark:bg-slate-800 rounded-2xl shadow-lg border border-slate-200 dark:border-slate-700 p-6">
             <div className="flex items-center justify-between mb-3">
               <label className="text-sm font-bold text-slate-700 dark:text-slate-300">
@@ -234,7 +228,7 @@ export default function ComparisonPage() {
               />
               <AnimatePresence>
                 {isOpen1 && !product1 && (
-                  <motion.div 
+                  <motion.div
                     initial={{ opacity: 0, scale: 0.95 }}
                     animate={{ opacity: 1, scale: 1 }}
                     exit={{ opacity: 0, scale: 0.95 }}
@@ -278,7 +272,6 @@ export default function ComparisonPage() {
             )}
           </div>
 
-          {/* Product 2 */}
           <div className="bg-white dark:bg-slate-800 rounded-2xl shadow-lg border border-slate-200 dark:border-slate-700 p-6">
             <div className="flex items-center justify-between mb-3">
               <label className="text-sm font-bold text-slate-700 dark:text-slate-300">
@@ -309,7 +302,7 @@ export default function ComparisonPage() {
               />
               <AnimatePresence>
                 {isOpen2 && !product2 && (
-                  <motion.div 
+                  <motion.div
                     initial={{ opacity: 0, scale: 0.95 }}
                     animate={{ opacity: 1, scale: 1 }}
                     exit={{ opacity: 0, scale: 0.95 }}
@@ -354,18 +347,14 @@ export default function ComparisonPage() {
           </div>
         </motion.div>
 
-        {/* Action Buttons */}
         {product1 && product2 && (
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             className="flex flex-wrap items-center justify-center gap-4 mb-8"
           >
-          
-              
             <button
               onClick={() => {
-                // Swap products
                 const temp = product1;
                 setProduct1(product2);
                 setProduct2(temp);
@@ -380,10 +369,9 @@ export default function ComparisonPage() {
           </motion.div>
         )}
 
-        {/* Compare Table or Empty State */}
         <AnimatePresence mode="wait">
           {loadingCompare ? (
-            <motion.div 
+            <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
@@ -393,7 +381,7 @@ export default function ComparisonPage() {
               <p className="mt-4 text-sm font-medium text-slate-500 dark:text-slate-400">Loading comparison data...</p>
             </motion.div>
           ) : product1 && product2 ? (
-            <motion.div 
+            <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -20 }}
@@ -401,7 +389,7 @@ export default function ComparisonPage() {
               <CompareTable product1={product1} product2={product2} />
             </motion.div>
           ) : (
-            <motion.div 
+            <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
