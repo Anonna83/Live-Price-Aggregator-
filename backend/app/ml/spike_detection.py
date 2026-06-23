@@ -2,7 +2,7 @@ import asyncio
 import pandas as pd
 import numpy as np
 from sklearn.ensemble import IsolationForest
-from fetch_data import fetch_search_logs
+from app.ml.fetch_data import fetch_search_logs
 
 
 def detect_spikes(df):

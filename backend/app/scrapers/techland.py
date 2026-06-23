@@ -2,7 +2,7 @@ import asyncio
 from playwright.async_api import async_playwright
 from bs4 import BeautifulSoup
 import re
-from keywords import skip_keywords
+from .keywords import skip_keywords
 
 async def search_techland(query: str) -> list:
     async with async_playwright() as p:
@@ -83,13 +83,14 @@ async def search_techland(query: str) -> list:
                 regular_price = int(raw_strike) if raw_strike else None
             except ValueError:
                 regular_price = None
-
+        img_tag = item.select_one("img")
+        img_url = img_tag.get("src", "") if img_tag else ""
         results.append({
             "retailer": "TechLand",
             "name": name,
             "price": price_int,
-            "regular_price": regular_price,
             "url": url,
+            "img_url": img_url,
             "in_stock": in_stock,
         })
 

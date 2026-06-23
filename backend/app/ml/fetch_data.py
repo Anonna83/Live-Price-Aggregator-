@@ -21,8 +21,8 @@ async def fetch_search_logs(mode: str = "daily"):
                 created_at
             FROM search_logs
             WHERE
-                created_at >= CURRENT_DATE
-                AND created_at < CURRENT_DATE + INTERVAL '1 day'
+                created_at >= (CURRENT_TIMESTAMP AT TIME ZONE 'Asia/Dhaka')::date
+                AND created_at < (CURRENT_TIMESTAMP AT TIME ZONE 'Asia/Dhaka')::date + INTERVAL '1 day'
                 AND norm_query IS NOT NULL
                 AND norm_query != ''
             ORDER BY created_at DESC
@@ -36,8 +36,8 @@ async def fetch_search_logs(mode: str = "daily"):
                 created_at
             FROM search_logs
             WHERE
-                created_at >= CURRENT_DATE - INTERVAL '7 days'
-                AND created_at < CURRENT_DATE
+                created_at >= (CURRENT_TIMESTAMP AT TIME ZONE 'Asia/Dhaka')::date - INTERVAL '7 days'
+                AND created_at < (CURRENT_TIMESTAMP AT TIME ZONE 'Asia/Dhaka')::date
                 AND norm_query IS NOT NULL
                 AND norm_query != ''
             ORDER BY created_at DESC

@@ -1,7 +1,7 @@
 import asyncio
 import json
 import pandas as pd
-from fetch_data import fetch_search_logs
+from app.ml.fetch_data import fetch_search_logs
 
 TOP_N_QUERIES = 5
 

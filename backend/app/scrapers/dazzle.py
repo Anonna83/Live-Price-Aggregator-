@@ -1,5 +1,5 @@
 import aiohttp
-from keywords import skip_keywords
+from .keywords import skip_keywords
 
 
 async def search_dazzle(query: str) -> list:
@@ -28,25 +28,18 @@ async def search_dazzle(query: str) -> list:
             name = item.get("name", "")
             if any(kw in name.lower() for kw in skip_keywords):
                 continue
-            # price_obj = item.get("price", {})
-            # price_int = int(float(str(price_obj.get("price", 0)).replace(",", "")))
-            # results.append({
-            #     "retailer": "Dazzle",
-            #     "name": name,
-            #     "price": price_int,
-            #     "url": f"https://dazzle.com.bd/product/{item.get('slug', '')}",
-            #     "in_stock": True,
-            # })
+            
             price_obj = item.get("price", {})
             price_int = int(float(str(price_obj.get("price", 0)).replace(",", "")))
             compare = int(float(str(price_obj.get("compare_price", 0)).replace(",", "")))
-
+            
             results.append({
                 "retailer": "Dazzle",
                 "name": name,
                 "price": price_int,
                 "regular_price": compare if compare > price_int else None,
                 "url": f"https://dazzle.com.bd/product/{item.get('slug', '')}",
+                "img_url": item.get("thumbnail", ""),                
                 "in_stock": True,
             })
         return results
