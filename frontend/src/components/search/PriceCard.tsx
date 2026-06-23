@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { ProductResult } from "@/lib/api";
+import { ProductResult, api } from "@/lib/api";
 
 interface PriceCardProps {
   product: ProductResult & {
@@ -16,10 +16,6 @@ interface PriceCardProps {
   };
 }
 
-// ── আগে এই ফাংশন "mobiledokan" শব্দ থাকলেই পুরো URL-কে placeholder
-// ধরে নিত, যেটা ভুল ছিল — mobiledokan.com-এ হোস্ট করা real product photo-ও
-// এই কারণে বাদ পড়ে যেত। এখন শুধু known/literal placeholder filename pattern
-// চেক করা হচ্ছে, পুরো domain না।
 function isKnownPlaceholder(url?: string): boolean {
   if (!url) return false;
   const lower = url.toLowerCase();
@@ -36,11 +32,6 @@ function isKnownPlaceholder(url?: string): boolean {
 
 export default function PriceCard({ product }: PriceCardProps) {
   const isAvailable = product.availability === "in_stock";
-
-  // ── নতুন: price live scrape হয় (P3 scraper এখনো চালু হয়নি), তাই অনেক
-  // ফোনের price_bdt এখন 0/null/undefined। আগে এটা সরাসরি "৳ 0" দেখাত,
-  // যেটা ভুল/confusing তথ্য। এখন price না থাকলে স্পষ্টভাবে
-  // "Price unavailable" দেখানো হচ্ছে এবং Buy Now বাটন disable থাকছে।
   const hasPrice = typeof product.price_bdt === "number" && product.price_bdt > 0;
 
   const formatPrice = (amount: number) => {
@@ -49,7 +40,9 @@ export default function PriceCard({ product }: PriceCardProps) {
     }).format(amount);
   };
 
-  const placeholderUrl = `https://placehold.co/300x400/f1f5f9/475569?text=${encodeURIComponent(product.product_title)}`;
+  const placeholderUrl = `https://placehold.co/300x400/f1f5f9/475569?text=${encodeURIComponent(
+    product.product_title
+  )}`;
   const displayImage =
     product.image_url && !isKnownPlaceholder(product.image_url)
       ? product.image_url
@@ -61,15 +54,21 @@ export default function PriceCard({ product }: PriceCardProps) {
 
   const canBuy = isAvailable && hasPrice && !!product.product_url;
 
+  // Buy Now ট্র্যাকিং – api মেথড কল
+  const handleBuyNowClick = () => {
+    if (!product._id) return;
+    api.logBuyNowClick(product._id, product.retailer_name);
+  };
+
   return (
     <div className="bg-white dark:bg-brand-darkCard border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm hover:shadow-md transition-all duration-200 flex flex-col justify-between group h-full">
       <div>
         <div className="flex justify-between items-center mb-4">
           <div className="flex items-center gap-2">
             {product.retailer_logo && (
-              <img 
-                src={product.retailer_logo} 
-                alt={product.retailer_name} 
+              <img
+                src={product.retailer_logo}
+                alt={product.retailer_name}
                 className="w-5 h-5 object-contain rounded-md"
               />
             )}
@@ -77,7 +76,7 @@ export default function PriceCard({ product }: PriceCardProps) {
               {product.retailer_name}
             </span>
           </div>
-          
+
           <span
             className={`text-[11px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider ${
               isAvailable
@@ -90,9 +89,9 @@ export default function PriceCard({ product }: PriceCardProps) {
         </div>
 
         <div className="relative w-full h-44 bg-slate-50 dark:bg-slate-800/40 flex items-center justify-center rounded-xl mb-4 overflow-hidden p-2">
-          <img 
-            src={displayImage} 
-            alt={product.product_title} 
+          <img
+            src={displayImage}
+            alt={product.product_title}
             className="max-w-full max-h-full object-contain group-hover:scale-105 transition-transform duration-300"
             onError={handleImageError}
           />
@@ -102,7 +101,7 @@ export default function PriceCard({ product }: PriceCardProps) {
           <h3 className="font-bold text-base text-slate-800 dark:text-slate-100 line-clamp-2 group-hover:text-teal-600 dark:group-hover:text-teal-400 transition-colors duration-150 leading-snug">
             {product.product_title}
           </h3>
-          
+
           {product.match_score && (
             <span className="text-[10px] text-teal-600 dark:text-teal-400 font-semibold block mt-1 tracking-wide">
               Match: {product.match_score}%
@@ -140,13 +139,27 @@ export default function PriceCard({ product }: PriceCardProps) {
           onClick={(e: React.MouseEvent<HTMLAnchorElement>) => {
             if (!canBuy) {
               e.preventDefault();
+              return;
             }
+            // ট্র্যাকিং (fire‑and‑forget), তারপর রিডাইরেক্ট চলতে থাকবে
+            handleBuyNowClick();
           }}
         >
           {hasPrice ? "Buy Now" : "Check Back Soon"}
           {canBuy && (
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2.5} stroke="currentColor" className="w-3.5 h-3.5">
-              <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              strokeWidth={2.5}
+              stroke="currentColor"
+              className="w-3.5 h-3.5"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"
+              />
             </svg>
           )}
         </a>
