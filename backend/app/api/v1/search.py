@@ -7,7 +7,7 @@ from app.services.cache import get_cached, set_cached
 from app.services.search_logger import log_search
 from app.services.fuzzy_matcher import normalize
 from app.api.v1.redirect import register_url
-from app.db.mongo_client import suggest_phones
+from app.ml.suggest import get_suggestions
 import json, hashlib
 
 limiter = Limiter(key_func=get_remote_address)
@@ -106,6 +106,7 @@ async def search(request: Request, q: str = Query(..., max_length=150)):
 
     return StreamingResponse(live_stream(), media_type="text/event-stream")
 
+
 @router.get("/search/suggest")
 @limiter.limit("30/minute")
 async def search_suggest(
@@ -113,9 +114,9 @@ async def search_suggest(
     q: str = Query(..., min_length=1, max_length=100),
     limit: int = Query(8, le=20)
 ):
-    """SSE না — সাধারণ JSON, কোনো scraper/price fetch হয় না, শুধু MongoDB name-match।"""
-    results = await suggest_phones(q, limit=limit)
+    results = await get_suggestions(q, limit=limit)
     return results
+
 
 @router.get("/trending")
 async def trending():
