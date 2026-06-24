@@ -1,16 +1,24 @@
 import os
+import asyncio
+import traceback
 
 from dotenv import load_dotenv
 from google import genai
 from google.genai import types
+from google.genai import errors as genai_errors
 from app.db import mongo_client as mongodb
 
 
 load_dotenv()
 
-client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
+client = None
+if os.getenv("GEMINI_API_KEY"):
+    client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
 
 MODEL_NAME = "gemini-2.5-flash"
+
+MAX_RETRIES = 3
+RETRY_BASE_DELAY_SECONDS = 1
 
 SYSTEM_PROMPT_BASE = """
 You are the shopping assistant for Smartest Tech Deals, a phone price
@@ -63,6 +71,43 @@ def _convert_history(history: list[dict] | None) -> list[types.Content]:
     return converted
 
 
+async def _send_with_retry(chat, message: str) -> str:
+    """
+    Sends a message to Gemini. Retries on transient server-side errors
+    (e.g. 503 UNAVAILABLE during high demand) with exponential backoff.
+    Other errors are not retried.
+    """
+    last_error: Exception | None = None
+
+    for attempt in range(MAX_RETRIES):
+        try:
+            response = await chat.send_message(message)
+            return response.text
+        except genai_errors.ServerError as e:
+            last_error = e
+            traceback.print_exc()
+            if attempt < MAX_RETRIES - 1:
+                delay_seconds = RETRY_BASE_DELAY_SECONDS * (2 ** attempt)
+                await asyncio.sleep(delay_seconds)
+            continue
+        except Exception as e:
+            last_error = e
+            traceback.print_exc()
+            break
+
+    if isinstance(last_error, genai_errors.ServerError):
+        return (
+            "The AI assistant is currently experiencing high demand and "
+            "could not respond after a few attempts. Please try again "
+            "in a moment."
+        )
+
+    return (
+        "Sorry, I'm having trouble responding right now. "
+        "Please try again in a moment."
+    )
+
+
 async def get_chat_response(
     message: str,
     history: list[dict] = None,
@@ -74,7 +119,11 @@ async def get_chat_response(
 
     phone = None
     if product_slug:
-        phone = await mongodb.get_by_slug(product_slug)
+        try:
+            phone = await mongodb.get_by_slug(product_slug)
+        except Exception:
+            traceback.print_exc()
+            phone = None
 
     system_prompt = f"{SYSTEM_PROMPT_BASE}\n\n{_build_product_context(phone)}"
 
@@ -84,11 +133,4 @@ async def get_chat_response(
         history=_convert_history(history),
     )
 
-    try:
-        response = await chat.send_message(message)
-        return response.text
-    except Exception:
-        return (
-            "Sorry, I'm having trouble responding right now. "
-            "Please try again in a moment."
-        )
+    return await _send_with_retry(chat, message)
