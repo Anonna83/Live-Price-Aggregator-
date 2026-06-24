@@ -98,12 +98,12 @@ export default function PriceCard({ product }: PriceCardProps) {
         </div>
 
         <div className="mb-5">
-          <h3 className="font-bold text-base text-slate-800 dark:text-slate-100 line-clamp-2 group-hover:text-teal-600 dark:group-hover:text-teal-400 transition-colors duration-150 leading-snug">
+          <h3 className="font-bold text-base text-slate-800 dark:text-slate-100 line-clamp-2 group-hover:text-teal-900 dark:group-hover:text-teal-400 transition-colors duration-150 leading-snug">
             {product.product_title}
           </h3>
 
           {product.match_score && (
-            <span className="text-[10px] text-teal-600 dark:text-teal-400 font-semibold block mt-1 tracking-wide">
+            <span className="text-[10px] text-teal-900 dark:text-teal-400 font-semibold block mt-1 tracking-wide">
               Match: {product.match_score}%
             </span>
           )}
@@ -133,7 +133,7 @@ export default function PriceCard({ product }: PriceCardProps) {
           aria-disabled={!canBuy}
           className={`px-5 py-2.5 font-bold text-xs uppercase tracking-wider text-white dark:text-brand-darkBg rounded-xl transition-all shadow-sm flex items-center gap-1 ${
             canBuy
-              ? "bg-teal-600 dark:bg-teal-400 hover:bg-teal-700 dark:hover:bg-teal-500 cursor-pointer"
+              ? "bg-teal-900 dark:bg-teal-400 hover:bg-teal-700 dark:hover:bg-teal-500 cursor-pointer"
               : "bg-slate-400 dark:bg-slate-700 cursor-not-allowed opacity-60"
           }`}
           onClick={(e: React.MouseEvent<HTMLAnchorElement>) => {

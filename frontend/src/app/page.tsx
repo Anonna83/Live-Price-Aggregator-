@@ -61,12 +61,14 @@ export default async function HomePage() {
               </span>
             </div>
 
-            <h1 className="text-5xl sm:text-6xl lg:text-7xl font-black tracking-tight text-slate-900 dark:text-white mb-6 leading-[1.1]">
-              Smartest Tech Deals
-              <span className="block mt-2 bg-gradient-to-r from-teal-600 to-emerald-600 dark:from-teal-400 dark:to-emerald-400 bg-clip-text text-transparent">
-                Across Bangladesh
-              </span>
-            </h1>
+            <h1 className="relative text-4xl sm:text-5xl lg:text-7xl font-extrabold tracking-tight text-slate-900 dark:text-white mb-6 leading-[1.1]">
+  Smartest Tech Deals
+  <span className="block mt-2 bg-gradient-to-r from-teal-700 via-teal-900 to-emerald-700 dark:from-teal-300 dark:via-teal-400 dark:to-emerald-400 bg-clip-text text-transparent dark:drop-shadow-[0_0_30px_rgba(45,212,191,0.15)]">
+    Across Bangladesh
+  </span>
+  {/* ঐচ্ছিক ডেকোরেটিভ লাইন */}
+  <span className="absolute -bottom-3 left-1/2 -translate-x-1/2 w-24 h-1 bg-gradient-to-r from-teal-400 to-emerald-400 rounded-full opacity-60 dark:opacity-80"></span>
+</h1>
             
             <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-2xl mx-auto font-medium leading-relaxed">
               Real-time prices from verified stores across Dhaka and nationwide.
@@ -195,7 +197,7 @@ export default async function HomePage() {
                     </div>
                   </div>
                   <div className="flex items-center gap-2 mb-2">
-                    <span className="text-xs font-bold text-teal-600 dark:text-teal-400 bg-teal-100 dark:bg-teal-900/30 px-2.5 py-0.5 rounded-full">
+                    <span className="text-xs font-bold text-teal-900 dark:text-teal-400 bg-teal-100 dark:bg-teal-900/30 px-2.5 py-0.5 rounded-full">
                       Step {item.step}
                     </span>
                   </div>
