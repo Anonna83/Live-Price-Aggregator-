@@ -29,7 +29,7 @@ export default function ProgressCounter({ current, total, isCompleted }: Progres
           </p>
         </div>
         <div className="text-right sm:text-right">
-          <span className="text-sm font-bold text-teal-600 dark:text-teal-400">
+          <span className="text-sm font-bold text-teal-900 dark:text-teal-400">
             {current} / {total} Shops Checked
           </span>
         </div>
@@ -38,7 +38,7 @@ export default function ProgressCounter({ current, total, isCompleted }: Progres
       {/* সলিড টিল গ্রীন প্রোগ্রেস বার */}
       <div className="w-full bg-slate-100 dark:bg-slate-800 h-2.5 rounded-full overflow-hidden">
         <div
-          className="bg-teal-600 dark:bg-teal-400 h-full rounded-full transition-all duration-500 ease-out"
+          className="bg-teal-900 dark:bg-teal-400 h-full rounded-full transition-all duration-500 ease-out"
           style={{ width: `${percentage}%` }}
         ></div>
       </div>

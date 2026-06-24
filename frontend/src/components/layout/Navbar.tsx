@@ -18,15 +18,15 @@ export default function Navbar() {
   const getLinkStyle = (path: string) => {
     const isActive = pathname === path;
     return isActive
-      ? "text-teal-600 bg-teal-50/80 px-3 py-1 rounded-lg font-extrabold transition-all"
-      : "text-slate-600 hover:text-teal-600 font-bold transition-colors px-3 py-1";
+      ? "text-teal-900 bg-teal-50/80 px-3 py-1 rounded-lg font-extrabold transition-all"
+      : "text-slate-600 hover:text-teal-900 font-bold transition-colors px-3 py-1";
   };
 
   const getMobileLinkStyle = (path: string) => {
     const isActive = pathname === path;
     return isActive
-      ? "block py-2 px-3 rounded-xl text-teal-600 bg-teal-50 font-extrabold"
-      : "block py-2 px-3 rounded-xl text-slate-600 font-bold hover:bg-slate-50 hover:text-teal-600 transition-colors";
+      ? "block py-2 px-3 rounded-xl text-teal-900 bg-teal-50 font-extrabold"
+      : "block py-2 px-3 rounded-xl text-slate-600 font-bold hover:bg-slate-50 hover:text-teal-900 transition-colors";
   };
 
   return (
@@ -41,7 +41,7 @@ export default function Navbar() {
                 ⚡
               </span>
               <span>
-                MOBI<span className="text-teal-600">DEALS</span>
+                MOBI<span className="text-teal-900">DEALS</span>
               </span>
             </Link>
           </div>

@@ -10,7 +10,7 @@ export default function ChatButton({ isOpen, onClick }: ChatButtonProps) {
   return (
     <button
       onClick={onClick}
-      className="fixed bottom-6 right-6 z-50 p-4 bg-teal-600 hover:bg-teal-700 text-white rounded-full shadow-lg transition-all duration-200 hover:scale-110 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:ring-offset-2"
+      className="fixed bottom-6 right-6 z-50 p-4 bg-teal-900 hover:bg-teal-700 text-white rounded-full shadow-lg transition-all duration-200 hover:scale-110 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:ring-offset-2"
       aria-label="Toggle chat"
     >
       {isOpen ? (

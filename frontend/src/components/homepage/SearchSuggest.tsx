@@ -11,7 +11,9 @@ interface SearchSuggestionsProps {
   loading: boolean;
   isOpen: boolean;
   onSuggestionClick: (text: string) => void;
-  variant?: 'home' | 'navbar';  // ← এই প্রপটি ডিফাইন করা আছে
+  variant?: 'home' | 'navbar';
+  hasCorrection?: boolean;
+  normalizedQuery?: string;
 }
 
 export default function SearchSuggestions({
@@ -20,6 +22,8 @@ export default function SearchSuggestions({
   isOpen,
   onSuggestionClick,
   variant = 'home',
+  hasCorrection = false,
+  normalizedQuery = '',
 }: SearchSuggestionsProps) {
   if (!isOpen) return null;
 
@@ -34,30 +38,31 @@ export default function SearchSuggestions({
       ) : suggestions.length === 0 ? (
         <div className="p-3 text-center text-sm text-slate-400">No suggestions found</div>
       ) : (
-        <ul className="py-1">
-          {suggestions.map((item, idx) => (
-            <li key={idx}>
-              {item.type === 'correction' ? (
-                <div className="px-4 py-2 text-sm text-teal-600 dark:text-teal-400 font-medium border-b border-slate-100 dark:border-slate-800">
-                  🔍 Did you mean:{" "}
-                  <button
-                    onMouseDown={() => onSuggestionClick(item.text)}
-                    className="font-bold hover:underline"
-                  >
-                    {item.text}
-                  </button>
-                </div>
-              ) : (
+        <>
+          {hasCorrection && normalizedQuery && (
+            <div className="px-4 py-2 text-sm text-teal-900 dark:text-teal-400 font-medium border-b border-slate-100 dark:border-slate-800">
+              🔍 Did you mean:{" "}
+              <button
+                onMouseDown={() => onSuggestionClick(normalizedQuery)}
+                className="font-bold hover:underline"
+              >
+                {normalizedQuery}
+              </button>
+            </div>
+          )}
+          <ul className="py-1">
+            {suggestions.map((item, idx) => (
+              <li key={idx}>
                 <button
                   onMouseDown={() => onSuggestionClick(item.text)}
                   className="block w-full text-left px-4 py-2 text-sm text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
                 >
                   {item.text}
                 </button>
-              )}
-            </li>
-          ))}
-        </ul>
+              </li>
+            ))}
+          </ul>
+        </>
       )}
     </div>
   );
