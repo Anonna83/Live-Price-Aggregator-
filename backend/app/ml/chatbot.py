@@ -1,4 +1,5 @@
 import os
+import traceback
 
 from dotenv import load_dotenv
 from google import genai
@@ -74,7 +75,11 @@ async def get_chat_response(
 
     phone = None
     if product_slug:
-        phone = await mongodb.get_by_slug(product_slug)
+        try:
+            phone = await mongodb.get_by_slug(product_slug)
+        except Exception:
+            traceback.print_exc()
+            phone = None
 
     system_prompt = f"{SYSTEM_PROMPT_BASE}\n\n{_build_product_context(phone)}"
 
@@ -88,6 +93,7 @@ async def get_chat_response(
         response = await chat.send_message(message)
         return response.text
     except Exception:
+        traceback.print_exc()
         return (
             "Sorry, I'm having trouble responding right now. "
             "Please try again in a moment."
