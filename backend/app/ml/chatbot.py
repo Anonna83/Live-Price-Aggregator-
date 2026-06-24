@@ -1,4 +1,5 @@
 import os
+import json
 import asyncio
 import traceback
 
@@ -32,6 +33,26 @@ Rules:
   information, say so honestly instead of guessing.
 - Keep responses concise and friendly.
 - Respond in the same language the user writes in (Bengali or English).
+""".strip()
+
+PHONE_EXTRACTION_PROMPT_TEMPLATE = """
+You extract phone names mentioned in a user message for a phone shopping
+assistant. Respond ONLY with a valid JSON object, no other text, no
+markdown code fences.
+
+Schema:
+{{"phone_name": string or null}}
+
+Rules:
+- "phone_name" is the brand and model exactly as mentioned by the user
+  (for example "samsung s24", "Redmi Note 13").
+- If the user did not mention any specific phone, "phone_name" must be
+  null.
+- Do not invent a phone name if none was mentioned.
+- If the message is in Bengali, keep the phone name as written; do not
+  translate it.
+
+User message: "{message}"
 """.strip()
 
 
@@ -69,6 +90,86 @@ def _convert_history(history: list[dict] | None) -> list[types.Content]:
             types.Content(role=role, parts=[types.Part(text=turn.get("content", ""))])
         )
     return converted
+
+
+def _parse_json_response(raw_text: str) -> dict:
+    text = (raw_text or "").strip()
+    if text.startswith("```"):
+        text = text.strip("`")
+        if text.lower().startswith("json"):
+            text = text[4:]
+        text = text.strip()
+    return json.loads(text)
+
+
+async def _extract_mentioned_phone_name(message: str) -> str | None:
+    """
+    Uses a separate, lightweight Gemini call to detect whether the user
+    mentioned a specific phone in their message. Returns the phone name
+    as written by the user, or None if no phone was mentioned or the
+    extraction failed.
+    """
+    prompt = PHONE_EXTRACTION_PROMPT_TEMPLATE.format(message=message)
+
+    try:
+        response = await client.aio.models.generate_content(
+            model=MODEL_NAME,
+            contents=prompt,
+        )
+        data = _parse_json_response(response.text)
+        phone_name = data.get("phone_name")
+        if isinstance(phone_name, str) and phone_name.strip():
+            return phone_name.strip()
+        return None
+    except Exception:
+        traceback.print_exc()
+        return None
+
+
+async def _lookup_phone_by_name(phone_name: str) -> dict | None:
+    """
+    Finds the best matching phone document for a free-text phone name
+    using the existing suggest_phones fuzzy lookup, then fetches the
+    full document by slug.
+    """
+    try:
+        candidates = await mongodb.suggest_phones(phone_name, limit=1)
+    except Exception:
+        traceback.print_exc()
+        return None
+
+    if not candidates:
+        return None
+
+    slug = candidates[0].get("slug")
+    if not slug:
+        return None
+
+    try:
+        return await mongodb.get_by_slug(slug)
+    except Exception:
+        traceback.print_exc()
+        return None
+
+
+async def _resolve_product_context(message: str, product_slug: str | None) -> dict | None:
+    """
+    Determines which phone (if any) should be used to build the product
+    context block. If product_slug is provided, it takes priority. If
+    not, attempts to detect a phone mentioned in the message itself.
+    """
+    if product_slug:
+        try:
+            return await mongodb.get_by_slug(product_slug)
+        except Exception:
+            traceback.print_exc()
+            return None
+
+    mentioned_name = await _extract_mentioned_phone_name(message)
+    if not mentioned_name:
+        return None
+
+    return await _lookup_phone_by_name(mentioned_name)
 
 
 async def _send_with_retry(chat, message: str) -> str:
@@ -117,13 +218,7 @@ async def get_chat_response(
     if not message:
         return "Please type a question."
 
-    phone = None
-    if product_slug:
-        try:
-            phone = await mongodb.get_by_slug(product_slug)
-        except Exception:
-            traceback.print_exc()
-            phone = None
+    phone = await _resolve_product_context(message, product_slug)
 
     system_prompt = f"{SYSTEM_PROMPT_BASE}\n\n{_build_product_context(phone)}"
 
