@@ -1,5 +1,5 @@
 import aiohttp
-from keywords import skip_keywords
+from .keywords import skip_keywords
 
 
 async def search_dazzle(query: str) -> list:

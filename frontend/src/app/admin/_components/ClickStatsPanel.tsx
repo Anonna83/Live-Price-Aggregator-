@@ -5,11 +5,41 @@ import { getAdminHeaders } from "@/lib/auth";
 
 const API_BASE = process.env.NEXT_PUBLIC_API_BASE_URL || "";
 
-interface ClickStats {
+interface RetailerSummary {
+  retailer: string;
   total_clicks: number;
-  by_site: Record<string, number>;
-  by_query: { query: string; clicks: number }[];
-  date_range: string | null;
+  vs_yesterday_pct: number | null;
+}
+
+interface ProductClick {
+  product_name: string;
+  retailer: string;
+  click_count: number;
+  last_clicked_at: string;
+}
+
+function slugToTitle(slug: string | null | undefined): string {
+  if (!slug || typeof slug !== "string" || slug.trim() === "") {
+    return "Unknown Product";
+  }
+  return slug
+    .trim()
+    .split("-")
+    .filter((word) => word.length > 0)
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(" ");
+}
+
+function formatTimestamp(iso: string | null | undefined): string {
+  if (!iso) return "Unknown time";
+  const date = new Date(iso);
+  if (isNaN(date.getTime())) return "Unknown time";
+  return date.toLocaleString(undefined, {
+    month: "short",
+    day: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+  });
 }
 
 interface Props {
@@ -17,7 +47,8 @@ interface Props {
 }
 
 export default function ClickStatsPanel({ activeView }: Props) {
-  const [stats, setStats] = useState<ClickStats | null>(null);
+  const [summary, setSummary] = useState<RetailerSummary[] | null>(null);
+  const [products, setProducts] = useState<ProductClick[] | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
 
@@ -27,12 +58,22 @@ export default function ClickStatsPanel({ activeView }: Props) {
 
     const days = activeView === "daily" ? 1 : 7;
 
-    fetch(`${API_BASE}/api/v1/admin/click-stats?days=${days}`, {
-      headers: getAdminHeaders(),
-    })
-      .then((r) => r.json())
-      .then((d: ClickStats) => {
-        setStats(d);
+    Promise.all([
+      fetch(`${API_BASE}/api/v1/admin/buy-clicks/summary?days=${days}`, {
+        headers: getAdminHeaders(),
+      }).then((r) => r.json()),
+      fetch(`${API_BASE}/api/v1/admin/buy-clicks?days=${days}`, {
+        headers: getAdminHeaders(),
+      }).then((r) => r.json()),
+    ])
+      .then(([summaryData, productsData]: [RetailerSummary[], ProductClick[]]) => {
+        if (!Array.isArray(summaryData) || !Array.isArray(productsData)) {
+          setError(true);
+          setLoading(false);
+          return;
+        }
+        setSummary(summaryData);
+        setProducts(productsData);
         setLoading(false);
       })
       .catch(() => {
@@ -47,7 +88,7 @@ export default function ClickStatsPanel({ activeView }: Props) {
     );
   }
 
-  if (error || !stats) {
+  if (error || !summary || !products) {
     return (
       <div className="bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 mb-6">
         <p className="text-sm text-slate-400">
@@ -57,11 +98,15 @@ export default function ClickStatsPanel({ activeView }: Props) {
     );
   }
 
-  const siteEntries = Object.entries(stats.by_site).sort((a, b) => b[1] - a[1]);
-  const maxSiteCount = siteEntries[0]?.[1] ?? 1;
-  const maxQueryCount = stats.by_query[0]?.clicks ?? 1;
+  const totalClicks = summary.reduce((sum, r) => sum + r.total_clicks, 0);
+  const sortedSummary = [...summary].sort((a, b) => b.total_clicks - a.total_clicks);
+  const maxRetailerCount = sortedSummary[0]?.total_clicks ?? 1;
 
-  const label = activeView === "daily" ? "Today" : "Last 7 days";
+  const topProducts = [...products]
+    .sort((a, b) => b.click_count - a.click_count)
+    .slice(0, 5);
+
+  const periodLabel = activeView === "daily" ? "Today" : "Last 7 days";
 
   return (
     <div className="bg-white border border-gray-200 rounded-xl p-6 mb-6">
@@ -69,59 +114,75 @@ export default function ClickStatsPanel({ activeView }: Props) {
       <div className="flex items-center justify-between mb-5">
         <div>
           <h2 className="text-slate-800 font-semibold">Buy Now Clicks</h2>
-          <p className="text-xs text-slate-400 mt-0.5">
-            {stats.date_range ? `${label} — ${stats.date_range}` : label}
-          </p>
+          <p className="text-xs text-slate-400 mt-0.5">{periodLabel}</p>
         </div>
         <div className="text-right">
           <p className="text-2xl font-bold text-slate-800">
-            {stats.total_clicks.toLocaleString()}
+            {totalClicks.toLocaleString()}
           </p>
-          <p className="text-xs text-slate-400">total clicks</p>
+          <p className="text-xs text-slate-400">Total Clicks</p>
         </div>
       </div>
 
-      {stats.total_clicks === 0 ? (
+      {totalClicks === 0 ? (
         <p className="text-sm text-slate-400 text-center py-6">
-          No click data for this period. Buy Now tracking will populate once users start clicking.
+          No click data yet. Buy Now tracking will populate once users start clicking.
         </p>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {/* By Site */}
+          {/* Retailer Summary */}
           <div>
             <p className="text-xs text-slate-500 font-medium mb-3 tracking-wide uppercase">
-              Clicks by Site
+              Clicks by Retailer
             </p>
             <div className="flex flex-col gap-2.5">
-              {siteEntries.map(([site, count]) => (
-                <div key={site} className="flex items-center gap-3">
-                  <span className="text-sm text-slate-600 w-24 truncate capitalize font-medium">
-                    {site}
+              {sortedSummary.map((r) => (
+                <div key={r.retailer} className="flex items-center gap-3">
+                  <span className="text-sm text-slate-600 w-20 truncate capitalize font-medium">
+                    {r.retailer}
                   </span>
                   <div className="flex-1 bg-gray-100 rounded-full h-2">
                     <div
                       className="h-2 rounded-full bg-[#064e3b] transition-all"
                       style={{
-                        width: `${Math.round((count / maxSiteCount) * 100)}%`,
+                        width: `${Math.round(
+                          (r.total_clicks / maxRetailerCount) * 100
+                        )}%`,
                       }}
                     />
                   </div>
                   <span className="text-xs font-bold text-slate-500 w-8 text-right">
-                    {count}
+                    {r.total_clicks}
+                  </span>
+                  <span
+                    className={`text-xs font-medium w-12 text-right ${
+                      r.vs_yesterday_pct === null
+                        ? "text-slate-300"
+                        : r.vs_yesterday_pct >= 0
+                        ? "text-emerald-600"
+                        : "text-red-500"
+                    }`}
+                  >
+                    {r.vs_yesterday_pct === null
+                      ? "N/A"
+                      : `${r.vs_yesterday_pct >= 0 ? "+" : ""}${r.vs_yesterday_pct.toFixed(1)}%`}
                   </span>
                 </div>
               ))}
             </div>
           </div>
 
-          {/* By Query */}
+          {/* Top Products */}
           <div>
             <p className="text-xs text-slate-500 font-medium mb-3 tracking-wide uppercase">
-              Top Clicked Queries
+              Top Clicked Products
             </p>
             <div className="flex flex-col gap-2.5">
-              {stats.by_query.map((item, index) => (
-                <div key={item.query} className="flex items-center gap-3">
+              {topProducts.map((item, index) => (
+                <div
+                  key={`${item.product_name ?? "unknown"}-${item.retailer}-${index}`}
+                  className="flex items-center gap-3"
+                >
                   <span
                     className={`text-xs font-bold w-5 text-right ${
                       index === 0
@@ -135,19 +196,16 @@ export default function ClickStatsPanel({ activeView }: Props) {
                   >
                     #{index + 1}
                   </span>
-                  <span className="text-sm text-slate-700 w-28 truncate capitalize font-medium">
-                    {item.query}
-                  </span>
-                  <div className="flex-1 bg-gray-100 rounded-full h-2">
-                    <div
-                      className="h-2 rounded-full bg-amber-500 transition-all"
-                      style={{
-                        width: `${Math.round((item.clicks / maxQueryCount) * 100)}%`,
-                      }}
-                    />
+                  <div className="flex-1 min-w-0">
+                    <p className="text-sm text-slate-700 truncate font-medium">
+                      {slugToTitle(item.product_name)}
+                    </p>
+                    <p className="text-xs text-slate-400 capitalize">
+                      {item.retailer} &middot; {formatTimestamp(item.last_clicked_at)}
+                    </p>
                   </div>
                   <span className="text-xs font-bold text-slate-500 w-8 text-right">
-                    {item.clicks}
+                    {item.click_count}
                   </span>
                 </div>
               ))}

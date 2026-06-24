@@ -1,6 +1,6 @@
 import re
 import aiohttp
-from keywords import skip_keywords
+from .keywords import skip_keywords
 
 
 async def search_startech(query: str) -> list:

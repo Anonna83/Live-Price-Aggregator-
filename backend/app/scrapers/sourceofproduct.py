@@ -2,7 +2,7 @@ import asyncio
 import aiohttp
 import re
 from bs4 import BeautifulSoup
-from keywords import skip_keywords
+from .keywords import skip_keywords
 
 async def search_sourceofproduct(query: str) -> list:
     url = "https://sourceofproduct.com/"

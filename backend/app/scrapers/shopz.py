@@ -1,6 +1,6 @@
 import asyncio
 import aiohttp
-from keywords import skip_keywords
+from .keywords import skip_keywords
 
 async def search_shopz(query: str) -> list:
     url = "https://www.shopz.com.bd/api/v1/products/search/fast"

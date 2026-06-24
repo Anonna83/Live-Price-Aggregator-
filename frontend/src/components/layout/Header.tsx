@@ -11,15 +11,15 @@ export default function Header() {
       <div className="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
         {/* লোগো সেকশন */}
         <Link href="/" className="text-lg font-black tracking-tight text-slate-900 inline-flex items-center gap-1">
-          TechPrice <span className="text-teal-600">BD</span>
+          TechPrice <span className="text-teal-900">BD</span>
         </Link>
 
         {/* নেভিগেশন লিংক */}
         <nav className="hidden md:flex items-center gap-8 text-xs font-bold text-slate-600">
-          <Link href="/laptops" className="hover:text-teal-600 transition-colors">Laptops</Link>
-          <Link href="/phones" className="hover:text-teal-600 transition-colors">Phones</Link>
-          <Link href="/components" className="hover:text-teal-600 transition-colors">Components</Link>
-          <Link href="/offers" className="hover:text-teal-600 transition-colors">Offers</Link>
+          <Link href="/laptops" className="hover:text-teal-900 transition-colors">Laptops</Link>
+          <Link href="/phones" className="hover:text-teal-900 transition-colors">Phones</Link>
+          <Link href="/components" className="hover:text-teal-900 transition-colors">Components</Link>
+          <Link href="/offers" className="hover:text-teal-900 transition-colors">Offers</Link>
         </nav>
 
         {/* ডানপাশের সেকশন: সার্চ, বাটন ও প্রোফাইল */}

@@ -2,7 +2,7 @@ import asyncio
 from playwright.async_api import async_playwright
 from bs4 import BeautifulSoup
 import re
-from keywords import skip_keywords
+from .keywords import skip_keywords
 
 async def search_techland(query: str) -> list:
     async with async_playwright() as p:

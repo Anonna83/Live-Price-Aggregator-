@@ -52,14 +52,6 @@ async def _create_tables():
             )
         """)
 
-        # Existing DB-তে যদি click_logs আগের schema দিয়ে already create হয়ে থাকে,
-        # উপরের CREATE TABLE তা স্পর্শ করবে না — তাই migrate করে দেওয়া হলো
-        await conn.execute("""
-            ALTER TABLE click_logs
-            ADD COLUMN IF NOT EXISTS slug TEXT,
-            ADD COLUMN IF NOT EXISTS source VARCHAR(20) DEFAULT 'search'
-        """)
-
         await conn.execute("""
             CREATE TABLE IF NOT EXISTS click_events (
                 id SERIAL PRIMARY KEY,
@@ -104,7 +96,6 @@ async def _create_tables():
             )
         """)
 
-# ── IP Hashing (DB-10) ──────────────────────────────────────
 
 def hash_ip(ip: str) -> str:
     salt = os.getenv("SERVER_SALT", "default_salt")
@@ -188,7 +179,6 @@ async def log_scraper_health(
 # ── Read Functions ──────────────────────────────────────────
 
 async def get_top_queries(hours: int = 24) -> list:
-    """Calendar-day based (UTC midnight থেকে আজ পর্যন্ত), rolling window না।"""
     if _pool is None:
         return []
 
@@ -287,10 +277,6 @@ async def get_scraper_health() -> list:
 
 
 async def get_click_stats(days: int = 7) -> dict:
-    """
-    days=1  → calendar day (CURRENT_DATE, UTC midnight থেকে) — rolling না
-    days>1  → rolling window (last N days)
-    """
     if _pool is None:
         return {"total_clicks": 0, "by_site": {}, "by_query": [], "date_range": None}
 
@@ -330,3 +316,74 @@ async def get_click_stats(days: int = 7) -> dict:
         "by_query": [{"query": r["query"], "clicks": r["count"]} for r in query_rows],
         "date_range": date_range
     }
+
+
+# ── Buy-Click Functions (P5 Dashboard) ─────────────────────
+
+async def get_buy_clicks_summary(days: int = 7) -> list:
+    if _pool is None:
+        return []
+
+    async with _pool.acquire() as conn:
+        current_rows = await conn.fetch("""
+            SELECT retailer, COUNT(*) AS total_clicks
+            FROM click_logs
+            WHERE created_at >= NOW() - INTERVAL '1 day' * $1
+            GROUP BY retailer
+            ORDER BY total_clicks DESC
+        """, days)
+
+        previous_rows = await conn.fetch("""
+            SELECT retailer, COUNT(*) AS cnt
+            FROM click_logs
+            WHERE created_at >= NOW() - INTERVAL '1 day' * $1
+              AND created_at <  NOW() - INTERVAL '1 day' * $2
+            GROUP BY retailer
+        """, days * 2, days)
+
+    previous_map = {r["retailer"]: r["cnt"] for r in previous_rows}
+
+    result = []
+    for r in current_rows:
+        retailer = r["retailer"]
+        current_count = r["total_clicks"]
+        previous_count = previous_map.get(retailer, 0)
+        pct = round(((current_count - previous_count) / previous_count) * 100, 1) if previous_count > 0 else None
+        result.append({
+            "retailer": retailer,
+            "total_clicks": current_count,
+            "vs_yesterday_pct": pct
+        })
+
+    return result
+
+
+async def get_buy_clicks_detail(days: int = 7) -> list:
+    if _pool is None:
+        return []
+
+    async with _pool.acquire() as conn:
+        rows = await conn.fetch("""
+            SELECT
+                slug            AS product_name,
+                retailer,
+                COUNT(*)        AS click_count,
+                MAX(created_at) AS last_clicked_at
+            FROM click_logs
+            WHERE slug IS NOT NULL
+              AND retailer IS NOT NULL
+              AND created_at >= NOW() - INTERVAL '1 day' * $1
+            GROUP BY slug, retailer
+            ORDER BY click_count DESC
+            LIMIT 100
+        """, days)
+
+    return [
+        {
+            "product_name": r["product_name"],
+            "retailer": r["retailer"],
+            "click_count": r["click_count"],
+            "last_clicked_at": r["last_clicked_at"].isoformat() if r["last_clicked_at"] else None,
+        }
+        for r in rows
+    ]

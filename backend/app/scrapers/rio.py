@@ -3,7 +3,7 @@ import json
 import re
 from playwright.async_api import async_playwright
 from bs4 import BeautifulSoup
-from keywords import skip_keywords
+from .keywords import skip_keywords
 
 async def search_rio(query: str) -> list:
     async with async_playwright() as p:

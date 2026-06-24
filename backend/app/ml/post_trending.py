@@ -4,19 +4,24 @@ import requests
 import math
 import os
 import json
-from datetime import datetime
+from datetime import datetime, timedelta
 from dotenv import load_dotenv
-from fetch_data import fetch_search_logs
-from query_clustering import cluster_queries
-from spike_detection import detect_spikes
-from regret_detection import detect_regrets
-from dead_query_detection import detect_dead_queries
+from app.ml.fetch_data import fetch_search_logs
+from app.ml.query_clustering import cluster_queries
+from app.ml.spike_detection import detect_spikes
+from app.ml.regret_detection import detect_regrets
+from app.ml.dead_query_detection import detect_dead_queries
 
 load_dotenv()
 
 TRENDING_ML_URL = os.getenv("TRENDING_ML_URL")
 ADMIN_SECRET_KEY = os.getenv("ADMIN_SECRET_KEY")
 SNAPSHOT_DIR = os.path.join(os.path.dirname(__file__), "snapshots")
+
+
+def get_bd_time():
+    """Bangladesh local time (UTC+6) return kore."""
+    return datetime.utcnow() + timedelta(hours=6)
 
 
 def sanitize(value):
@@ -119,12 +124,13 @@ def build_payload(cluster_df, spike_df, regret_df, dead_df):
 
 def save_daily_snapshot(payload):
     os.makedirs(SNAPSHOT_DIR, exist_ok=True)
-    today = datetime.utcnow().strftime("%Y-%m-%d")
+    bd_time = get_bd_time()
+    today = bd_time.strftime("%Y-%m-%d")
     snapshot_path = os.path.join(SNAPSHOT_DIR, f"ml_snapshot_{today}.json")
 
     snapshot = {
         "date": today,
-        "generated_at": datetime.utcnow().isoformat(),
+        "generated_at": bd_time.isoformat(),
         "total_clusters": len(payload),
         "spike_count": sum(1 for p in payload if p["is_spike"]),
         "dead_count": sum(1 for p in payload if p["is_dead"]),
@@ -148,7 +154,8 @@ def save_daily_snapshot(payload):
 
 def save_weekly_snapshot(payload):
     os.makedirs(SNAPSHOT_DIR, exist_ok=True)
-    today = datetime.utcnow().strftime("%Y-%m-%d")
+    bd_time = get_bd_time()
+    today = bd_time.strftime("%Y-%m-%d")
     snapshot_path = os.path.join(SNAPSHOT_DIR, f"weekly_{today}.json")
 
     intent_distribution = {}
@@ -160,7 +167,7 @@ def save_weekly_snapshot(payload):
 
     snapshot = {
         "date": today,
-        "generated_at": datetime.utcnow().isoformat(),
+        "generated_at": bd_time.isoformat(),
         "total_clusters": len(payload),
         "spike_count": sum(1 for p in payload if p["is_spike"]),
         "dead_count": sum(1 for p in payload if p["is_dead"]),
@@ -230,6 +237,18 @@ async def run_daily():
 
 async def run_weekly():
     print("=== Weekly ML Pipeline ===")
+
+    bd_time = get_bd_time()
+    today = bd_time.strftime("%Y-%m-%d")
+    existing_snapshot_path = os.path.join(SNAPSHOT_DIR, f"weekly_{today}.json")
+
+    if os.path.exists(existing_snapshot_path):
+        print(
+            f"Weekly snapshot for {today} already exists "
+            f"({existing_snapshot_path}). Skipping weekly pipeline run."
+        )
+        return
+
     weekly_df = await fetch_search_logs(mode="weekly")
 
     if weekly_df.empty:

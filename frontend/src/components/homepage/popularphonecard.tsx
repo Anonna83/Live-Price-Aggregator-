@@ -63,6 +63,8 @@ export default function PopularPhoneCard({ phone }: PopularPhoneCardProps) {
 
   const allOffers: ShopOffer[] = phone.prices || phone.offers || phone.shops || phone.retailers || [];
   const availableOffers = allOffers.filter((o) => isShopAvailable(o) && getShopUrl(o));
+  const visibleShops = availableOffers.slice(0, 3);
+  const extraCount = Math.max(0, availableOffers.length - visibleShops.length);
 
   return (
     <div className="bg-white dark:bg-brand-darkCard border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm hover:shadow-md transition-all duration-200 flex flex-col h-full">
@@ -85,23 +87,24 @@ export default function PopularPhoneCard({ phone }: PopularPhoneCardProps) {
         </span>
 
         {availableOffers.length > 0 ? (
-          <div className="flex flex-wrap gap-2">
-            {availableOffers.map((offer, idx) => (
+          <div className="flex flex-wrap gap-1.5 mb-3 content-start" style={{ minHeight: "50px" }}>
+            {visibleShops.map((offer, idx) => (
               <a
                 key={idx}
                 href={getShopUrl(offer)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-3 py-1.5 text-xs font-bold uppercase tracking-wide text-white bg-teal-600 dark:bg-teal-400 dark:text-brand-darkBg rounded-lg hover:bg-teal-700 dark:hover:bg-teal-500 transition-all"
+                className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-600 hover:border-teal-400 hover:text-teal-700 dark:hover:text-teal-400 transition-colors h-fit"
+                onClick={(e) => e.stopPropagation()}
               >
                 {getShopName(offer)}
               </a>
             ))}
+            
+              
           </div>
         ) : (
-          <p className="text-xs text-slate-400 font-semibold">
-            Currently unavailable at tracked shops
-          </p>
+          <div className="mb-3 text-sm text-slate-400">Not available</div>
         )}
       </div>
     </div>

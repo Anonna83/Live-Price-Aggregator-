@@ -1,7 +1,7 @@
 import aiohttp
 import os
 from dotenv import load_dotenv
-from keywords import skip_keywords
+from .keywords import skip_keywords
 
 ROOT_DIR = os.path.dirname(
     os.path.dirname(

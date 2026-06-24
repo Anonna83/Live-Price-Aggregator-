@@ -34,7 +34,7 @@ function SearchResultsContent() {
   const [products, setProducts] = useState<ProductResult[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const [currentShopsChecked, setCurrentShopsChecked] = useState<number>(0);
-  const [totalShops, setTotalShops] = useState<number>(15);
+  const [totalShops, setTotalShops] = useState<number>(13);
   const [isCompleted, setIsCompleted] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -93,7 +93,7 @@ function SearchResultsContent() {
               const dataStr = trimmedLine.slice(6);
               try {
                 const rawData = JSON.parse(dataStr);
-                console.log("rawdata:", rawData);
+                // console.log("rawdata:", rawData);
 
                 if (rawData.event === "done" || rawData.type === "done") {
                   setIsCompleted(true);

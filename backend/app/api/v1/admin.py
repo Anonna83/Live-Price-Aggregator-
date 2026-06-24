@@ -1,15 +1,26 @@
+import json
 from fastapi import APIRouter, Header, HTTPException
 from typing import Optional
 from pydantic import BaseModel
-from datetime import datetime, date
+from datetime import datetime, date, timedelta
+from pathlib import Path
 from app.core.config import settings
 from app.services.cache import get_redis
-from app.db.postgresql import get_top_queries
+from app.db.postgresql import (
+    get_top_queries,
+    get_click_stats,
+    get_total_searches_today,
+    get_total_visitors_today,
+    get_buy_clicks_summary,   # ← নতুন
+    get_buy_clicks_detail,    # ← নতুন
+)
 from app.services.orchestrator import SCRAPER_STATUS
 
 router = APIRouter()
 
-# vs_yesterday tracking (in-memory, resets on restart)
+# __file__ = backend/app/api/v1/admin.py → parent.parent.parent = backend/app
+SNAPSHOT_DIR = Path(__file__).resolve().parent.parent.parent / "ml" / "snapshots"
+
 _yesterday_scrape_count: int = 0
 _last_reset_date: date = date.today()
 
@@ -26,7 +37,6 @@ async def get_metrics(x_admin_key: str = Header(...)):
     global _yesterday_scrape_count, _last_reset_date
     today = date.today()
 
-    # ── Scraper stats ──
     total_scrapers = len(SCRAPER_STATUS)
     active_scrapers = sum(1 for s in SCRAPER_STATUS.values() if s["enabled"])
 
@@ -38,7 +48,6 @@ async def get_metrics(x_admin_key: str = Header(...)):
         ) == today
     )
 
-    # নতুন দিন হলে yesterday count আপডেট করো
     if today != _last_reset_date:
         _yesterday_scrape_count = total_scrapes_today
         _last_reset_date = today
@@ -50,7 +59,6 @@ async def get_metrics(x_admin_key: str = Header(...)):
     else:
         vs_yesterday_pct = 0.0
 
-    # ── Cache hit rate from Redis INFO ──
     cache_hit_rate = None
     try:
         r = await get_redis()
@@ -63,8 +71,9 @@ async def get_metrics(x_admin_key: str = Header(...)):
     except Exception:
         cache_hit_rate = None
 
-    # ── Existing top_searches ──
     top_searches = await get_top_queries(hours=24)
+    total_searches_today = await get_total_searches_today()
+    total_visitors_today = await get_total_visitors_today()
 
     return {
         "total_scrapes_today": total_scrapes_today,
@@ -73,6 +82,8 @@ async def get_metrics(x_admin_key: str = Header(...)):
         "cache_hit_rate": cache_hit_rate,
         "vs_yesterday_pct": vs_yesterday_pct,
         "top_searches": top_searches,
+        "total_searches_today": total_searches_today,
+        "total_visitors_today": total_visitors_today,
     }
 
 
@@ -87,7 +98,7 @@ async def flush_cache(x_admin_key: str = Header(...)):
         raise HTTPException(status_code=500, detail=str(e))
 
 
-# --- Scraper management ---
+# ── Scraper Management ──────────────────────────────────────
 
 @router.get("/scrapers")
 async def get_scrapers(x_admin_key: str = Header(...)):
@@ -116,7 +127,7 @@ async def patch_scrapers(data: ScraperToggle, x_admin_key: str = Header(...)):
     }
 
 
-# --- ML Trending ---
+# ── ML Trending ─────────────────────────────────────────────
 
 class MLTrendingItem(BaseModel):
     query: str
@@ -157,7 +168,7 @@ async def get_trending_ml(x_admin_key: str = Header(...)):
     return ml_trending_store
 
 
-# --- Weekly Snapshot (P5 request: admin dashboard weekly trend view) ---
+# ── Weekly Snapshot ─────────────────────────────────────────
 
 class WeeklySnapshot(BaseModel):
     date: date
@@ -181,13 +192,15 @@ async def post_weekly_snapshot(
     verify_admin(x_admin_key)
     global weekly_snapshot_store
 
-    # dedupe: same date এ আগের snapshot থাকলে সরিয়ে নতুনটা রাখা (latest wins)
     weekly_snapshot_store = [s for s in weekly_snapshot_store if s.date != data.date]
     weekly_snapshot_store.append(data)
-
-    # date অনুযায়ী sort করে শেষ 7 দিনের মধ্যে cap রাখা
     weekly_snapshot_store.sort(key=lambda s: s.date)
     weekly_snapshot_store = weekly_snapshot_store[-7:]
+
+    SNAPSHOT_DIR.mkdir(parents=True, exist_ok=True)
+    snapshot_path = SNAPSHOT_DIR / f"weekly_{data.date.isoformat()}.json"
+    with open(snapshot_path, "w") as f:
+        json.dump(data.model_dump(mode="json"), f)
 
     return {"status": "ok", "date": data.date}
 
@@ -195,4 +208,54 @@ async def post_weekly_snapshot(
 @router.get("/weekly-snapshot")
 async def get_weekly_snapshot(x_admin_key: str = Header(...)):
     verify_admin(x_admin_key)
-    return weekly_snapshot_store
+
+    bd_today = (datetime.utcnow() + timedelta(hours=6)).date().isoformat()
+
+    snapshot_files = sorted(SNAPSHOT_DIR.glob("weekly_*.json")) if SNAPSHOT_DIR.exists() else []
+
+    if snapshot_files:
+        snapshots = []
+        for path in snapshot_files:
+            try:
+                with open(path, "r") as f:
+                    data = json.load(f)
+                    if data["date"] != bd_today:
+                        snapshots.append(data)
+            except (json.JSONDecodeError, OSError):
+                continue
+        snapshots.sort(key=lambda s: s["date"])
+        return snapshots[-7:]
+
+    return [s for s in weekly_snapshot_store if s.date.isoformat() != bd_today]
+
+
+# ── Click Stats (existing) ──────────────────────────────────
+
+@router.get("/click-stats")
+async def get_click_stats_endpoint(days: int = 7, x_admin_key: str = Header(...)):
+    verify_admin(x_admin_key)
+    return await get_click_stats(days=days)
+
+
+# ── Buy-Click Endpoints (P5 Dashboard) ─────────────────────
+
+@router.get("/buy-clicks/summary")
+async def get_buy_clicks_summary_endpoint(days: int = 7, x_admin_key: str = Header(...)):
+    """
+    Retailer-wise click count + vs_previous_window_pct.
+    ?days=1 → daily, ?days=7 → weekly (default)
+    P5 dashboard-এর summary card/chart-এর জন্য।
+    """
+    verify_admin(x_admin_key)
+    return await get_buy_clicks_summary(days=days)
+
+
+@router.get("/buy-clicks")
+async def get_buy_clicks_detail_endpoint(days: int = 7, x_admin_key: str = Header(...)):
+    """
+    Product + retailer wise click count table।
+    ?days=1 → daily, ?days=7 → weekly (default)
+    P5 dashboard-এর detail table-এর জন্য। Top 100 by click count।
+    """
+    verify_admin(x_admin_key)
+    return await get_buy_clicks_detail(days=days)
