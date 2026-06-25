@@ -69,17 +69,20 @@ async def search(request: Request, q: str = Query(..., max_length=150)):
 
     cached = await get_cached(q)
     if cached is not None:
+        corrected = await correct_query(q)
+        log_query = corrected if corrected else q
+        was_corrected = corrected is not None
         await log_search(
-            raw_query=q,
-            norm_query=normalize(q),
+            raw_query=log_query,
+            norm_query=normalize(log_query),
             result_count=len(cached),
-            ip=ip
+            ip=ip,
+            was_corrected=was_corrected
         )
         async def cached_stream():
             for item in cached:
                 yield f"data: {json.dumps(item)}\n\n"
             if not cached:
-                corrected = await correct_query(q)
                 if corrected:
                     yield f'data: {json.dumps({"type": "suggestion", "suggestions": [{"text": corrected, "type": "correction"}]})}\n\n'
             yield 'data: {"event":"done","cached":true}\n\n'
@@ -100,15 +103,17 @@ async def search(request: Request, q: str = Query(..., max_length=150)):
                 serialized.append(data)
                 yield f"data: {json.dumps(data)}\n\n"
 
-        await set_cached(q, serialized)
+        corrected = await correct_query(q)
+        log_query = corrected if corrected else q
+        was_corrected = corrected is not None
         await log_search(
-            raw_query=q,
-            norm_query=normalize(q),
+            raw_query=log_query,
+            norm_query=normalize(log_query),
             result_count=len(serialized),
-            ip=ip
+            ip=ip,
+            was_corrected=was_corrected
         )
         if not serialized:
-            corrected = await correct_query(q)
             if corrected:
                 yield f'data: {json.dumps({"type": "suggestion", "suggestions": [{"text": corrected, "type": "correction"}]})}\n\n'
         yield 'data: {"event":"done","cached":false}\n\n'

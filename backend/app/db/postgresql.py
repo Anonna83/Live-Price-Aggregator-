@@ -41,6 +41,11 @@ async def _create_tables():
         """)
 
         await conn.execute("""
+            ALTER TABLE search_logs
+            ADD COLUMN IF NOT EXISTS was_corrected BOOLEAN DEFAULT FALSE
+        """)
+
+        await conn.execute("""
             CREATE TABLE IF NOT EXISTS click_logs (
                 id SERIAL PRIMARY KEY,
                 norm_query TEXT,
@@ -109,7 +114,8 @@ async def log_search(
     raw_query: str,
     norm_query: str,
     result_count: int,
-    ip_hash: str
+    ip_hash: str,
+    was_corrected: bool = False
 ) -> None:
     if _pool is None:
         return
@@ -117,9 +123,9 @@ async def log_search(
     async with _pool.acquire() as conn:
         await conn.execute("""
             INSERT INTO search_logs
-                (raw_query, norm_query, result_count, ip_hash)
-            VALUES ($1, $2, $3, $4)
-        """, raw_query, norm_query, result_count, ip_hash)
+                (raw_query, norm_query, result_count, ip_hash, was_corrected)
+            VALUES ($1, $2, $3, $4, $5)
+        """, raw_query, norm_query, result_count, ip_hash, was_corrected)
 
 
 async def log_click(
@@ -245,10 +251,19 @@ async def get_trending(limit: int = 10) -> list[dict]:
 
     async with _pool.acquire() as conn:
         rows = await conn.fetch("""
-            SELECT norm_query AS query, COUNT(*) AS count
+            SELECT
+                norm_query AS query,
+                COUNT(*) AS count,
+                BOOL_OR(was_corrected) AS any_corrected
             FROM search_logs
             WHERE created_at > NOW() - INTERVAL '24 hours'
+              AND result_count > 0
             GROUP BY norm_query
+            HAVING (
+                (BOOL_OR(was_corrected) = TRUE AND COUNT(*) >= 3)
+                OR
+                (BOOL_OR(was_corrected) = FALSE AND COUNT(*) >= 10)
+            )
             ORDER BY count DESC
             LIMIT $1
         """, limit)
