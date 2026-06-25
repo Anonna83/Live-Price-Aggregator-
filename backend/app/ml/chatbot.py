@@ -12,13 +12,12 @@ from app.db import mongo_client as mongodb
 
 load_dotenv()
 
-client = None
-if os.getenv("GEMINI_API_KEY"):
-    client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
+client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
 
-MODEL_NAME = "gemini-2.5-flash"
+PRIMARY_MODEL_NAME = os.getenv("GEMINI_MODEL_NAME", "gemini-2.5-flash")
+FALLBACK_MODEL_NAME = os.getenv("GEMINI_FALLBACK_MODEL_NAME", "gemini-2.5-flash-lite")
 
-MAX_RETRIES = 3
+MAX_RETRIES_PER_MODEL = 2
 RETRY_BASE_DELAY_SECONDS = 1
 
 SYSTEM_PROMPT_BASE = """
@@ -113,7 +112,7 @@ async def _extract_mentioned_phone_name(message: str) -> str | None:
 
     try:
         response = await client.aio.models.generate_content(
-            model=MODEL_NAME,
+            model=PRIMARY_MODEL_NAME,
             contents=prompt,
         )
         data = _parse_json_response(response.text)
@@ -172,22 +171,33 @@ async def _resolve_product_context(message: str, product_slug: str | None) -> di
     return await _lookup_phone_by_name(mentioned_name)
 
 
-async def _send_with_retry(chat, message: str) -> str:
+async def _try_model_with_retries(
+    model_name: str,
+    message: str,
+    system_prompt: str,
+    history: list[dict] | None,
+) -> tuple[str | None, Exception | None]:
     """
-    Sends a message to Gemini. Retries on transient server-side errors
-    (e.g. 503 UNAVAILABLE during high demand) with exponential backoff.
-    Other errors are not retried.
+    Attempts to get a response from a single model, retrying on 503
+    ServerError with exponential backoff. Returns (response_text, None)
+    on success, or (None, last_error) if every attempt failed.
     """
+    chat = client.aio.chats.create(
+        model=model_name,
+        config=types.GenerateContentConfig(system_instruction=system_prompt),
+        history=_convert_history(history),
+    )
+
     last_error: Exception | None = None
 
-    for attempt in range(MAX_RETRIES):
+    for attempt in range(MAX_RETRIES_PER_MODEL):
         try:
             response = await chat.send_message(message)
-            return response.text
+            return response.text, None
         except genai_errors.ServerError as e:
             last_error = e
             traceback.print_exc()
-            if attempt < MAX_RETRIES - 1:
+            if attempt < MAX_RETRIES_PER_MODEL - 1:
                 delay_seconds = RETRY_BASE_DELAY_SECONDS * (2 ** attempt)
                 await asyncio.sleep(delay_seconds)
             continue
@@ -196,10 +206,37 @@ async def _send_with_retry(chat, message: str) -> str:
             traceback.print_exc()
             break
 
-    if isinstance(last_error, genai_errors.ServerError):
+    return None, last_error
+
+
+async def _send_with_fallback(
+    message: str,
+    system_prompt: str,
+    history: list[dict] | None,
+) -> str:
+    """
+    Tries the primary model first (with retries on 503). If the primary
+    model could not respond due to a server-side error, automatically
+    falls back to the secondary model (with its own retries) before
+    giving up.
+    """
+    reply, error = await _try_model_with_retries(
+        PRIMARY_MODEL_NAME, message, system_prompt, history
+    )
+    if reply is not None:
+        return reply
+
+    if isinstance(error, genai_errors.ServerError) and FALLBACK_MODEL_NAME:
+        reply, error = await _try_model_with_retries(
+            FALLBACK_MODEL_NAME, message, system_prompt, history
+        )
+        if reply is not None:
+            return reply
+
+    if isinstance(error, genai_errors.ServerError):
         return (
             "The AI assistant is currently experiencing high demand and "
-            "could not respond after a few attempts. Please try again "
+            "could not respond after several attempts. Please try again "
             "in a moment."
         )
 
@@ -219,13 +256,6 @@ async def get_chat_response(
         return "Please type a question."
 
     phone = await _resolve_product_context(message, product_slug)
-
     system_prompt = f"{SYSTEM_PROMPT_BASE}\n\n{_build_product_context(phone)}"
 
-    chat = client.aio.chats.create(
-        model=MODEL_NAME,
-        config=types.GenerateContentConfig(system_instruction=system_prompt),
-        history=_convert_history(history),
-    )
-
-    return await _send_with_retry(chat, message)
+    return await _send_with_fallback(message, system_prompt, history)
