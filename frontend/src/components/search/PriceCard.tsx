@@ -55,9 +55,11 @@ export default function PriceCard({ product }: PriceCardProps) {
   const canBuy = isAvailable && hasPrice && !!product.product_url;
 
   // Buy Now ট্র্যাকিং – api মেথড কল
+  // FIX: product._id এর বদলে product.slug পাঠানো হচ্ছে, কারণ backend
+  // log_click() এর slug parameter এ slug-ই আশা করে, internal _id না।
   const handleBuyNowClick = () => {
-    if (!product._id) return;
-    api.logBuyNowClick(product._id, product.retailer_name);
+    if (!product.slug) return;
+    api.logBuyNowClick(product.slug, product.retailer_name);
   };
 
   return (
