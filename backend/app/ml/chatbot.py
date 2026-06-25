@@ -10,7 +10,9 @@ from google.genai import errors as genai_errors
 
 load_dotenv()
 
-client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
+client = None
+if os.getenv("GEMINI_API_KEY"):
+    client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
 
 _default_chain = "gemini-2.5-flash,gemini-2.5-flash-lite"
 MODEL_CHAIN = [
