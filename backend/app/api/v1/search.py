@@ -8,6 +8,7 @@ from app.services.search_logger import log_search
 from app.services.fuzzy_matcher import normalize
 from app.api.v1.redirect import register_url
 from app.ml.suggest import get_suggestions
+from app.ml.query_correction import correct_query
 import json, hashlib
 
 limiter = Limiter(key_func=get_remote_address)
@@ -67,7 +68,7 @@ async def search(request: Request, q: str = Query(..., max_length=150)):
     ip = request.client.host
 
     cached = await get_cached(q)
-    if cached:
+    if cached is not None:
         await log_search(
             raw_query=q,
             norm_query=normalize(q),
@@ -77,6 +78,10 @@ async def search(request: Request, q: str = Query(..., max_length=150)):
         async def cached_stream():
             for item in cached:
                 yield f"data: {json.dumps(item)}\n\n"
+            if not cached:
+                corrected = await correct_query(q)
+                if corrected:
+                    yield f'data: {json.dumps({"type": "suggestion", "suggestions": [{"text": corrected, "type": "correction"}]})}\n\n'
             yield 'data: {"event":"done","cached":true}\n\n'
         return StreamingResponse(cached_stream(), media_type="text/event-stream")
 
@@ -102,6 +107,10 @@ async def search(request: Request, q: str = Query(..., max_length=150)):
             result_count=len(serialized),
             ip=ip
         )
+        if not serialized:
+            corrected = await correct_query(q)
+            if corrected:
+                yield f'data: {json.dumps({"type": "suggestion", "suggestions": [{"text": corrected, "type": "correction"}]})}\n\n'
         yield 'data: {"event":"done","cached":false}\n\n'
 
     return StreamingResponse(live_stream(), media_type="text/event-stream")

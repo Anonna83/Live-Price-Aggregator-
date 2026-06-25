@@ -152,6 +152,26 @@ async def get_brands() -> list:
         results.append({"brand": display_name, "count": doc["count"]})
     return results
 
+async def get_model_series_names() -> list:
+    collection = _get_collection()
+    pipeline = [
+        {"$match": {"model": {"$nin": [None, ""]}}},
+        {"$project": {
+            "series": {"$arrayElemAt": [{"$split": ["$model", " "]}, 0]}
+        }},
+        {"$group": {
+            "_id": {"$toLower": "$series"},
+            "count": {"$sum": 1},
+            "names": {"$push": "$series"}
+        }},
+        {"$sort": {"_id": 1}}
+    ]
+    results = []
+    async for doc in collection.aggregate(pipeline):
+        display_name = Counter(doc["names"]).most_common(1)[0][0]
+        results.append({"series": display_name, "count": doc["count"]})
+    return results
+
 async def get_products_filtered(brand: str = None, min_price: int = None, max_price: int = None, limit: int = 20, page: int = 1):
     collection = _get_collection()
     pipeline = []
