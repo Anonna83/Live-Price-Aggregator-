@@ -1,6 +1,5 @@
 import aiohttp
-from .keywords import skip_keywords
-
+from app.scrapers.keywords import skip_keywords
 
 async def search_gadgetgear(query: str) -> list:
     url = "https://api-v3.gadgetandgear.com/api/v1/product/storefront/search/elasticsearch"
@@ -24,6 +23,12 @@ async def search_gadgetgear(query: str) -> list:
             if any(kw in name.lower() for kw in skip_keywords):
                 continue
 
+            thumbnail = item.get("thumbnail", "")
+            if thumbnail and not thumbnail.startswith("http"):
+                img_url = f"https://assets.gadgetandgear.com/upload/{thumbnail}"
+            else:
+                img_url = thumbnail
+
             regular = item.get("price", 0)
             sale = item.get("discounted_price") or regular
 
@@ -40,6 +45,7 @@ async def search_gadgetgear(query: str) -> list:
                 "price": price_int,
                 "regular_price": regular_price if regular_price > price_int else None,
                 "url": f"https://gadgetandgear.com/product/{item.get('slug', '')}",
+                "img_url":img_url,
                 "in_stock": "stock" in item.get("stockStatus", "").lower(),
             })
         return results

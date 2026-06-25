@@ -1,0 +1,4313 @@
+[
+  {
+    "retailer": "Sumash Tech",
+    "name": "Galaxy A15 4G",
+    "price": 19499,
+    "regular_price": 21499,
+    "url": "https://www.sumashtech.com/product/galaxy-a15-4g",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/983/Post_Template_3.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "iPhone 14 Plus",
+    "price": 82999,
+    "regular_price": 85000,
+    "url": "https://www.sumashtech.com/product/iphone-14-plus",
+    "img_url": "/_ipx/w_55&q_100/images/warrenty_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "iPhone 15",
+    "price": 83499,
+    "regular_price": 95000,
+    "url": "https://www.sumashtech.com/product/iphone-15",
+    "img_url": "/_ipx/w_55&q_100/images/warrenty_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Nokia 150 DS 2023 (Official)",
+    "price": 4300,
+    "regular_price": 6000,
+    "url": "https://www.sumashtech.com/product/nokia-150-ds-2023-official",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Nokia 130 2023",
+    "price": 4299,
+    "regular_price": 4599,
+    "url": "https://www.sumashtech.com/product/nokia-130-2023",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Nokia_130_Music_Card.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Pixel 8 Pro",
+    "price": 58999,
+    "regular_price": 99999,
+    "url": "https://www.sumashtech.com/product/pixel-8-pro",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Pixel_8_Pro.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Pixel 8",
+    "price": 48499,
+    "regular_price": 63999,
+    "url": "https://www.sumashtech.com/product/pixel-8",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/502/Pixel_8.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Nokia 106 DS (Official)",
+    "price": 2499,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/nokia-106-ds-official",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Nokia 6310 (2024 Edition)",
+    "price": 6499,
+    "regular_price": 6900,
+    "url": "https://www.sumashtech.com/product/nokia-6310-2024-edition",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/nokia_6310_Card.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Nokia 2660 Flip",
+    "price": 6999,
+    "regular_price": 8499,
+    "url": "https://www.sumashtech.com/product/nokia-2660-flip",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/nokia_2660_card.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Pixel 7 Pro",
+    "price": 43999,
+    "regular_price": 51999,
+    "url": "https://www.sumashtech.com/product/pixel-7-pro",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/pixel_7_pro_Obsidian.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Nokia 235 4G (2024)",
+    "price": 6899,
+    "regular_price": 7500,
+    "url": "https://www.sumashtech.com/product/nokia-235-4g-2024",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/nokia_235_card_image.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "OnePlus Nord 4 - Official",
+    "price": 54999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/oneplus-nord-4-official",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "OnePlus 13",
+    "price": 94999,
+    "regular_price": 113000,
+    "url": "https://www.sumashtech.com/product/oneplus-13",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/oneplus_13_card_image.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Nokia 220 4G (2024)",
+    "price": 5999,
+    "regular_price": 7000,
+    "url": "https://www.sumashtech.com/product/nokia-220-4g-2024",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/nokia_220_4g_2024_card_image.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Realme 12 4G - Official",
+    "price": 24999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/realme-12-4g-official",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Realme Note 60 - Official",
+    "price": 11499,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/realme-note-60-official",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "iPhone 15 Pro - Official",
+    "price": 220000,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/iphone-15-pro-official",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Honor 200",
+    "price": 38499,
+    "regular_price": 42000,
+    "url": "https://www.sumashtech.com/product/honor-200",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/1330/Post_Template_28.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Pixel 9 Pro",
+    "price": 79999,
+    "regular_price": 100000,
+    "url": "https://www.sumashtech.com/product/pixel-9-pro",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Post_Template_98.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "iPhone 16 Pro Max",
+    "price": 143999,
+    "regular_price": 164000,
+    "url": "https://www.sumashtech.com/product/iphone-16-pro-max",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/1054/16_pro_max_Desert_Titanium.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "iPhone 16",
+    "price": 94999,
+    "regular_price": 99000,
+    "url": "https://www.sumashtech.com/product/iphone-16",
+    "img_url": "/_ipx/w_55&q_100/images/warrenty_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Galaxy A36",
+    "price": 33999,
+    "regular_price": 41000,
+    "url": "https://www.sumashtech.com/product/galaxy-a36",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/a36_black.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Xiaomi 15 Ultra",
+    "price": 139999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/xiaomi-15-ultra",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/xiaomi_15_ultra_silver_chrome.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "OnePlus 13R - Official",
+    "price": 72999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/oneplus-13r-official",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "OnePlus 13 - Official",
+    "price": 103899,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/oneplus-13-official",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "iPhone 16 Pro Max - Official",
+    "price": 249999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/iphone-16-pro-max-official",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "OnePlus 13R",
+    "price": 54499,
+    "regular_price": 65000,
+    "url": "https://www.sumashtech.com/product/oneplus-13r",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/oneplus_13r_card_image.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Galaxy S25 Plus",
+    "price": 10000,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/galaxy-s25-plus",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/1712/s25_silver_shadow.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Galaxy S25",
+    "price": 73499,
+    "regular_price": 95000,
+    "url": "https://www.sumashtech.com/product/galaxy-s25",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/1710/s25_card_image.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Galaxy S25 Ultra",
+    "price": 102999,
+    "regular_price": 125000,
+    "url": "https://www.sumashtech.com/product/galaxy-s25-ultra",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/1707/s25_ultra_Titanium_Silverblue_X7Y9aQX.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Nokia 5310 DS (2024)",
+    "price": 6499,
+    "regular_price": 8000,
+    "url": "https://www.sumashtech.com/product/nokia-5310-ds-2024",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/1668/nokia_5310_ds_black.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Redmi Note 14 - Official",
+    "price": 25999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/redmi-note-14-official",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Realme Note 60x - Official",
+    "price": 12999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/realme-note-60x-official",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Pixel 7 Pro (Official)",
+    "price": 59999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/pixel-7-pro-official",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Honor 400",
+    "price": 43999,
+    "regular_price": 44999,
+    "url": "https://www.sumashtech.com/product/honor-400",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/2106/Honor_400_Gold.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "vivo X200 Ultra",
+    "price": 111999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/vivo-x200-ultra",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/vivo_X200_Ultra_Card_Image.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "OnePlus 13S",
+    "price": 67499,
+    "regular_price": 77000,
+    "url": "https://www.sumashtech.com/product/oneplus-13s",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/OnePlus_13T_Card_Image.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Infinix Note 50 Pro+ (Official)",
+    "price": 54999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/infinix-note-50-pro-official-1",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Moto Edge 60 Fusion",
+    "price": 30999,
+    "regular_price": 35000,
+    "url": "https://www.sumashtech.com/product/moto-edge-60-fusion",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/1941/Moto_Edge_60_Fusion_-_Card_Image.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Pixel 9a",
+    "price": 58999,
+    "regular_price": 70000,
+    "url": "https://www.sumashtech.com/product/pixel-9a",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Google_Pixel_9a_Card_Image.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "vivo Y04 (Official)",
+    "price": 15499,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/vivo-y04-official",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Xiaomi Poco X7",
+    "price": 28499,
+    "regular_price": 31000,
+    "url": "https://www.sumashtech.com/product/xiaomi-poco-x7",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/poco_x7_-_Card.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Honor X9c - Official",
+    "price": 39999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/honor-x9c-official",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Nokia 3210 (Official)",
+    "price": 6600,
+    "regular_price": 7000,
+    "url": "https://www.sumashtech.com/product/nokia-3210-official",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Galaxy A36 (Official)",
+    "price": 46499,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/galaxy-a36-official",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Moto Edge 60 Pro",
+    "price": 39999,
+    "regular_price": 53000,
+    "url": "https://www.sumashtech.com/product/moto-edge-60-pro",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Moto_Edge_60_Pro_Card_Image.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Honor 400 (Official)",
+    "price": 59999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/honor-400-official",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Honor 400 Pro (Official)",
+    "price": 79999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/honor-400-pro-official",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Infinix GT 30 Pro (Official)",
+    "price": 39999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/infinix-gt-30-pro-official",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Galaxy A06 (Official)",
+    "price": 18199,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/galaxy-a06-official",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Realme C71 (Official)",
+    "price": 20999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/realme-c71-official",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Realme_C71_Card_Image.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Realme 14 5G (Official)",
+    "price": 41999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/realme-14-5g-official",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/realme_14t_black_-_Card.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Realme 14T 5G (Official)",
+    "price": 31999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/realme-14t-5g-official",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/realme_14t_black.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Pixel 9a (Official)",
+    "price": 69990,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/pixel-9a-official",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Pixel 9 (Official)",
+    "price": 89999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/pixel-9-official",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Pixel 8 Pro (Official)",
+    "price": 79999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/pixel-8-pro-official",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "OnePlus Nord 5 - Official",
+    "price": 53999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/oneplus-nord-5-official",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Phantom_Grey_nord5_-_Card.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "OnePlus Nord CE5 - Official",
+    "price": 34999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/oneplus-nord-ce5-official",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/CE5_Black_-_Card.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Moto Edge 60",
+    "price": 36999,
+    "regular_price": 41000,
+    "url": "https://www.sumashtech.com/product/moto-edge-60",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/edge_60PantoneGibraltarSea_-_Card.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Redmi Turbo 4 Pro",
+    "price": 38499,
+    "regular_price": 40000,
+    "url": "https://www.sumashtech.com/product/redmi-turbo-4-pro",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Redmi_Turbo_4_Pro_Card_Image.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Honor Magic 7 Pro",
+    "price": 101999,
+    "regular_price": 145000,
+    "url": "https://www.sumashtech.com/product/honor-magic-7-pro",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Honor_Magic_7_Pro_Black.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Infinix Smart 10 Plus (Official)",
+    "price": 14999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/infinix-smart-10-plus-official",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Infinix Smart 10 (Official)",
+    "price": 13999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/infinix-smart-10-official",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "CMF Phone 2 Pro",
+    "price": 34999,
+    "regular_price": 36000,
+    "url": "https://www.sumashtech.com/product/cmf-phone-2-pro",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/CMF_Phone_2_Pro_-_Card_Image.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Pixel 9 Pro XL (Official)",
+    "price": 114999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/pixel-9-pro-xl-official",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Pixel 9 Pro (Official)",
+    "price": 104999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/pixel-9-pro-official",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Galaxy A56 (Official)",
+    "price": 54999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/galaxy-a56-official",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Galaxy A26 (Official)",
+    "price": 35999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/galaxy-a26-official",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Pixel 10",
+    "price": 76499,
+    "regular_price": 90000,
+    "url": "https://www.sumashtech.com/product/pixel-10",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/2539/Pixel_10_Card_Image_o4REg9n.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Oppo Reno 14 5G (Official)",
+    "price": 59999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/oppo-reno-14-5g-official",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Oppo_Reno_14_5G_Card_Image.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Nokia 230 (2024)",
+    "price": 7499,
+    "regular_price": 9000,
+    "url": "https://www.sumashtech.com/product/nokia-230-2024",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/nokia_230black_-_Card.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Honor Magic V5",
+    "price": 163999,
+    "regular_price": 250000,
+    "url": "https://www.sumashtech.com/product/honor-magic-v5",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Honor_Magic_V5_Card_Image.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Moto G96",
+    "price": 28499,
+    "regular_price": 32000,
+    "url": "https://www.sumashtech.com/product/moto-g96",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Moto_G96_-_Card_Image.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Galaxy M36 5G",
+    "price": 24499,
+    "regular_price": 26000,
+    "url": "https://www.sumashtech.com/product/galaxy-m36-5g",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Galaxy_M36_-_Card_Image.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Infinix Hot 60 Pro Plus - Offici...",
+    "price": 24999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/infinix-hot-60-pro-plus-official",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Honor X6c - Official",
+    "price": 19999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/honor-x6c-official",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Galaxy Z Flip 7 FE",
+    "price": 69999,
+    "regular_price": 125000,
+    "url": "https://www.sumashtech.com/product/galaxy-z-flip-7-fe",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Galaxy_Z_Flip_7_FE_Card_Image.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Galaxy Z Flip 7",
+    "price": 99999,
+    "regular_price": 120000,
+    "url": "https://www.sumashtech.com/product/galaxy-z-flip-7",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Galaxy_Z_Flip_7_Card_Image.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Galaxy Z Fold 7",
+    "price": 162999,
+    "regular_price": 210000,
+    "url": "https://www.sumashtech.com/product/galaxy-z-fold-7",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Galaxy_Z_Fold_7_Card_Image.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "iPhone Air",
+    "price": 114499,
+    "regular_price": 172000,
+    "url": "https://www.sumashtech.com/product/iphone-air",
+    "img_url": "/_ipx/w_55&q_100/images/warrenty_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "iPhone 17 Pro",
+    "price": 140999,
+    "regular_price": 147999,
+    "url": "https://www.sumashtech.com/product/iphone-17-pro",
+    "img_url": "/_ipx/w_55&q_100/images/warrenty_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "iPhone 17",
+    "price": 103999,
+    "regular_price": 110000,
+    "url": "https://www.sumashtech.com/product/iphone-17",
+    "img_url": "/_ipx/w_55&q_100/images/warrenty_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Realme Note 70 - Official",
+    "price": 15999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/realme-note-70-official",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Redmi Note 15 Pro Plus",
+    "price": 36999,
+    "regular_price": 45000,
+    "url": "https://www.sumashtech.com/product/redmi-note-15-pro-plus",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Redmi_Note_15_Pro_Plus_-_Card_Image.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Redmi 15C (Official)",
+    "price": 17999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/redmi-15c-official",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Redmi_15C_-_Card_Image.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "XTRA R24",
+    "price": 2499,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/xtra-r24",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Pixel 10 Pro XL",
+    "price": 117499,
+    "regular_price": 142000,
+    "url": "https://www.sumashtech.com/product/pixel-10-pro-xl",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Jade.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Pixel 10 Pro",
+    "price": 101499,
+    "regular_price": 115000,
+    "url": "https://www.sumashtech.com/product/pixel-10-pro",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Moonstone.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Honor X7c",
+    "price": 18999,
+    "regular_price": 20000,
+    "url": "https://www.sumashtech.com/product/honor-x7c",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/2556/Midnight_Black_x7c.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Oppo A5 (Official)",
+    "price": 21990,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/oppo-a5-official",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Realme 15T 5G (Official)",
+    "price": 32999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/realme-15t-5g-official",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Realme 15 5G (Official)",
+    "price": 44999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/realme-15-5g-official",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Suit_Titanium_1_-_Card.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Realme 15 Pro 5G (Official)",
+    "price": 59999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/realme-15-pro-5g-official",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Galaxy A17 5G (Official)",
+    "price": 27999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/galaxy-a17-5g-official",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Honor X7d (Official)",
+    "price": 23999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/honor-x7d-official",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Galaxy S25 FE (Official)",
+    "price": 99999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/galaxy-s25-fe-official",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Tecno Pova 7 Pro 5G (Official)",
+    "price": 34999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/tecno-pova-7-pro-5g-official",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Galaxy A07 (Official)",
+    "price": 15599,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/galaxy-a07-official",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Vivo V60 Lite 5G (Official)",
+    "price": 43999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/vivo-v60-lite-5g-official",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "vivo Y21d - Official",
+    "price": 26999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/vivo-y21d-official",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "iPhone 17 Pro Max",
+    "price": 152999,
+    "regular_price": 155999,
+    "url": "https://www.sumashtech.com/product/iphone-17-pro-max",
+    "img_url": "/_ipx/w_55&q_100/images/warrenty_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Moto G57 Power",
+    "price": 25499,
+    "regular_price": 27000,
+    "url": "https://www.sumashtech.com/product/moto-g57-power",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Moto_G57_Power_-_Card_Image.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Honor 500 Pro (China)",
+    "price": 71499,
+    "regular_price": 75000,
+    "url": "https://www.sumashtech.com/product/honor-500-pro-china",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Honor_500_Pro_-_Card_Image.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Honor 500 (China)",
+    "price": 53999,
+    "regular_price": 60000,
+    "url": "https://www.sumashtech.com/product/honor-500-china",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Honor_500_-_Card_Image.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Honor X9d",
+    "price": 34999,
+    "regular_price": 40000,
+    "url": "https://www.sumashtech.com/product/honor-x9d",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Honor_X9d_-_Card_Image.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "iQOO Neo 11",
+    "price": 53999,
+    "regular_price": 75000,
+    "url": "https://www.sumashtech.com/product/iqoo-neo-11",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Black_5_-_Card.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Moto G67 Power",
+    "price": 26499,
+    "regular_price": 29000,
+    "url": "https://www.sumashtech.com/product/moto-g67-power",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Moto_G67_Power_-_Card_Image.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Oppo Find X9 Pro",
+    "price": 129999,
+    "regular_price": 140000,
+    "url": "https://www.sumashtech.com/product/oppo-find-x9-pro",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/findx9pro_-_Card.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "iQOO 15",
+    "price": 79999,
+    "regular_price": 88000,
+    "url": "https://www.sumashtech.com/product/iqoo-15",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Track_Version_-_Card.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Vivo X300 Pro",
+    "price": 112499,
+    "regular_price": 130000,
+    "url": "https://www.sumashtech.com/product/vivo-x300-pro",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Vivo_X300_Pro_-_Card_Image.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Redmi 15 (Official)",
+    "price": 21999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/redmi-15-official",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Vivo V60 Lite 4G (Official)",
+    "price": 34999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/vivo-v60-lite-4g-official",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "vivo X300",
+    "price": 83999,
+    "regular_price": 85000,
+    "url": "https://www.sumashtech.com/product/vivo-x300",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Pure_Black_-_Card.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "iPhone 17 Pro (Official)",
+    "price": 229999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/iphone-17-pro-official",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "iPhone Air (Official)",
+    "price": 209999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/iphone-air-official",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "iPhone 17 (Official)",
+    "price": 179999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/iphone-17-official",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Honor X9d (Official)",
+    "price": 46999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/honor-x9d-official",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Redmi Note 15 5G (Official)",
+    "price": 36999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/redminote-15-5g-official",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Redmi Note 15 (Official)",
+    "price": 27999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/redmi-note-15-official",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Benco V90i (Official)",
+    "price": 9199,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/benco-v90i-official",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Benco_V90i_-_Champagne_Gold.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Oppo A6 (Official)",
+    "price": 26999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/oppo-a6-official-1",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Oppo_A6_-_Card_Image_GR4h6ce.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Oppo A6x (Official)",
+    "price": 17999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/oppo-a6x-official",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Realme C85 (Official)",
+    "price": 21999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/realme-c85-official",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "OnePlus 15 (Official)",
+    "price": 97999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/oneplus-15-official",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Honor Magic 8 Pro",
+    "price": 116499,
+    "regular_price": 180000,
+    "url": "https://www.sumashtech.com/product/honor-magic-8-pro",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Honor_Magic_8_Pro_-_Card_Image.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Motorola Signature",
+    "price": 77999,
+    "regular_price": 92000,
+    "url": "https://www.sumashtech.com/product/motorola-signature",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Motorola_Signature_-_Card_Image.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Galaxy A17 5G",
+    "price": 22999,
+    "regular_price": 24000,
+    "url": "https://www.sumashtech.com/product/galaxy-a17-5g",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/3348/Galaxy_A17_5G_-_Card_Image.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Redmi Turbo 5 Max",
+    "price": 44999,
+    "regular_price": 48000,
+    "url": "https://www.sumashtech.com/product/redmi-turbo-5-max",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Sun_Orange_1_-_Card.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "iQOO Z11 Turbo",
+    "price": 51499,
+    "regular_price": 58000,
+    "url": "https://www.sumashtech.com/product/iqoo-z11-turbo",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/iQOO_Z11_Turbo_-_Card_Image.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Realme 16 Pro",
+    "price": 44499,
+    "regular_price": 48000,
+    "url": "https://www.sumashtech.com/product/realme-16-pro",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Realme_16_Pro_-_Card_Image.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Moto Edge 70",
+    "price": 38999,
+    "regular_price": 46000,
+    "url": "https://www.sumashtech.com/product/motorola-edge-70",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/lilypad_-_Card.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Oppo Reno 15",
+    "price": 51999,
+    "regular_price": 62000,
+    "url": "https://www.sumashtech.com/product/oppo-reno-15",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Oppo_Reno_15_-_Card_Image.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Redmi Note 15 Pro 5G",
+    "price": 27499,
+    "regular_price": 32000,
+    "url": "https://www.sumashtech.com/product/redmi-note-15-pro-5g",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Redmi_Note_15_Pro_5G_-_Titanium.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Redmi Note 15 4G",
+    "price": 23499,
+    "regular_price": 25000,
+    "url": "https://www.sumashtech.com/product/redmi-note-15-4g",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/3315/note_15_black.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Realme 16 Pro Plus 5G",
+    "price": 49499,
+    "regular_price": 55000,
+    "url": "https://www.sumashtech.com/product/realme-16-pro-5g",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Master_Gold_-_Card.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "iPhone 17 Pro Max (Official)",
+    "price": 249999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/iphone-17-pro-max-official",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Infinix GT 30 (Official)",
+    "price": 30999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/infinix-gt-30-official",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Infinix Smart 20 (Official)",
+    "price": 14999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/infinix-smart-20-official",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Galaxy S26 Ultra (Official)",
+    "price": 228999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/samsung-galaxy-s26-ultra-official",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Nokia 130 Music 2025 (Official)",
+    "price": 3999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/nokia-130-music-2025-official",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Nokia 130 2023 (Official)",
+    "price": 4099,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/nokia-130-music-2023-official",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Nokia 108 (Official)",
+    "price": 2450,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/nokia-108-official",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Vivo Y31d (Official)",
+    "price": 28999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/vivo-y31d-official",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Vivo Y05 (Official)",
+    "price": 16999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/vivo-y05-official",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Honor 400 Lite (Official)",
+    "price": 34999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/honor-400-lite-official",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Galaxy S26 Ultra",
+    "price": 114899,
+    "regular_price": 180000,
+    "url": "https://www.sumashtech.com/product/samsung-galaxy-s26-ultra",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/3387/Cobalt_Violet_-_Card.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Realme GT8 Pro",
+    "price": 121999,
+    "regular_price": 130000,
+    "url": "https://www.sumashtech.com/product/realme-gt8-pro",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Realme_GT8_Pro_-_Card_Image.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "ZTE nubia RedMagic 11 Pro",
+    "price": 120999,
+    "regular_price": 144999,
+    "url": "https://www.sumashtech.com/product/zte-nubia-redmagic-11-pro",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Subzero_-_Card.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Tecno POVA Curve 5G (Official)",
+    "price": 32999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/pova-curve-5g-official",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Tecno Camon 50 4G (Official)",
+    "price": 34999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/tecno-camon-50-4g",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Honor X5c (Official)",
+    "price": 14799,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/honor-x5c-official",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Honor Play 10 (Official)",
+    "price": 11999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/honor-play-10-official",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Redmi Note 15 Pro Plus (Official...",
+    "price": 46999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/redmi-note-15-pro-plus-official",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "OnePlus 15R (Official)",
+    "price": 67999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/oneplus-15r-official",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "OPPO A6s Pro Official",
+    "price": 39990,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/oppo-a6s-pro",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Vivo V70",
+    "price": 56499,
+    "regular_price": 59000,
+    "url": "https://www.sumashtech.com/product/vivo-v70",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Vivo_V70_-_Card_Image.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Galaxy S26 Plus (Official)",
+    "price": 172499,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/galaxy-s26-plus-official",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Galaxy S26 (Official)",
+    "price": 128499,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/galaxy-s26-official",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Pixel 10 Pro (Official)",
+    "price": 139999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/pixel-10-pro-official",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Infinix Note Edge (Official)",
+    "price": 30999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/infinix-note-edge-official",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Galaxy S26 Plus",
+    "price": 117999,
+    "regular_price": 130000,
+    "url": "https://www.sumashtech.com/product/galaxy-s26-plus",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/3546/Galaxy_S26_Plus_-_Card_Image.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Nothing Phone (4a) Pro",
+    "price": 55499,
+    "regular_price": 61000,
+    "url": "https://www.sumashtech.com/product/nothing-phone-4a-pro",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Nothing_Phone_4a_Pro_-_Card_Image.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Oppo Reno 15F 5G (Official)",
+    "price": 54990,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/oppo-reno-15f-5g-official",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Oppo_Reno_15F_-_Card_Image.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Nothing Phone (4a)",
+    "price": 43499,
+    "regular_price": 45000,
+    "url": "https://www.sumashtech.com/product/nothing-phone-4a",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Nothing_Phone_4a_-_Card_Image.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Moto Edge 70 Fusion",
+    "price": 35999,
+    "regular_price": 42000,
+    "url": "https://www.sumashtech.com/product/moto-edge-70-fusion",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/PANTONE_Silhouette_New_-_Card.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Galaxy S26",
+    "price": 85999,
+    "regular_price": 125000,
+    "url": "https://www.sumashtech.com/product/galaxy-s26",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/3500/s26_Cobalt_Violet_-_Card.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "iPhone 17e",
+    "price": 96999,
+    "regular_price": 100000,
+    "url": "https://www.sumashtech.com/product/iphone-17e",
+    "img_url": "/_ipx/w_55&q_100/images/warrenty_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Honor X8d",
+    "price": 29499,
+    "regular_price": 35000,
+    "url": "https://www.sumashtech.com/product/honor-x8d",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Honor_X8d_-_Card_Image.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Tecno Spark Go 3 (Official)",
+    "price": 16500,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/tecno-spark-go-3-official",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Tecno_Spark_Go_3_-_Card_Image.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "XTRA X20",
+    "price": 1899,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/xtra-x20",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Tecno POVA Curve 2 (Official)",
+    "price": 36999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/tecno-pova-curve-2-official",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Honor X5c Plus (Official)",
+    "price": 16299,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/honor-x5c-plus-official",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Vivo Y11d (Official)",
+    "price": 20999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/vivo-y11d-official",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Nokia 225 4G (Official)",
+    "price": 6100,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/nokia-225-4g-official",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Poco X8 Pro",
+    "price": 39999,
+    "regular_price": 46000,
+    "url": "https://www.sumashtech.com/product/poco-x8-pro",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Poco_X8_Pro_-_Card_Image.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Redmi A7 Pro (Official)",
+    "price": 15999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/redmi-a7-pro",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "iQOO 15R",
+    "price": 62499,
+    "regular_price": 64000,
+    "url": "https://www.sumashtech.com/product/iqoo-15r",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Dark_Knight_-_Card.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "vivo iQOO Z11x",
+    "price": 28999,
+    "regular_price": 31000,
+    "url": "https://www.sumashtech.com/product/vivo-iqoo-z11x",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Titan_Black_-_Card.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Galaxy A57",
+    "price": 45999,
+    "regular_price": 52000,
+    "url": "https://www.sumashtech.com/product/galaxy-a57",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Galaxy_A57_-_Card_Image.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Tecno Camon 50 Ultra (Official)",
+    "price": 46999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/tecno-camon-50-ultra-official",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "OnePlus Turbo 6V",
+    "price": 40999,
+    "regular_price": 48000,
+    "url": "https://www.sumashtech.com/product/oneplus-turbo-6v",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/OnePlus_Turbo_6V_-_Card_Image.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "OnePlus Turbo 6",
+    "price": 45999,
+    "regular_price": 52000,
+    "url": "https://www.sumashtech.com/product/oneplus-turbo-6",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/OnePlus_Turbo_6_-_Card_Image.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Honor Win",
+    "price": 79999,
+    "regular_price": 90000,
+    "url": "https://www.sumashtech.com/product/honor-win",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Honor_Win_-_Card_Image.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Nokia 105 Classic (Official)",
+    "price": 2350,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/nokia-105-classic-official",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Nokia_105_Classic_-_Card_Image.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Galaxy A37",
+    "price": 42499,
+    "regular_price": 45000,
+    "url": "https://www.sumashtech.com/product/galaxy-a37",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Galaxy_A37_-_Card_Image.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Honor 600 Pro",
+    "price": 75899,
+    "regular_price": 82999,
+    "url": "https://www.sumashtech.com/product/honor-600-pro",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Honor_600_Pro_-_Card_Image.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Honor 600 Lite",
+    "price": 37899,
+    "regular_price": 41999,
+    "url": "https://www.sumashtech.com/product/honor-600-lite",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/3757/Honor_600_Lite_-_Card_Image.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Honor 600",
+    "price": 49899,
+    "regular_price": 54999,
+    "url": "https://www.sumashtech.com/product/honor-600",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/3756/Honor_600_-_Card_Image.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Vivo V70 FE",
+    "price": 42999,
+    "regular_price": 52000,
+    "url": "https://www.sumashtech.com/product/vivo-v70-fe",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/3754/ocean_blue_-_Card_u8lvtlZ.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Tecno Spark 50 (Official)",
+    "price": 17499,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/tecno-spark-50-official",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Tecno Spark 50 5G (Official)",
+    "price": 23999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/tecno-spark-50-5g-official",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Oppo A6k (Official)",
+    "price": 21999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/oppo-a6k-official",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "OnePlus 15R",
+    "price": 63499,
+    "regular_price": 72000,
+    "url": "https://www.sumashtech.com/product/oneplus-15r",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/3663/OnePlus_15R_-_Charcoal_Black.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Vivo V70 5G (Official)",
+    "price": 68999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/vivo-v70-official",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Vivo V70 FE (Official)",
+    "price": 56999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/vivo-v70-fe-official",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Samsung Galaxy Z TriFold",
+    "price": 10000,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/samsung-galaxy-z-trifold",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/trifold_1_-_Card.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Oppo A6c (Official)",
+    "price": 17999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/oppo-a6c-official",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Oppo_A6C_-_Card_Iamge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Honor 600 Pro (Official)",
+    "price": 99999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/honor-600-pro-official",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Honor 600 (Official)",
+    "price": 64999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/honor-600-official",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Honor 600 Lite (Official)",
+    "price": 44999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/honor-600-lite-official",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Redmi A7 (Official)",
+    "price": 13999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/redmi-a7-official",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Realme C100i (Official)",
+    "price": 16999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/realme-c100i-official",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "HONOR X6d (Official)",
+    "price": 19999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/honor-x6d-official",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Infinix Hot 70 (Official)",
+    "price": 18999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/infinix-hot-70-official",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Infinix Note 60 Pro (Official)",
+    "price": 49999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/infinix-note-60-pro-official",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Infinix Note 60 (Official)",
+    "price": 44999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/infinix-note-60-official",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Vivo X300 Ultra",
+    "price": 132499,
+    "regular_price": 138000,
+    "url": "https://www.sumashtech.com/product/vivo-x300-ultra",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Vivo_X300_Ultra_-_Card_Image.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Oppo Find X9 Ultra",
+    "price": 169999,
+    "regular_price": 185000,
+    "url": "https://www.sumashtech.com/product/oppo-find-x9-ultra",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Oppo_Find_X9_Ultra_-_Card_Image.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Poco X8 Pro Max",
+    "price": 59999,
+    "regular_price": 65000,
+    "url": "https://www.sumashtech.com/product/poco-x8-pro-max",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Poco_X8_Pro_Max_-_Card_Image.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Nokia 1.4 (Official)",
+    "price": 8999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/nokia-14-official",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "iQOO Z11",
+    "price": 39499,
+    "regular_price": 44000,
+    "url": "https://www.sumashtech.com/product/iqoo-z11",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/iQOO_Z11_-_Card_Image.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Redmi K80",
+    "price": 39499,
+    "regular_price": 42000,
+    "url": "https://www.sumashtech.com/product/redmi-k80",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Redmi_K80_-_Card_Image.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Xiaomi 17T (Official)",
+    "price": 79999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/xiaomi-17t-official",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Poco C71",
+    "price": 15499,
+    "regular_price": 16000,
+    "url": "https://www.sumashtech.com/product/poco-c71",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/c71gold_-_Card.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Galaxy A17 4G",
+    "price": 20499,
+    "regular_price": 22000,
+    "url": "https://www.sumashtech.com/product/galaxy-a17-4g",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Galaxy_A17_4G_-_Card_Image.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Galaxy A57 (Official)",
+    "price": 74999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/galaxy-a57-official",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Galaxy A37 (Official)",
+    "price": 54999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/galaxy-a37-official",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "OnePlus Nord 6 (Official)",
+    "price": 62999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/oneplus-nord-6-official",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Moto Edge 70 Pro",
+    "price": 50999,
+    "regular_price": 53000,
+    "url": "https://www.sumashtech.com/product/motorola-edge-70-pro",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/3928/tea_-_Card.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "iPhone 11",
+    "price": 53499,
+    "regular_price": 54499,
+    "url": "https://www.sumashtech.com/product/iphone-11",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/iPhone-11-Black_1_1.png",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Samsung Galaxy F23",
+    "price": 18499,
+    "regular_price": 20000,
+    "url": "https://www.sumashtech.com/product/samsung-galaxy-f23",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Galaxy_F23_Aqua_Blue_Cart.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Samsung Galaxy F13",
+    "price": 13499,
+    "regular_price": 14499,
+    "url": "https://www.sumashtech.com/product/samsung-galaxy-f13",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Galaxy_F13_Nightsky_Green_Cart.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Samsung Galaxy M04",
+    "price": 11999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/samsung-galaxy-m04",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Galaxy_M04_Shadow_Blue.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Samsung Galaxy S23 Ultra",
+    "price": 91999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/samsung-galaxy-s23-ultra",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Galaxy_S23_Ultra_Cart_Images.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Samsung Galaxy S23 5G",
+    "price": 61499,
+    "regular_price": 75000,
+    "url": "https://www.sumashtech.com/product/samsung-galaxy-s23-5g",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Galaxy_S23_Black_Cart_Images.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "iPhone 14 Pro Max USA",
+    "price": 124999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/iphone-14-pro-max-usa",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/iPhone_14_Pro_Speace_Black_Cart_Images.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Pixel 7",
+    "price": 42499,
+    "regular_price": 49999,
+    "url": "https://www.sumashtech.com/product/pixel-7",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/pixel_7_Obsidian.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Pixel 7a",
+    "price": 48999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/pixel-7a",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/pixel_7a_Charcoal.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Pixel 6",
+    "price": 34999,
+    "regular_price": 40000,
+    "url": "https://www.sumashtech.com/product/pixel-6",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/pixel_6_Stormy_Black.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Pixel 6A",
+    "price": 37499,
+    "regular_price": 38999,
+    "url": "https://www.sumashtech.com/product/pixel-6a",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/pixel_6a_Charcoal.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Samsung Galaxy A24",
+    "price": 19499,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/samsung-galaxy-a24",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Samsung_Galaxy_A24_Black.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Samsung Galaxy M33",
+    "price": 21999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/samsung-galaxy-m33",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Galaxy_M33_Blue_Cart.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Poco X5 Pro",
+    "price": 27499,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/poco-x5-pro",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Poco_X5_Pro_card.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Poco C55",
+    "price": 11999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/poco-c55",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Poco_C55_Card.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Poco C31",
+    "price": 10999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/poco-c31",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Poco_C31_card.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Redmi 10",
+    "price": 13999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/redmi-10",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/xiaomi_redmi_10_Card.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Xiaomi 13 Lite",
+    "price": 41999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/xiaomi-13-lite",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/xiaomi_13_lite_card.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Redmi 11 Prime",
+    "price": 13499,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/redmi-11-prime",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/42/xiaomi_redmi_11_prime_Flashy_Black.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Samsung Galaxy S22",
+    "price": 59999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/samsung-galaxy-s22",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/82/Sumsung_Galaxy_S22_Green.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Samsung Galaxy S22 Plus",
+    "price": 69999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/samsung-galaxy-s22-plus",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/81/Sumsung_Galaxy_S22_Phantom_Black.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Redmi Note 12 Pro Plus",
+    "price": 37499,
+    "regular_price": 38499,
+    "url": "https://www.sumashtech.com/product/redmi-note-12-pro-plus",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/xiaomi_redmi_note_12_pro_plus_card.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Redmi Note 12 Pro 5G",
+    "price": 26499,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/redmi-note-12-pro-5g",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Redmi_Note_12_Pro_5G_card.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Xiaomi Redmi K50i",
+    "price": 29999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/xiaomi-redmi-k50i",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Redmi_K50i_Card.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Poco F4 GT",
+    "price": 46500,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/poco-f4-gt",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Poco_F4_GT_Card.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Poco F4",
+    "price": 28999,
+    "regular_price": 29999,
+    "url": "https://www.sumashtech.com/product/poco-f4",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Poco_F4_Card.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Poco X5",
+    "price": 20999,
+    "regular_price": 21999,
+    "url": "https://www.sumashtech.com/product/poco-x5",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Poco_X5_Card.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Realme 9 5G Speed Edition",
+    "price": 24499,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/realme-9-5g-speed-edition",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/129/Realme_9_5g_speed_edition_Starry_Glow.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Realme 9 5G",
+    "price": 17999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/realme-9-5g",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/128/Realme_9_5G_Stargaze_White.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Realme Narzo 60 Pro",
+    "price": 33499,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/realme-narzo-60-pro",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/127/Realme_Narzo_60_pro_Cosmic_Black.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Realme Narzo 60",
+    "price": 22999,
+    "regular_price": 24999,
+    "url": "https://www.sumashtech.com/product/realme-narzo-60",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Realme_Narzo_60_Card.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Realme Narzo 50 Pro",
+    "price": 25999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/realme-narzo-50-pro",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Realme_Narzo_50_Card.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Realme Narzo N55",
+    "price": 15499,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/realme-narzo-n55",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Realme_Narzo_N55_Card.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Realme Narzo N53",
+    "price": 13499,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/realme-narzo-n53",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Realme_Narzo_N53_Card.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Realme Narzo 50",
+    "price": 16499,
+    "regular_price": 17499,
+    "url": "https://www.sumashtech.com/product/realme-narzo-50",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Realme_Narzo_50_Card.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "OnePlus 11",
+    "price": 63999,
+    "regular_price": 69999,
+    "url": "https://www.sumashtech.com/product/oneplus-11",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/OnePlus_11_Card.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "OnePlus Nord CE3 Lite",
+    "price": 28999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/oneplus-nord-ce3-lite",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/OnePlus_Nord_CE_3_Lite_Card.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "OnePlus N20 SE",
+    "price": 14499,
+    "regular_price": 17499,
+    "url": "https://www.sumashtech.com/product/oneplus-n20-se",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/OnePlus_N20_SE_card.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "iPhone 13",
+    "price": 62999,
+    "regular_price": 70000,
+    "url": "https://www.sumashtech.com/product/iphone-13",
+    "img_url": "/_ipx/w_55&q_100/images/warrenty_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "iQOO Neo 7 Pro 5G",
+    "price": 47999,
+    "regular_price": 49999,
+    "url": "https://www.sumashtech.com/product/iqoo-neo-7-pro-5g",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/vivo_iQOO_Neo_7_Pro_card.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Cat S22 Flip",
+    "price": 8499,
+    "regular_price": 20000,
+    "url": "https://www.sumashtech.com/product/cat-s22-flip",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Cat_s22_flip.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "HONOR X9a 5G",
+    "price": 32999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/honor-x9a-5g",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/HONOR_X9a_5G_Card.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Realme 11 Pro Plus",
+    "price": 37499,
+    "regular_price": 38999,
+    "url": "https://www.sumashtech.com/product/realme-11-pro-plus",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Realme_11_Pro_plus_Card.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Realme 10 Pro Plus 5G",
+    "price": 33499,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/realme-10-pro-plus-5g",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Realme_11_Pro_plus_Card.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Realme 10 Pro 5G",
+    "price": 25999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/realme-10-pro-5g",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/realme_10_pro_5g_Card.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Realme C55",
+    "price": 14499,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/realme-c55",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Realme_c55_Card.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Realme 10 4G",
+    "price": 17999,
+    "regular_price": 18999,
+    "url": "https://www.sumashtech.com/product/realme-10-4g",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/realme_10_4g_card.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Redmi Note 12S",
+    "price": 21499,
+    "regular_price": 21999,
+    "url": "https://www.sumashtech.com/product/redmi-note-12s",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Redmi_Note_12S_Cart.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Maximus M311m Feature Phone",
+    "price": 1199,
+    "regular_price": 1530,
+    "url": "https://www.sumashtech.com/product/maximus-m311m-feature-phone",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/maximus_m311m_card.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "DIZO STAR 400 Feature Phone",
+    "price": 2499,
+    "regular_price": 2999,
+    "url": "https://www.sumashtech.com/product/dizo-star-400-feature-phone",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/dizo_star_400_card.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Xiaomi 12X",
+    "price": 42999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/xiaomi-12x",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/xiaomi_12x_card.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "vivo V29",
+    "price": 56999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/vivo-v29",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Samsung Galaxy S23 FE 5G",
+    "price": 47499,
+    "regular_price": 53500,
+    "url": "https://www.sumashtech.com/product/samsung-galaxy-s23-fe-5g",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Samsung_Galaxy_S23_FE_card.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Honor 90",
+    "price": 38499,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/honor-90",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/honor_90_card.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Nokia 3310",
+    "price": 7999,
+    "regular_price": 9999,
+    "url": "https://www.sumashtech.com/product/nokia-3310",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/nokia_3310_card.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "iPhone 14",
+    "price": 68499,
+    "regular_price": 83000,
+    "url": "https://www.sumashtech.com/product/iphone-14",
+    "img_url": "/_ipx/w_55&q_100/images/warrenty_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Samsung Galaxy F34",
+    "price": 21499,
+    "regular_price": 24499,
+    "url": "https://www.sumashtech.com/product/samsung-galaxy-f34",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Galaxy_F34_card.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Redmi Note 13 Pro Plus",
+    "price": 38999,
+    "regular_price": 42999,
+    "url": "https://www.sumashtech.com/product/redmi-note-13-pro-plus",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/xiaomi_redmi_13_pro_card.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Realme GT5",
+    "price": 58499,
+    "regular_price": 64999,
+    "url": "https://www.sumashtech.com/product/realme-gt5",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Realme_GT5_card.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "iQOO Neo 8 Pro",
+    "price": 56999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/iqoo-neo-8-pro",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/iQOO_Neo_8_Pro_card.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Redmi K60 Ultra",
+    "price": 55999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/redmi-k60-ultra",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/01111.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Honor X9b",
+    "price": 27999,
+    "regular_price": 32999,
+    "url": "https://www.sumashtech.com/product/honor-x9b",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/honor_x9b_card.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Benco V91",
+    "price": 9999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/benco-v91",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Benco V90",
+    "price": 9199,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/benco-v90",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "iPhone 15 Pro Max",
+    "price": 143999,
+    "regular_price": 150000,
+    "url": "https://www.sumashtech.com/product/iphone-15-pro-max",
+    "img_url": "/_ipx/w_55&q_100/images/warrenty_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "iPhone 15 Pro",
+    "price": 119999,
+    "regular_price": 121000,
+    "url": "https://www.sumashtech.com/product/iphone-15-pro",
+    "img_url": "/_ipx/w_55&q_100/images/warrenty_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "iPhone 15 Plus",
+    "price": 87499,
+    "regular_price": 101000,
+    "url": "https://www.sumashtech.com/product/iphone-15-plus",
+    "img_url": "/_ipx/w_55&q_100/images/warrenty_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Realme GT5 240w",
+    "price": 74000,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/realme-gt5-240w",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Realme_GT_5_card.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Nothing Phone (1)",
+    "price": 23499,
+    "regular_price": 25000,
+    "url": "https://www.sumashtech.com/product/nothing-phone-1",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Nothing_1_card.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Energizer Hardcase H550S",
+    "price": 4999,
+    "regular_price": 12999,
+    "url": "https://www.sumashtech.com/product/energizer-hardcase-h550s",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/energizer_hardcase_h550s_card.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Redmi 12",
+    "price": 14499,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/redmi-12",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/794/xiaomi_redmi_12_Midnight_Black.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Nokia 110 (2023)",
+    "price": 2999,
+    "regular_price": 3999,
+    "url": "https://www.sumashtech.com/product/nokia-110-2023",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Nokia_110_2023_card.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Samsung Galaxy M34",
+    "price": 23499,
+    "regular_price": 25499,
+    "url": "https://www.sumashtech.com/product/samsung-galaxy-m34",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/samsung_galaxy_m34_card_.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "iPhone 14 Pro Max",
+    "price": 149999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/iphone-14-pro-max",
+    "img_url": "/_ipx/w_55&q_100/images/warrenty_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "iPhone 14 Pro",
+    "price": 128999,
+    "regular_price": 130000,
+    "url": "https://www.sumashtech.com/product/iphone-14-pro",
+    "img_url": "/_ipx/w_55&q_100/images/warrenty_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Galaxy S24 Ultra",
+    "price": 104499,
+    "regular_price": 115000,
+    "url": "https://www.sumashtech.com/product/galaxy-s24-ultra",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Galaxy_S24_Ultra.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "vivo iQOO Z7 Pro",
+    "price": 31999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/vivo-iqoo-z7-pro",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Sumash_Tech_black_1_copy.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Honor X6a",
+    "price": 14799,
+    "regular_price": 14999,
+    "url": "https://www.sumashtech.com/product/honor-x6a",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "iQOO Z6 Lite",
+    "price": 20499,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/iqoo-z6-lite",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/iQOO_Z6_Lite_card.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Samsung Galaxy Z Fold 3 5G",
+    "price": 99999,
+    "regular_price": 129999,
+    "url": "https://www.sumashtech.com/product/samsung-galaxy-z-fold-3-5g",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Honor 90 Lite",
+    "price": 21999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/honor-90-lite",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/HONOR_90_Lite_card.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "vivo X100",
+    "price": 80000,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/vivo-x100",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/vivo_X100_card.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "iQOO 12",
+    "price": 72499,
+    "regular_price": 74999,
+    "url": "https://www.sumashtech.com/product/iqoo-12",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/vivo_iQOO_12_card.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Poco C51",
+    "price": 12999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/poco-c51",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Poco_C51_card.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "OnePlus Nord CE3",
+    "price": 42499,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/oneplus-nord-ce3",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/OnePlus_Nord_CE_3_card.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Lava Agni 2",
+    "price": 30999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/lava-agni-2",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Lava_Agni_2_card.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Vivo iQOO Neo 9",
+    "price": 37499,
+    "regular_price": 41000,
+    "url": "https://www.sumashtech.com/product/vivo-iqoo-neo-9",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/iQOO_Neo_9_card.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Realme GT5 Pro",
+    "price": 71999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/realme-gt5-pro",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Realme_GT5_Pro_Cart.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Vivo Y27s",
+    "price": 22399,
+    "regular_price": 22999,
+    "url": "https://www.sumashtech.com/product/vivo-y27s",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Redmi Note 13 4G",
+    "price": 20999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/redmi-note-13-4g",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Midnight_Black_-_card..webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "OnePlus 12R",
+    "price": 53999,
+    "regular_price": 59999,
+    "url": "https://www.sumashtech.com/product/oneplus-12r",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/882/Sumash_Tech_1-black.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Asus ROG Phone 8",
+    "price": 96999,
+    "regular_price": 104999,
+    "url": "https://www.sumashtech.com/product/asus-rog-phone-8",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/953/rog.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "iQOO Neo 9 Pro",
+    "price": 52999,
+    "regular_price": 54999,
+    "url": "https://www.sumashtech.com/product/iqoo-neo-9-pro",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/950/cardnoe9pro.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Samsung Galaxy F04",
+    "price": 10999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/samsung-galaxy-f04",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Samsung_Galaxy_card.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Redmi Note 13 Pro 4G",
+    "price": 25499,
+    "regular_price": 31999,
+    "url": "https://www.sumashtech.com/product/redmi-note-13-pro-4g",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/cardRecovered.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Realme GT Neo 3",
+    "price": 39999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/realme-gt-neo-3",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Realme_GT_Neo_3_card.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Poco X6",
+    "price": 27499,
+    "regular_price": 30000,
+    "url": "https://www.sumashtech.com/product/poco-x6",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/poco_x6_card.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Motorola Edge 40 Neo",
+    "price": 33999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/motorola-edge-40-neo",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/black_card.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Poco X6 Pro",
+    "price": 32499,
+    "regular_price": 35499,
+    "url": "https://www.sumashtech.com/product/poco-x6-pro",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Cardgrey.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "vivo V30 Pro",
+    "price": 56999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/vivo-v30-pro",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/1004/v30_procard.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Redmi A3",
+    "price": 12999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/redmi-a3",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Moto G24 Power",
+    "price": 14999,
+    "regular_price": 15999,
+    "url": "https://www.sumashtech.com/product/moto-g24-power",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/ink_blue_card.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Samsung Galaxy A55",
+    "price": 39499,
+    "regular_price": 41999,
+    "url": "https://www.sumashtech.com/product/samsung-galaxy-a55",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Awesome_Navy_-_Card.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Galaxy S24",
+    "price": 57999,
+    "regular_price": 79999,
+    "url": "https://www.sumashtech.com/product/galaxy-s24",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/954/card.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Motorola Edge 50 Pro",
+    "price": 42999,
+    "regular_price": 45000,
+    "url": "https://www.sumashtech.com/product/motorola-edge-50-pro",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Black_Beauty_-_Card.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Realme Narzo 70 Pro",
+    "price": 25999,
+    "regular_price": 30499,
+    "url": "https://www.sumashtech.com/product/realme-narzo-70-pro",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Sumash_Tech_1_card_realme_.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Realme C65 (Official)",
+    "price": 17999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/realme-c65-official",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Poco X6 Neo",
+    "price": 18999,
+    "regular_price": 19499,
+    "url": "https://www.sumashtech.com/product/poco-x6-neo",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Astral_Black_Poco_X6_Neo_-_Card.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Pixel 8a",
+    "price": 47999,
+    "regular_price": 50000,
+    "url": "https://www.sumashtech.com/product/pixel-8a",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Pixel_8a_Bay_-_Card.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "OnePlus Nord CE4",
+    "price": 35499,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/oneplus-nord-ce4",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/image_2_-_Card.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "iPhone 16 Pro",
+    "price": 135499,
+    "regular_price": 150000,
+    "url": "https://www.sumashtech.com/product/iphone-16-pro",
+    "img_url": "/_ipx/w_55&q_100/images/warrenty_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "iPhone 16 Plus",
+    "price": 104499,
+    "regular_price": 115000,
+    "url": "https://www.sumashtech.com/product/iphone-16-plus",
+    "img_url": "/_ipx/w_55&q_100/images/warrenty_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Oppo Reno11 Pro",
+    "price": 49499,
+    "regular_price": 50000,
+    "url": "https://www.sumashtech.com/product/oppo-reno11-pro",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/reno_black_-_Card.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Vivo iQOO Z9 5G",
+    "price": 25999,
+    "regular_price": 29000,
+    "url": "https://www.sumashtech.com/product/vivo-iqoo-z9-5g",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/iqoo_z9_2_-_Card.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Poco C61",
+    "price": 11999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/poco-c61",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/POCO_C61_Black_-_Card.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "ZTE nubia Flip",
+    "price": 61999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/zte-nubia-flip",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/nubia_Flip_Cosmic_black_-_Card.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Motorola Edge 50 Fusion",
+    "price": 27499,
+    "regular_price": 33999,
+    "url": "https://www.sumashtech.com/product/motorola-edge-50-fusion",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Motorola_Edge_50_Fusion_Marshmallow_Blue_-_Card.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Galaxy A25",
+    "price": 23499,
+    "regular_price": 26000,
+    "url": "https://www.sumashtech.com/product/galaxy-a25",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Blue_Black_-_Card.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "OnePlus Nord N30 SE 5G",
+    "price": 16999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/oneplus-nord-n30-se-5g",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Realme GT Neo6 SE",
+    "price": 37499,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/realme-gt-neo6-se",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Wild_Hacker_card.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Galaxy S24 Plus",
+    "price": 87999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/galaxy-s24-plus",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Onyx_Black_-_Card.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Moto G64",
+    "price": 22499,
+    "regular_price": 24500,
+    "url": "https://www.sumashtech.com/product/moto-g64",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Pearl_Blue_G64_-_Card.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Poco C65",
+    "price": 12999,
+    "regular_price": 14999,
+    "url": "https://www.sumashtech.com/product/poco-c65",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Matte_Black_-_Card.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Galaxy Z Fold 6",
+    "price": 141999,
+    "regular_price": 200000,
+    "url": "https://www.sumashtech.com/product/galaxy-z-fold-6",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Post_Template_13.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Galaxy M14 4G",
+    "price": 13999,
+    "regular_price": 14500,
+    "url": "https://www.sumashtech.com/product/galaxy-m14-4g",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/1236/Sapphire_Blue_m14_4g_-_Card.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Galaxy A15 5G",
+    "price": 23999,
+    "regular_price": 30000,
+    "url": "https://www.sumashtech.com/product/galaxy-a15-5g",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/1231/Post_Template_3.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Benco V90 Plus (Official)",
+    "price": 8499,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/benco-v90-plus-official",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Meizu 21",
+    "price": 61499,
+    "regular_price": 64999,
+    "url": "https://www.sumashtech.com/product/meizu-21",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/meizu_21-.png",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Moto G04s",
+    "price": 13999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/moto-g04s",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Post_Template_wRJhb40.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "OnePlus Nord CE4 Lite 5G (Offici...",
+    "price": 23999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/oneplus-nord-ce4-lite-5g-official",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Moto G54",
+    "price": 23999,
+    "regular_price": 24500,
+    "url": "https://www.sumashtech.com/product/moto-g54",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Midnight_blue_g54_-_Card.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "iQOO Z9 Turbo",
+    "price": 34499,
+    "regular_price": 37000,
+    "url": "https://www.sumashtech.com/product/iqoo-z9-turbo",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Z9_Turbo_Cart_Image.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Poco F6",
+    "price": 35999,
+    "regular_price": 44999,
+    "url": "https://www.sumashtech.com/product/poco-f6",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/POCO_F6_Card.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "iQOO Z9x",
+    "price": 19499,
+    "regular_price": 24999,
+    "url": "https://www.sumashtech.com/product/iqoo-z9x",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/iQOO_Z9X_Card.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Redmi 13 (Official)",
+    "price": 16999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/redmi-13-official",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Oppo Find X7 Ultra",
+    "price": 129999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/oppo-find-x7-ultra",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Post_Template_80.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Realme C61 - Official",
+    "price": 14999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/realme-c61-official",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Redmi Note 13 5G",
+    "price": 23999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/redmi-note-13-5g",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Post_Template_50.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Nokia C22 (Official)",
+    "price": 9999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/nokia-c22-official",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Nokia 5710 Xpress Audio",
+    "price": 7499,
+    "regular_price": 8000,
+    "url": "https://www.sumashtech.com/product/nokia-5710-xpress-audio",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/1299/5710_black.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Pixel 9 Pro Fold",
+    "price": 134999,
+    "regular_price": 221000,
+    "url": "https://www.sumashtech.com/product/pixel-9-pro-fold",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Post_Template_36.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Pixel 9 Pro XL",
+    "price": 81499,
+    "regular_price": 120000,
+    "url": "https://www.sumashtech.com/product/pixel-9-pro-xl",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/1273/Post_Template_98.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Pixel 9",
+    "price": 68999,
+    "regular_price": 100000,
+    "url": "https://www.sumashtech.com/product/pixel-9",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/1271/Post_Template_94.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Moto G85",
+    "price": 23299,
+    "regular_price": 31999,
+    "url": "https://www.sumashtech.com/product/moto-g85",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/G85_Urban_Grey_-_Card.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Honor 200 (Official)",
+    "price": 37999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/honor-200-official",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Nokia 3210",
+    "price": 6999,
+    "regular_price": 7500,
+    "url": "https://www.sumashtech.com/product/nokia-3210",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Scuba_Blue_-_Card.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Galaxy Z Flip 6",
+    "price": 82999,
+    "regular_price": 109999,
+    "url": "https://www.sumashtech.com/product/galaxy-z-flip-6",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Post_Template_5.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "iQOO 12 Pro",
+    "price": 81999,
+    "regular_price": 90000,
+    "url": "https://www.sumashtech.com/product/iqoo-12-pro",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/iqoo_12_pro_card_image.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Samsung Galaxy S24 FE",
+    "price": 52499,
+    "regular_price": 65000,
+    "url": "https://www.sumashtech.com/product/samsung-galaxy-s24-fe",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/1379/galaxy_s24_fe_card_image_2.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "iPhone 15 Pro Max - Official",
+    "price": 240000,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/iphone-15-pro-max-official",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Galaxy F14 4G",
+    "price": 13499,
+    "regular_price": 14999,
+    "url": "https://www.sumashtech.com/product/galaxy-f14-4g",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Post_Template_-_2024-09-09T145849.391.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Honor Magic 5 Pro",
+    "price": 89999,
+    "regular_price": 100000,
+    "url": "https://www.sumashtech.com/product/honor-magic-5-pro",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Post_Template_-_2024-09-07T135550.897.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Moto G45",
+    "price": 19999,
+    "regular_price": 22000,
+    "url": "https://www.sumashtech.com/product/moto-g45",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Post_Template_-_2024-09-07T131632.877.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Honor 200 Pro",
+    "price": 52999,
+    "regular_price": 70000,
+    "url": "https://www.sumashtech.com/product/honor-200-pro",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/1343/Post_Template_30_pL00uVO.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Moto Edge 50 Neo",
+    "price": 29499,
+    "regular_price": 32499,
+    "url": "https://www.sumashtech.com/product/moto-edge-50-neo",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Post_Template_84_rhPgPAn.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Moto Edge 50",
+    "price": 33499,
+    "regular_price": 38000,
+    "url": "https://www.sumashtech.com/product/moto-edge-50",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Post_Template_83_SrEejAo.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "iQOO Z9s",
+    "price": 28499,
+    "regular_price": 31999,
+    "url": "https://www.sumashtech.com/product/iqoo-z9s",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Post_Template_77.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "vivo V40",
+    "price": 47499,
+    "regular_price": 60000,
+    "url": "https://www.sumashtech.com/product/vivo-v40",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Post_Template_83.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Redmi Note 14 5G",
+    "price": 26499,
+    "regular_price": 32000,
+    "url": "https://www.sumashtech.com/product/redmi-note-14-5g",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/1409/redmi_note_14_card_image_UCRxLv1.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Redmi Note 14 Pro 5G",
+    "price": 34999,
+    "regular_price": 37000,
+    "url": "https://www.sumashtech.com/product/redmi-note-14-pro-5g",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/redmi_note_14_pro_card_image.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Xiaomi 14T",
+    "price": 53999,
+    "regular_price": 75000,
+    "url": "https://www.sumashtech.com/product/xiaomi-14t",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/xiaomi_14t_titan_black.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Tecno Spark Go 1 - Official",
+    "price": 9999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/tecno-spark-go-1-official",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Tecno Spark 30C - Official",
+    "price": 13999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/tecno-spark-30c-official",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Galaxy M05",
+    "price": 10499,
+    "regular_price": 13000,
+    "url": "https://www.sumashtech.com/product/galaxy-m05",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/mo5_mint_green_-_Card.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Tecno Camon 30 Premier (Official...",
+    "price": 69999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/tecno-camon-30-premier-official",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Tecno Spark 20 Pro (Official)",
+    "price": 19999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/tecno-spark-20-pro-official",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "iQOO Z9s Pro",
+    "price": 35999,
+    "regular_price": 38000,
+    "url": "https://www.sumashtech.com/product/iqoo-z9s-pro",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Z9s_Pro_Flamboyant_Orange_-_Card.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "CMF Phone 1",
+    "price": 21999,
+    "regular_price": 24000,
+    "url": "https://www.sumashtech.com/product/cmf-phone-1",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/1387/cmf_phone_1_card_image.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Infinix Smart 9 HD (Official)",
+    "price": 9499,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/infinix-smart-9-hd-official",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Honor X9c",
+    "price": 30999,
+    "regular_price": 45000,
+    "url": "https://www.sumashtech.com/product/honor-x9c",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Honor_X9c_Card_Image.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Asus ROG Phone 9",
+    "price": 10000,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/asus-rog-phone-9",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/asus_rog_phone_9_card_image.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Xiaomi 14",
+    "price": 85499,
+    "regular_price": 100000,
+    "url": "https://www.sumashtech.com/product/xiaomi-14",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/xiaomi_14_card_image.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "OnePlus Nord 4",
+    "price": 37499,
+    "regular_price": 50000,
+    "url": "https://www.sumashtech.com/product/oneplus-nord-4",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/nord_4_card_image.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Tecno Phantom V Flip 5G - Offici...",
+    "price": 61999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/tecno-phantom-v-flip-5g-official",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Tecno Spark 30 Pro - Official",
+    "price": 19999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/tecno-spark-30-pro-official",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "XTRA X10 Feature Phone",
+    "price": 2299,
+    "regular_price": 2500,
+    "url": "https://www.sumashtech.com/product/xtra-x10-feature-phone",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Tecno Camon 30S - Official",
+    "price": 27999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/tecno-camon-30s-official",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Realme Narzo 70 Turbo 5G",
+    "price": 25000,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/realme-narzo-70-turbo-5g",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/narzo_70_pro_turbo_card.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Galaxy M35 5G",
+    "price": 23999,
+    "regular_price": 28000,
+    "url": "https://www.sumashtech.com/product/galaxy-m35-5g",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Galaxy_M35_Card_Image.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Galaxy F05",
+    "price": 10999,
+    "regular_price": 13000,
+    "url": "https://www.sumashtech.com/product/galaxy-f05",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/f05_Blue_-_Card.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "HMD 105 4G",
+    "price": 3000,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/hmd-105-4g",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/HMD_105_Card_Image.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "vivo iQOO Z9 Turbo Plus",
+    "price": 41999,
+    "regular_price": 43000,
+    "url": "https://www.sumashtech.com/product/vivo-iqoo-z9-turbo-plus",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/midnightblackturbo_-_card.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "vivo X100 Pro",
+    "price": 109999,
+    "regular_price": 112000,
+    "url": "https://www.sumashtech.com/product/vivo-x100-pro-1",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/x100problack_-_Card.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "vivo X200 Pro Mini",
+    "price": 78999,
+    "regular_price": 90000,
+    "url": "https://www.sumashtech.com/product/vivo-x200-pro-mini",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/x200promini_-_Card.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "vivo X200 Pro",
+    "price": 80999,
+    "regular_price": 95000,
+    "url": "https://www.sumashtech.com/product/vivo-x200-pro",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/x200pro_black_-_Card.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Vivo X200",
+    "price": 70999,
+    "regular_price": 82000,
+    "url": "https://www.sumashtech.com/product/vivo-x200",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Sumash_Tech_1_-_Card.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "OnePlus Open",
+    "price": 159999,
+    "regular_price": 190000,
+    "url": "https://www.sumashtech.com/product/oneplus-open",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/oneplus_open_card_image.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "iQOO 13",
+    "price": 67999,
+    "regular_price": 90000,
+    "url": "https://www.sumashtech.com/product/iqoo-13",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/iqoo_13_card_image.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "iQOO Neo 10",
+    "price": 46499,
+    "regular_price": 57000,
+    "url": "https://www.sumashtech.com/product/iqoo-neo-10",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/iqoo_neo_10_card_image.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Honor Magic V2",
+    "price": 129999,
+    "regular_price": 160000,
+    "url": "https://www.sumashtech.com/product/honor-magic-v2",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Honor_Magic_V2_1.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Samsung Galaxy A16 4G",
+    "price": 18599,
+    "regular_price": 22000,
+    "url": "https://www.sumashtech.com/product/samsung-galaxy-a16-4g",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Galaxy_A16_Black_-_Card.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Moto G05",
+    "price": 12499,
+    "regular_price": 13500,
+    "url": "https://www.sumashtech.com/product/moto-g05",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/moto_g05_-_Card.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Samsung Galaxy A16 5G - Official",
+    "price": 23999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/samsung-galaxy-a16-5g-official",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "iPhone 16e",
+    "price": 73499,
+    "regular_price": 78000,
+    "url": "https://www.sumashtech.com/product/iphone-16e",
+    "img_url": "/_ipx/w_55&q_100/images/warrenty_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Oppo Reno 10 Pro+",
+    "price": 54999,
+    "regular_price": 63000,
+    "url": "https://www.sumashtech.com/product/oppo-reno-10-pro",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/reno10pro_black.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Redmi Turbo 4",
+    "price": 32499,
+    "regular_price": 42000,
+    "url": "https://www.sumashtech.com/product/redmi-turbo-4",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/redmi_turbo_4_white.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Honor X9c Smart",
+    "price": 24999,
+    "regular_price": 30000,
+    "url": "https://www.sumashtech.com/product/honor-x9c-smart",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/x9c_smart_ocean_cyan.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Poco X7 Pro",
+    "price": 36499,
+    "regular_price": 42000,
+    "url": "https://www.sumashtech.com/product/poco-x7-pro",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/poco_x7_pro_ironman.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Moto G35",
+    "price": 14999,
+    "regular_price": 19000,
+    "url": "https://www.sumashtech.com/product/moto-g35",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/moto_g35_black.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Samsung Galaxy M15",
+    "price": 18999,
+    "regular_price": 20000,
+    "url": "https://www.sumashtech.com/product/samsung-galaxy-m15",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/card.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "iQOO Neo 10R",
+    "price": 39999,
+    "regular_price": 44000,
+    "url": "https://www.sumashtech.com/product/iqoo-neo-10r",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/iQOO_Neo_10R_Card_Image.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Tecno Camon 40 Pro (Official)",
+    "price": 27999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/tecno-camon-40-pro-official",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Tecno_Camon_40_Pro_Card_Image.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Tecno Camon 40 (Official)",
+    "price": 23999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/tecno-camon-40-official",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Tecno_Camon_40_Card_Image.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Nothing Phone (3a) Pro",
+    "price": 43499,
+    "regular_price": 44500,
+    "url": "https://www.sumashtech.com/product/nothing-phone-3a-pro",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/nothing_phone_3a_pro_card_image.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Honor GT",
+    "price": 41499,
+    "regular_price": 43000,
+    "url": "https://www.sumashtech.com/product/honor-gt",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Black_-_Card.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Nothing Phone (3a)",
+    "price": 37499,
+    "regular_price": 40000,
+    "url": "https://www.sumashtech.com/product/nothing-phone-3a",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/nothing_black_-_CARD.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Motorola Razr 50 Ultra",
+    "price": 89999,
+    "regular_price": 130000,
+    "url": "https://www.sumashtech.com/product/motorola-razr-50-ultra",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/razr_50_midnight.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Motorola Razr 40 Ultra",
+    "price": 59999,
+    "regular_price": 100000,
+    "url": "https://www.sumashtech.com/product/motorola-razr-40-ultra",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/razr_40_black.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Galaxy A56",
+    "price": 40999,
+    "regular_price": 55000,
+    "url": "https://www.sumashtech.com/product/galaxy-a56",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/a56_lightgray.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Xiaomi 15",
+    "price": 10000,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/xiaomi-15",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/xiaomi_15_green.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Xiaomi 15 Pro",
+    "price": 10000,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/xiaomi-15-pro",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/xiaomi_15_pro_green.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Honor 400 Pro",
+    "price": 66999,
+    "regular_price": 72500,
+    "url": "https://www.sumashtech.com/product/honor-400-pro",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/2107/Honor_400_Pro_Silver_KBQ49ZQ.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Honor 400 Lite",
+    "price": 29499,
+    "regular_price": 35000,
+    "url": "https://www.sumashtech.com/product/honor-400-lite",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Velvet_Black_-_Card.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Motorola Edge 60 Stylus",
+    "price": 26999,
+    "regular_price": 34000,
+    "url": "https://www.sumashtech.com/product/motorola-edge-60-stylus",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Gibrelter_sea_-_Card.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "iQOO Z10x",
+    "price": 21999,
+    "regular_price": 23000,
+    "url": "https://www.sumashtech.com/product/iqoo-z10x",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/2008/iQOO_Z10x_-_Titanium.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "vivo T3 Ultra",
+    "price": 45999,
+    "regular_price": 50000,
+    "url": "https://www.sumashtech.com/product/vivo-t3-ultra",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/vivo_T3_Ultra_Card_Image.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Realme Narzo 80x",
+    "price": 22999,
+    "regular_price": 24000,
+    "url": "https://www.sumashtech.com/product/realme-narzo-80x",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Realme_Narzo_80x_Card_Image.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "iQOO Z10",
+    "price": 31999,
+    "regular_price": 36000,
+    "url": "https://www.sumashtech.com/product/iqoo-z10",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/iQOO_Z10_Card_Image.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Realme Narzo 80 Pro",
+    "price": 32499,
+    "regular_price": 38000,
+    "url": "https://www.sumashtech.com/product/realme-narzo-80-pro",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Realme_Narzo_80_Pro_Card_Image.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "vivo T4x",
+    "price": 22999,
+    "regular_price": 26000,
+    "url": "https://www.sumashtech.com/product/vivo-t4x",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/vivo_T4x_5G_Card_Image.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "vivo V50",
+    "price": 47499,
+    "regular_price": 60000,
+    "url": "https://www.sumashtech.com/product/vivo-v50",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/1980/v50_card_image.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Infinix Note 50 Pro (Official)",
+    "price": 29999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/infinix-note-50-pro-official",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Infinix Note 50 (Official)",
+    "price": 25999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/infinix-note-50-official",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Pixel 10 Pro Fold",
+    "price": 10000,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/pixel-10-pro-fold",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Pixel_10_Pro_Fold_Card_Image.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Honor X8c",
+    "price": 23999,
+    "regular_price": 25000,
+    "url": "https://www.sumashtech.com/product/honor-x8c",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/2557/Honor_X8c_Midnight_Black.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Moto G86 Power",
+    "price": 28499,
+    "regular_price": 29000,
+    "url": "https://www.sumashtech.com/product/moto-g86-power",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/2540/Moto_G86_Power_-_Card_Image_BPmYN7C.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Infinix Hot 60 Pro - Official",
+    "price": 20999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/infinix-hot-60-pro-official",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/hot_60_pro_-_Card.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Infinix Hot 60i - Official",
+    "price": 16999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/infinix-hot-60i-official",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Tecno Spark 40C - Official",
+    "price": 12500,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/tecno-spark-40c-official",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Tecno Spark Go 2 - Official",
+    "price": 9999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/tecno-spark-go-2-official-1",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Tecno Spark 40 Pro - Official",
+    "price": 22999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/tecno-spark-40-pro-official",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Tecno Spark 40 - Official",
+    "price": 16999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/tecno-spark-40-official",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Poco F7",
+    "price": 45499,
+    "regular_price": 55000,
+    "url": "https://www.sumashtech.com/product/poco-f7",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Poco_F7_Black.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Vivo Y19s Pro (Official)",
+    "price": 15499,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/vivo-y19s-pro-official",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/y19spro_Pearl_Silver_-_Card.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Realme C75x (Official)",
+    "price": 17999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/realme-c75x-official",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Vivo S30 Pro Mini",
+    "price": 60499,
+    "regular_price": 66000,
+    "url": "https://www.sumashtech.com/product/vivo-s30-pro-mini",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Vivo_S30_Pro_Mini_-_Card_Image.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Oppo A6 Pro (Official)",
+    "price": 32990,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/oppo-a6-pro-official",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Tecno Spark 40 5G - Official",
+    "price": 16999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/tecno-spark-40-5g-official",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "benco V91c (Official)",
+    "price": 9999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/benco-v91c-official",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Xiaomi 15T",
+    "price": 54999,
+    "regular_price": 65000,
+    "url": "https://www.sumashtech.com/product/xiaomi-15t",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Xiaomi_15T_-_Card_Image.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Tecno POVA Slim 5G (Official)",
+    "price": 29999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/tecno-pova-slim-5g-official",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Huawei Pura 80 Ultra",
+    "price": 116999,
+    "regular_price": 160000,
+    "url": "https://www.sumashtech.com/product/huawei-pura-80-ultra",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Huawei_Pura_80_Ultra_-_Card_Image.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "iQOO Z10 Turbo",
+    "price": 40499,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/iqoo-z10-turbo",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/iQOO_Z10_Turbo_-_Card_Image.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Redmi Note 15",
+    "price": 23499,
+    "regular_price": 24000,
+    "url": "https://www.sumashtech.com/product/redmi-note-15",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/note_15_black_-_Card.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "vivo Y400 - Official",
+    "price": 25999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/vivo-y400-official",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Tecno Spark 40 Pro Plus (Officia...",
+    "price": 25000,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/tecno-spark-40-pro-plus-official",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Pixel 10a",
+    "price": 70000,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/pixel-10a",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Pixel_10a_-_Card_Image.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Xiaomi 17 Ultra",
+    "price": 200000,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/xiaomi-17-ultra",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Xiaomi_17_Ultra_-_Green.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "OnePlus 15",
+    "price": 79999,
+    "regular_price": 84000,
+    "url": "https://www.sumashtech.com/product/oneplus-15",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/OnePlus_15_-_Card_Image.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Redmi 15 4G",
+    "price": 17999,
+    "regular_price": 18500,
+    "url": "https://www.sumashtech.com/product/redmi-15-4g",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/3031/Midnight_Black_-_Card_xUjtjXf.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Realme C85 Pro (Official)",
+    "price": 25999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/realme-c85-pro-official",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Honor X7d",
+    "price": 22999,
+    "regular_price": 26000,
+    "url": "https://www.sumashtech.com/product/honor-x7d",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/2996/Honor_X7d_-_Desert_Gold_-_Card.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Galaxy S25 FE 5G",
+    "price": 66499,
+    "regular_price": 71000,
+    "url": "https://www.sumashtech.com/product/galaxy-s25-fe-5g",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/2983/Galaxy_S25_FE_-_Jetblack_-_Card.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "OnePlus Nord CE3 Lite (Official)",
+    "price": 31490,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/oneplus-nord-ce3-lite-official",
+    "img_url": "/_ipx/w_55&q_100/images/official_badge.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "iQOO Z10 Turbo Pro",
+    "price": 42999,
+    "regular_price": 46000,
+    "url": "https://www.sumashtech.com/product/iqoo-z10-turbo-pro",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/sky_black_-_Card.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Moto G06 Power",
+    "price": 14999,
+    "regular_price": 17000,
+    "url": "https://www.sumashtech.com/product/moto-g06-power",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Moto_G06_Power_-_Card_Image.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Xiaomi 17 Pro",
+    "price": 129999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/xiaomi-17-pro",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Xiaomi_17_Pro_-_Card_Image.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Xiaomi 17",
+    "price": 99999,
+    "regular_price": null,
+    "url": "https://www.sumashtech.com/product/xiaomi-17",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Xiaomi_17_-_Card_Image.webp",
+    "in_stock": true
+  },
+  {
+    "retailer": "Sumash Tech",
+    "name": "Vivo X300 FE",
+    "price": 82999,
+    "regular_price": 87000,
+    "url": "https://www.sumashtech.com/product/vivo-x300-fe",
+    "img_url": "https://ddfndelma2gpn.cloudfront.net/card_image/None/Vivo_X300_FE_-_Card_Image.webp",
+    "in_stock": true
+  }
+]
