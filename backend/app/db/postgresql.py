@@ -96,12 +96,6 @@ async def _create_tables():
             )
         """)
 
-<<<<<<< Updated upstream
-=======
-
->>>>>>> Stashed changes
-
-# ── IP Hashing ──────────────────────────────────────────────
 
 def hash_ip(ip: str) -> str:
     salt = os.getenv("SERVER_SALT", "default_salt")

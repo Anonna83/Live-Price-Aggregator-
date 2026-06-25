@@ -2,34 +2,36 @@ import Link from "next/link";
 import SearchBar from "@/components/homepage/SearchBar";
 import TrendingChips from "@/components/homepage/TrendingChips";
 import PopularPhoneCard from "@/components/homepage/popularphonecard";
+import ChatWidget from "@/components/chatbot/ChatWidget";
 
 async function getPopularPhones() {
   const baseUrl = process.env.NEXT_PUBLIC_API_URL;
   try {
-    const res = await fetch(`${baseUrl}/api/v1/phones/popular`, {
+    const res = await fetch(`${baseUrl}/api/v1/phones/popular?limit=5`, {
       cache: 'no-store',
     });
     if (!res.ok) return [];
-    return await res.json();
-  } catch (error) {
-    console.error("Error fetching popular phones:", error);
+    const data = await res.json();
+    return data.slice(0, 5);
+  } catch {
     return [];
   }
 }
 
 const SHOPS = [
-  { name: "StarTech", icon: "⭐" },
-  { name: "TechLand", icon: "💻" },
-  { name: "Pickaboo", icon: "🛍️" },
-  { name: "Gadget & Gear", icon: "📱" },
-  { name: "PhoneBD", icon: "📞" },
-  { name: "Apple Gadgets", icon: "🍎" },
-  { name: "GizNext", icon: "⚡" },
-  { name: "Dazzle", icon: "✨" },
-  { name: "RIO", icon: "🌊" },
-  { name: "RMTI", icon: "🏢" },
-  { name: "ShopZ", icon: "🛒" },
-  { name: "Sumash Tech", icon: "🔧" }
+  { name: "StarTech", icon: "⭐", url: "https://startech.com.bd" },
+  { name: "TechLand", icon: "💻", url: "https://techlandbd.com" },
+  { name: "Pickaboo", icon: "🛍️", url: "https://pickaboo.com" },
+  { name: "Gadget & Gear", icon: "📱", url: "https://gadgetandgear.com" },
+  { name: "PhoneBD", icon: "📞", url: "https://phonebd.com" },
+  { name: "Apple Gadgets", icon: "🍎", url: "https://applegadgetsbd.com" },
+  { name: "GizNext", icon: "⚡", url: "https://giznext.com" },
+  { name: "Dazzle", icon: "✨", url: "https://dazzle.com.bd" },
+  { name: "RIO", icon: "🌊", url: "https://riobd.com" },
+  { name: "RMTI", icon: "🏢", url: "https://rmti.com.bd" },
+  { name: "ShopZ", icon: "🛒", url: "https://shopz.com.bd" },
+  { name: "Sumash Tech", icon: "🔧", url: "https://sumashtech.com" },
+  { name: "MobileDokan", icon: "🏷️", url: "https://mobiledokan.com" },
 ];
 
 export default async function HomePage() {
@@ -39,9 +41,8 @@ export default async function HomePage() {
     <>
       <div className="bg-gradient-to-b from-white via-slate-50 to-white dark:from-slate-950 dark:via-slate-900 dark:to-slate-950 min-h-screen transition-colors duration-200">
 
-        {/* Hero Section with Enhanced Design */}
+        {/* Hero Section */}
         <section className="relative flex flex-col items-center justify-center min-h-[65vh] px-4 pt-16 pb-20 overflow-hidden">
-          {/* Background Decorative Elements */}
           <div className="absolute inset-0 overflow-hidden pointer-events-none">
             <div className="absolute -top-40 -right-40 w-96 h-96 bg-teal-200/20 dark:bg-teal-500/10 rounded-full blur-3xl"></div>
             <div className="absolute -bottom-40 -left-40 w-96 h-96 bg-blue-200/20 dark:bg-blue-500/10 rounded-full blur-3xl"></div>
@@ -59,11 +60,12 @@ export default async function HomePage() {
               </span>
             </div>
 
-            <h1 className="text-5xl sm:text-6xl lg:text-7xl font-black tracking-tight text-slate-900 dark:text-white mb-6 leading-[1.1]">
+            <h1 className="relative text-4xl sm:text-5xl lg:text-7xl font-extrabold tracking-tight text-slate-900 dark:text-white mb-6 leading-[1.1]">
               Smartest Tech Deals
-              <span className="block mt-2 bg-gradient-to-r from-teal-600 to-emerald-600 dark:from-teal-400 dark:to-emerald-400 bg-clip-text text-transparent">
+              <span className="block mt-2 bg-gradient-to-r from-teal-700 via-teal-900 to-emerald-700 dark:from-teal-300 dark:via-teal-400 dark:to-emerald-400 bg-clip-text text-transparent dark:drop-shadow-[0_0_30px_rgba(45,212,191,0.15)]">
                 Across Bangladesh
               </span>
+              <span className="absolute -bottom-3 left-1/2 -translate-x-1/2 w-24 h-1 bg-gradient-to-r from-teal-600 to-emerald-800 rounded-full opacity-60 dark:opacity-80"></span>
             </h1>
             
             <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-2xl mx-auto font-medium leading-relaxed">
@@ -95,20 +97,15 @@ export default async function HomePage() {
             </div>
           </div>
 
-          
-            <div className=" rounded-2xl p-5 border-white/20">
-              <SearchBar />
-            
+          <div className="rounded-2xl p-5 border-white/20">
+            <SearchBar />
             <div className="mt-4">
               <TrendingChips />
             </div>
           </div>
-
-          {/* Ad Placement - Top */}
-          
         </section>
 
-        {/* Popular Phones Section with Enhanced Design */}
+        {/* Popular Phones Section */}
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
           <div className="flex justify-between items-center mb-10">
             <div>
@@ -122,15 +119,9 @@ export default async function HomePage() {
                 Most popular devices highly requested by users
               </p>
             </div>
-
-           
-              <svg className="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7" />
-              </svg>
-           
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
             {popularPhones.length > 0 ? (
               popularPhones.map((phone: any, index: number) => (
                 <PopularPhoneCard key={phone.slug || index} phone={phone} />
@@ -143,12 +134,10 @@ export default async function HomePage() {
               </div>
             )}
           </div>
-
-          
         </section>
       </div>
 
-      {/* How It Works Section with Enhanced Design */}
+      {/* How It Works Section */}
       <div className="bg-white dark:bg-slate-900 py-20 px-4 sm:px-6 lg:px-8 border-t border-slate-200/60 dark:border-slate-800/60">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-16">
@@ -165,35 +154,12 @@ export default async function HomePage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-20">
             {[
-              { 
-                step: "1", 
-                title: "Search", 
-                desc: "Type any model name. We check all 13 Bangladeshi retailers live.",
-                icon: "🔍"
-              },
-              { 
-                step: "2", 
-                title: "Compare", 
-                desc: "Results stream in as stores respond. Sort by price or filter in-stock only.",
-                icon: "📊"
-              },
-              { 
-                step: "3", 
-                title: "Analyze", 
-                desc: "Put two phones side by side. Share the link with friends.",
-                icon: "📱"
-              },
-              { 
-                step: "4", 
-                title: "Buy", 
-                desc: "Click 'Buy Now' and go straight to the retailer's page.",
-                icon: "🛒"
-              }
+              { step: "1", title: "Search", desc: "Type any model name. We check all 13 Bangladeshi retailers live.", icon: "🔍" },
+              { step: "2", title: "Compare", desc: "Results stream in as stores respond. Sort by price or filter in-stock only.", icon: "📊" },
+              { step: "3", title: "Analyze", desc: "Put two phones side by side. Share the link with friends.", icon: "📱" },
+              { step: "4", title: "Buy", desc: "Click 'Buy Now' and go straight to the retailer's page.", icon: "🛒" }
             ].map((item, idx) => (
-              <div 
-                key={idx} 
-                className="group relative bg-gradient-to-b from-slate-50 to-white dark:from-slate-800/50 dark:to-slate-800/30 p-8 rounded-2xl border border-slate-200/80 dark:border-slate-700/50 hover:shadow-xl hover:border-teal-200 dark:hover:border-teal-800/50 transition-all duration-300"
-              >
+              <div key={idx} className="group relative bg-gradient-to-b from-slate-50 to-white dark:from-slate-800/50 dark:to-slate-800/30 p-8 rounded-2xl border border-slate-200/80 dark:border-slate-700/50 hover:shadow-xl hover:border-teal-200 dark:hover:border-teal-800/50 transition-all duration-300">
                 <div className="flex flex-col items-center text-center">
                   <div className="relative mb-5">
                     <div className="absolute inset-0 bg-teal-500/10 rounded-full blur-xl group-hover:blur-2xl transition-all"></div>
@@ -202,7 +168,7 @@ export default async function HomePage() {
                     </div>
                   </div>
                   <div className="flex items-center gap-2 mb-2">
-                    <span className="text-xs font-bold text-teal-600 dark:text-teal-400 bg-teal-100 dark:bg-teal-900/30 px-2.5 py-0.5 rounded-full">
+                    <span className="text-xs font-bold text-teal-900 dark:text-teal-400 bg-teal-100 dark:bg-teal-900/30 px-2.5 py-0.5 rounded-full">
                       Step {item.step}
                     </span>
                   </div>
@@ -217,7 +183,7 @@ export default async function HomePage() {
             ))}
           </div>
 
-          {/* Shop Checking Section with Enhanced Design */}
+          {/* Shop Checking Section with Clickable Retailers */}
           <div className="bg-gradient-to-br from-slate-50 to-white dark:from-slate-800/50 dark:to-slate-800/30 p-8 md:p-10 rounded-2xl border border-slate-200/80 dark:border-slate-700/50 shadow-sm">
             <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
               <div>
@@ -233,28 +199,34 @@ export default async function HomePage() {
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                   <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
                 </span>
-                <span className="text-xs font-bold text-emerald-700 dark:text-emerald-400">
-                  All Active
-                </span>
+                <span className="text-xs font-bold text-emerald-700 dark:text-emerald-400">All Active</span>
               </div>
             </div>
 
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
               {SHOPS.map((shop, idx) => (
-                <div 
-                  key={idx} 
-                  className="group bg-white dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 hover:border-teal-300 dark:hover:border-teal-700 py-3 px-4 rounded-xl text-xs font-medium text-slate-700 dark:text-slate-300 flex items-center gap-2 hover:shadow-md hover:-translate-y-0.5 transition-all duration-200"
+                <a
+                  key={idx}
+                  href={shop.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={
+                    "group bg-white dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 " +
+                    (idx === SHOPS.length - 1 ? "md:col-span-2 lg:col-span-4 flex justify-center " : "") +
+                    "py-3 px-4 rounded-xl text-xs font-medium text-slate-700 dark:text-slate-300 flex items-center gap-2 hover:shadow-md hover:-translate-y-0.5 hover:border-teal-300 dark:hover:border-teal-700 transition-all duration-200"
+                  }
                 >
                   <span className="text-base">{shop.icon}</span>
                   <span>{shop.name}</span>
-                </div>
+                </a>
               ))}
             </div>
           </div>
-
-        
         </div>
       </div>
+
+      {/* Chat Widget */}
+      <ChatWidget />
     </>
   );
 }

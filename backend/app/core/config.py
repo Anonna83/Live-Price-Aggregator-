@@ -12,7 +12,8 @@ class Settings(BaseSettings):
     mongodb_db_name: str = "bd_tech_aggregator"
     server_salt: str = "default_salt"
 
-    pickaboo_api_key: str = ""
+    pickaboo_api_key: str = ""    
+    gemini_api_key: str = ""
 
     class Config:
         env_file = ".env"

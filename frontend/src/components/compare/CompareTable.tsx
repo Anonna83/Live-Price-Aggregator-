@@ -162,7 +162,6 @@ export default function CompareTable({ product1, product2 }: CompareTableProps) 
         </div>
       </div>
 
-      {/* ----------------- শর্ত ২ ও ৩: শপ লিস্ট টেবিল (Ascending Sort + Buy Now) ----------------- */}
       
       {/* ----------------- শর্ত ৪: SIDE-BY-SIDE SPECIFICATION TABLE ----------------- */}
       <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-700 overflow-hidden shadow-xs">

@@ -32,7 +32,7 @@ export default function SearchFilters({
   return (
     <div className="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm sticky top-20 transition-colors duration-200">
       <h3 className="text-base font-black text-slate-900 dark:text-white mb-5 uppercase tracking-wide flex items-center gap-2">
-        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2.5} stroke="currentColor" className="w-4 h-4 text-teal-600 dark:text-teal-400">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2.5} stroke="currentColor" className="w-4 h-4 text-teal-900 dark:text-teal-400">
           <path strokeLinecap="round" strokeLinejoin="round" d="M10.5 6h9.75M10.5 6a1.5 1.5 0 11-3 0m3 0a1.5 1.5 0 10-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 11-3 0m3 0a1.5 1.5 0 10-3 0M3.75 18H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 11-3 0m3 0a1.5 1.5 0 10-3 0M3.75 12h7.5" />
         </svg>
         Filter Deals
@@ -53,7 +53,7 @@ export default function SearchFilters({
           max={maxPriceLimit > 0 ? maxPriceLimit : 200000}
           value={priceRange[1]}
           onChange={(e) => setPriceRange([priceRange[0], Number(e.target.value)])}
-          className="w-full accent-teal-600 dark:accent-teal-400 cursor-pointer bg-slate-200 dark:bg-slate-800 h-1.5 rounded-lg appearance-none"
+          className="w-full accent-teal-900 dark:accent-teal-400 cursor-pointer bg-slate-200 dark:bg-slate-800 h-1.5 rounded-lg appearance-none"
         />
       </div>
 
@@ -75,9 +75,9 @@ export default function SearchFilters({
                   type="checkbox"
                   checked={selectedShops.includes(shop)}
                   onChange={() => handleShopChange(shop)}
-                  className="rounded border-slate-300 dark:border-slate-700 text-teal-600 focus:ring-teal-500 dark:bg-slate-800 w-4 h-4 accent-teal-600 dark:accent-teal-400"
+                  className="rounded border-slate-300 dark:border-slate-700 text-teal-900 focus:ring-teal-500 dark:bg-slate-800 w-4 h-4 accent-teal-900 dark:accent-teal-400"
                 />
-                <span className="group-hover:text-teal-600 dark:group-hover:text-teal-400 transition-colors">
+                <span className="group-hover:text-teal-900 dark:group-hover:text-teal-400 transition-colors">
                   {shop}
                 </span>
               </label>

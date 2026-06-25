@@ -12,7 +12,7 @@ import subprocess
 from app.core.config import settings
 from app.db.mongo_client import connect as mongo_connect, disconnect as mongo_disconnect
 from app.db.postgresql import connect as pg_connect, disconnect as pg_disconnect
-from app.api.v1 import search, admin, redirect, compare, phones, clicks, brands, events
+from app.api.v1 import search, admin, redirect, compare, phones, clicks, brands, events, chat
 
 limiter = Limiter(key_func=get_remote_address)
 
@@ -92,6 +92,7 @@ app.include_router(phones.router, prefix="/api/v1")
 app.include_router(clicks.router, prefix="/api/v1")
 app.include_router(brands.router, prefix="/api/v1")
 app.include_router(events.router, prefix="/api/v1/events")
+app.include_router(chat.router, prefix="/api/v1")
 
 
 @app.get("/health")
