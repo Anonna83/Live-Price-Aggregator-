@@ -249,7 +249,7 @@ export default function ComparisonPage() {
                             {p.product_title || "Unnamed"}
                           </span>
                           {p.price_bdt && (
-                            <span className="text-xs font-bold text-teal-600 dark:text-teal-400">
+                            <span className="text-xs font-bold text-teal-900 dark:text-teal-400">
                               ৳ {p.price_bdt.toLocaleString()}
                             </span>
                           )}
@@ -323,7 +323,7 @@ export default function ComparisonPage() {
                             {p.product_title || "Unnamed"}
                           </span>
                           {p.price_bdt && (
-                            <span className="text-xs font-bold text-teal-600 dark:text-teal-400">
+                            <span className="text-xs font-bold text-teal-900 dark:text-teal-400">
                               ৳ {p.price_bdt.toLocaleString()}
                             </span>
                           )}

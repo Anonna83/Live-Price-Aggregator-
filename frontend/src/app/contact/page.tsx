@@ -26,7 +26,7 @@ export default function ContactPage() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-16">
           <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-center">
             <span className="font-extrabold text-slate-400 text-[9px] uppercase tracking-wider block mb-0.5">Email Address</span>
-            <span className="font-black text-teal-600 text-sm mb-4">support@mobideal.com</span>
+            <span className="font-black text-teal-900 text-sm mb-4">support@mobideal.com</span>
 
             <span className="font-extrabold text-slate-400 text-[9px] uppercase tracking-wider block mb-0.5">Helpline</span>
             <span className="font-black text-slate-800 text-xs">+880 1234-567890</span>
