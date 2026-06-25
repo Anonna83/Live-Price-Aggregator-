@@ -1,12 +1,22 @@
 import Image from 'next/image';
 
 const teamMembers = [
+  // ── Project Lead ──
+  {
+    id: 0,
+    name: "Md. Mohoiminul Islam Chowdhury Sohol",
+   
+    university: "Project Manager at BrainStation 23",
+    image: "/logos/sohol bhai.jpeg", // ⚠️ Update with correct path
+    isLead: true,
+  },
+  // ── Other Members ──
   {
     id: 1,
-    name:"Nishat Tasneem",
-    role: "Frontend developer",
+    name: "Nishat Tasneem",
+    role: "Frontend Developer",
     university: "BUP, ICT Graduate",
-   image: "/logos/nishat.jpeg", 
+    image: "/logos/nishat.jpeg",
   },
   {
     id: 2,
@@ -46,6 +56,10 @@ const teamMembers = [
 ];
 
 export default function AboutUsPage() {
+  // Separate lead from rest
+  const lead = teamMembers.find(m => m.isLead);
+  const otherMembers = teamMembers.filter(m => !m.isLead);
+
   return (
     <div className="bg-slate-50 min-h-screen py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-5xl mx-auto">
@@ -65,7 +79,6 @@ export default function AboutUsPage() {
         </div>
 
         <div className="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm mb-12 text-center max-w-3xl mx-auto">
-         
           <p className="text-xs text-slate-600 leading-relaxed">
             We are a passionate team of students from the <strong>Bangladesh University of Professionals (BUP)</strong>, studying in the <strong>Department of Information and Communication Technology (ICT)</strong>. MobiDeal is our collaborative initiative to build Bangladesh&apos;s smartest phone price comparison platform, combining our academic knowledge and technical expertise to bring the best value to users.
           </p>
@@ -74,8 +87,38 @@ export default function AboutUsPage() {
         <div className="border-t border-slate-200 pt-12">
           <h2 className="text-xl font-black text-slate-800 mb-8 text-center tracking-tight">Meet Our Team</h2>
 
+          {/* ── Project Lead – Centered ── */}
+          {lead && (
+            <div className="flex justify-center mb-10">
+              <div className="max-w-xs w-full bg-white p-6 rounded-2xl border-2 border-teal-400 dark:border-teal-600 shadow-lg flex flex-col items-center text-center transition-all hover:shadow-xl ring-2 ring-teal-500/20 dark:ring-teal-400/20">
+                <div className="w-24 h-24 mb-4 rounded-full overflow-hidden border-4 border-teal-500 dark:border-teal-400 relative bg-slate-50">
+                  <Image
+                    src={lead.image}
+                    alt={lead.name}
+                    fill
+                    sizes="96px"
+                    className="object-cover"
+                  />
+                </div>
+                <span className="text-[10px] font-bold uppercase tracking-widest text-teal-700 dark:text-teal-400 bg-teal-50 dark:bg-teal-950/40 px-3 py-0.5 rounded-full mb-2 border border-teal-200 dark:border-teal-800">
+                  ⭐ Project Lead
+                </span>
+                <h3 className="font-extrabold text-base text-teal-700 dark:text-teal-400 tracking-tight mb-0.5">
+                  {lead.name}
+                </h3>
+                <span className="font-bold text-xs uppercase tracking-wider text-teal-800 dark:text-teal-300 block mb-2">
+                  {lead.role}
+                </span>
+                <span className="font-medium text-[10px] px-3 py-1 rounded-full border bg-teal-50 dark:bg-teal-950/40 text-teal-700 dark:text-teal-300 border-teal-200 dark:border-teal-800 uppercase tracking-wider">
+                  {lead.university}
+                </span>
+              </div>
+            </div>
+          )}
+
+          {/* ── Other Team Members – Grid ── */}
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
-            {teamMembers.map((member) => (
+            {otherMembers.map((member) => (
               <div
                 key={member.id}
                 className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col items-center text-center group hover:shadow-md transition-shadow"
