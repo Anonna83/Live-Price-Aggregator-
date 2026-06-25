@@ -14,8 +14,12 @@ load_dotenv()
 
 client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
 
-PRIMARY_MODEL_NAME = os.getenv("GEMINI_MODEL_NAME", "gemini-2.5-flash")
-FALLBACK_MODEL_NAME = os.getenv("GEMINI_FALLBACK_MODEL_NAME", "gemini-2.5-flash-lite")
+_default_chain = "gemini-2.5-flash,gemini-2.5-flash-lite"
+MODEL_CHAIN = [
+    name.strip()
+    for name in os.getenv("GEMINI_MODEL_CHAIN", _default_chain).split(",")
+    if name.strip()
+]
 
 MAX_RETRIES_PER_MODEL = 2
 RETRY_BASE_DELAY_SECONDS = 1
@@ -101,21 +105,79 @@ def _parse_json_response(raw_text: str) -> dict:
     return json.loads(text)
 
 
+def _is_quota_exhausted(error: Exception) -> bool:
+    return isinstance(error, genai_errors.ClientError) and "RESOURCE_EXHAUSTED" in str(error)
+
+
+async def _run_with_model_chain(call_fn):
+    """
+    Tries each model in MODEL_CHAIN, in order, until one succeeds.
+
+    call_fn: an async callable that takes a model_name and returns the
+    response text, raising on failure.
+
+    Behavior per model:
+    - 503 ServerError (transient, high demand): retried with exponential
+      backoff a few times before moving to the next model.
+    - 429 ClientError with RESOURCE_EXHAUSTED (daily free-tier quota
+      used up for that model): not retried on the same model, since
+      retrying will not help until the quota resets. Moves straight to
+      the next model in the chain.
+    - Any other error: not retried, moves to the next model in the
+      chain.
+
+    Returns (response_text, None) on success, or (None, last_error) if
+    every model in the chain failed.
+    """
+    last_error: Exception | None = None
+
+    for model_name in MODEL_CHAIN:
+        for attempt in range(MAX_RETRIES_PER_MODEL):
+            try:
+                result = await call_fn(model_name)
+                return result, None
+            except genai_errors.ServerError as e:
+                last_error = e
+                traceback.print_exc()
+                if attempt < MAX_RETRIES_PER_MODEL - 1:
+                    delay_seconds = RETRY_BASE_DELAY_SECONDS * (2 ** attempt)
+                    await asyncio.sleep(delay_seconds)
+                    continue
+                break
+            except genai_errors.ClientError as e:
+                last_error = e
+                traceback.print_exc()
+                break
+            except Exception as e:
+                last_error = e
+                traceback.print_exc()
+                break
+
+    return None, last_error
+
+
 async def _extract_mentioned_phone_name(message: str) -> str | None:
     """
     Uses a separate, lightweight Gemini call to detect whether the user
     mentioned a specific phone in their message. Returns the phone name
-    as written by the user, or None if no phone was mentioned or the
-    extraction failed.
+    as written by the user, or None if no phone was mentioned or every
+    model in the chain failed to respond.
     """
     prompt = PHONE_EXTRACTION_PROMPT_TEMPLATE.format(message=message)
 
-    try:
+    async def call_fn(model_name: str) -> str:
         response = await client.aio.models.generate_content(
-            model=PRIMARY_MODEL_NAME,
+            model=model_name,
             contents=prompt,
         )
-        data = _parse_json_response(response.text)
+        return response.text
+
+    raw_text, _ = await _run_with_model_chain(call_fn)
+    if raw_text is None:
+        return None
+
+    try:
+        data = _parse_json_response(raw_text)
         phone_name = data.get("phone_name")
         if isinstance(phone_name, str) and phone_name.strip():
             return phone_name.strip()
@@ -171,67 +233,31 @@ async def _resolve_product_context(message: str, product_slug: str | None) -> di
     return await _lookup_phone_by_name(mentioned_name)
 
 
-async def _try_model_with_retries(
-    model_name: str,
-    message: str,
-    system_prompt: str,
-    history: list[dict] | None,
-) -> tuple[str | None, Exception | None]:
-    """
-    Attempts to get a response from a single model, retrying on 503
-    ServerError with exponential backoff. Returns (response_text, None)
-    on success, or (None, last_error) if every attempt failed.
-    """
-    chat = client.aio.chats.create(
-        model=model_name,
-        config=types.GenerateContentConfig(system_instruction=system_prompt),
-        history=_convert_history(history),
-    )
-
-    last_error: Exception | None = None
-
-    for attempt in range(MAX_RETRIES_PER_MODEL):
-        try:
-            response = await chat.send_message(message)
-            return response.text, None
-        except genai_errors.ServerError as e:
-            last_error = e
-            traceback.print_exc()
-            if attempt < MAX_RETRIES_PER_MODEL - 1:
-                delay_seconds = RETRY_BASE_DELAY_SECONDS * (2 ** attempt)
-                await asyncio.sleep(delay_seconds)
-            continue
-        except Exception as e:
-            last_error = e
-            traceback.print_exc()
-            break
-
-    return None, last_error
-
-
-async def _send_with_fallback(
+async def _send_chat_with_fallback(
     message: str,
     system_prompt: str,
     history: list[dict] | None,
 ) -> str:
-    """
-    Tries the primary model first (with retries on 503). If the primary
-    model could not respond due to a server-side error, automatically
-    falls back to the secondary model (with its own retries) before
-    giving up.
-    """
-    reply, error = await _try_model_with_retries(
-        PRIMARY_MODEL_NAME, message, system_prompt, history
-    )
+    history_contents = _convert_history(history)
+
+    async def call_fn(model_name: str) -> str:
+        chat = client.aio.chats.create(
+            model=model_name,
+            config=types.GenerateContentConfig(system_instruction=system_prompt),
+            history=history_contents,
+        )
+        response = await chat.send_message(message)
+        return response.text
+
+    reply, error = await _run_with_model_chain(call_fn)
     if reply is not None:
         return reply
 
-    if isinstance(error, genai_errors.ServerError) and FALLBACK_MODEL_NAME:
-        reply, error = await _try_model_with_retries(
-            FALLBACK_MODEL_NAME, message, system_prompt, history
+    if _is_quota_exhausted(error):
+        return (
+            "Sorry, the AI assistant has reached its free daily usage "
+            "limit. Please try again after some time, or tomorrow."
         )
-        if reply is not None:
-            return reply
 
     if isinstance(error, genai_errors.ServerError):
         return (
@@ -258,4 +284,4 @@ async def get_chat_response(
     phone = await _resolve_product_context(message, product_slug)
     system_prompt = f"{SYSTEM_PROMPT_BASE}\n\n{_build_product_context(phone)}"
 
-    return await _send_with_fallback(message, system_prompt, history)
+    return await _send_chat_with_fallback(message, system_prompt, history)
