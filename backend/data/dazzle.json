@@ -1,0 +1,4304 @@
+[
+  {
+    "retailer": "Dazzle",
+    "name": "Samsung Galaxy M36",
+    "price": 23490,
+    "regular_price": 30490,
+    "url": "https://dazzle.com.bd/product/samsung-galaxy-m36",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F45552%2FSamsung-Galaxy-M36-price-in-Bangladesh-Orange-Haze.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "iPhone 17 Pro Max",
+    "price": 148490,
+    "regular_price": 214990,
+    "url": "https://dazzle.com.bd/product/iphone-17-pro-max-price-in-bangladesh",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F63446%2FiPhone-17-Pro-Max-Price-in-Bangladesh-Cosmic-Orange.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Tecno Spark Go 2",
+    "price": 14990,
+    "regular_price": 18990,
+    "url": "https://dazzle.com.bd/product/tecno-spark-go-2",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F44359%2FTecno-Spark-Go-2-Price-in-bangladesh-Turquoise-Green.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Samsung Galaxy A26 Official",
+    "price": 33999,
+    "regular_price": 37499,
+    "url": "https://dazzle.com.bd/product/samsung-galaxy-a26-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F42633%2FSamsung-Galaxy-A26-Official-Price-in-bangladesh-light-green.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Tecno Spark 40 Pro",
+    "price": 18990,
+    "regular_price": 26990,
+    "url": "https://dazzle.com.bd/product/tecno-spark-40-pro",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F45944%2FTecno-Spark-40-Pro-price-in-Bangladesh-Bamboo-Green.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Tecno Pova 7 Pro",
+    "price": 29990,
+    "regular_price": 34990,
+    "url": "https://dazzle.com.bd/product/tecno-pova-7-pro",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F45802%2FTecno-Pova-7-Pro-price-in-Bangladesh-Geek-Black.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Tecno Pova 7 5G",
+    "price": 24990,
+    "regular_price": 27990,
+    "url": "https://dazzle.com.bd/product/tecno-pova-7-5g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F45792%2FTecno-Pova-7-5G-price-in-Bangladesh-Oasis-Green.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Tecno Spark 40",
+    "price": 17990,
+    "regular_price": 19990,
+    "url": "https://dazzle.com.bd/product/tecno-spark-40",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F45771%2FTecno-Spark-40-price-in-Bangladesh-Titanium-Gray.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Infinix Hot 60i",
+    "price": 17990,
+    "regular_price": 24990,
+    "url": "https://dazzle.com.bd/product/infinix-hot-60i",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F45739%2FInfinix-Hot-60i-price-in-Bangladesh-Shadow-Blue.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Vivo X Fold5",
+    "price": 124990,
+    "regular_price": 166990,
+    "url": "https://dazzle.com.bd/product/vivo-x-fold5",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F44453%2Fvivo-X-Fold5-Price-in-bangladesh-Titanium.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Oppo Reno14 F",
+    "price": 44990,
+    "regular_price": 54990,
+    "url": "https://dazzle.com.bd/product/oppo-reno14-f",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F44439%2FOppo-Reno14-F-Price-in-bangladesh-Opal-Blue.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Oppo K13x",
+    "price": 17990,
+    "regular_price": 19990,
+    "url": "https://dazzle.com.bd/product/oppo-k13x",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F44421%2FOppo-K13x-Price-in-bangladesh-Sunset-Peach.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Tecno Pova 7 Ultra",
+    "price": 32990,
+    "regular_price": 35990,
+    "url": "https://dazzle.com.bd/product/tecno-pova-7-ultra",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F44396%2FTecno-Pova-7-Ultra-Price-in-bangladesh-Geek-Black.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Tecno Pova 7",
+    "price": 23990,
+    "regular_price": 28990,
+    "url": "https://dazzle.com.bd/product/tecno-pova-7",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F44385%2FTecno-Pova-7-Price-in-bangladesh-Hyper-Titanium.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Vivo Y19s Pro",
+    "price": 16999,
+    "regular_price": 19999,
+    "url": "https://dazzle.com.bd/product/vivo-y19s-pro",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F42787%2Fvivo-Y19s-Pro-Price-in-bangladesh-Glacier-Blue.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Vivo T4 Lite",
+    "price": 18990,
+    "regular_price": 24990,
+    "url": "https://dazzle.com.bd/product/vivo-t4-lite",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F44344%2FVivo-T4-Lite-Price-in-bangladesh-Prism-Blue.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Xiaomi Poco F7",
+    "price": 45977,
+    "regular_price": 55977,
+    "url": "https://dazzle.com.bd/product/xiaomi-poco-f7",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F45833%2FUntitled-design(15)(1).jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Vivo X200 FE",
+    "price": 69899,
+    "regular_price": 89899,
+    "url": "https://dazzle.com.bd/product/vivo-x200-fe",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F44271%2Fvivo-X200-FE-Price-in-bangladesh-Pink.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Vivo Y400 Pro",
+    "price": 37999,
+    "regular_price": 47999,
+    "url": "https://dazzle.com.bd/product/vivo-y400-pro",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F43743%2Fvivo-Y400-Pro-Price-in-bangladesh-Fest-Gold.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "iQOO Z10 Lite",
+    "price": 14222,
+    "regular_price": 22490,
+    "url": "https://dazzle.com.bd/product/iqoo-z10-lite",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F43417%2FiQOO-Z10-Lite-Price-in-bangladesh-Titanium-Blue.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Infinix Smart 10 HD",
+    "price": 11990,
+    "regular_price": 16990,
+    "url": "https://dazzle.com.bd/product/infinix-smart-10-hd",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F43303%2FInfinix-Smart-10-HD-Price-in-bangladesh-Crystal-Green.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Infinix Smart 10 Plus",
+    "price": 13490,
+    "regular_price": 17490,
+    "url": "https://dazzle.com.bd/product/infinix-smart-10-plus",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F43241%2FInfinix-Smart-10-Plus-Price-in-bangladesh-Infinix-Smart-10-Plus-Price-in-bangladesh-Ruby-Red.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Infinix Smart 10",
+    "price": 12490,
+    "regular_price": 16490,
+    "url": "https://dazzle.com.bd/product/infinix-smart-10",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F43098%2FInfinix-Smart-10-Price-in-bangladesh-Titanium-Silver.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Realme Narzo 80 Lite",
+    "price": 14990,
+    "regular_price": 19990,
+    "url": "https://dazzle.com.bd/product/realme-narzo-80-lite",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F49715%2FRealme-Narzo-80-Lite-price-in-Bangladesh-.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "iPhone 17 Pro Max",
+    "price": 148490,
+    "regular_price": 214990,
+    "url": "https://dazzle.com.bd/product/iphone-17-pro-max-price-in-bangladesh",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F63446%2FiPhone-17-Pro-Max-Price-in-Bangladesh-Cosmic-Orange.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Samsung Galaxy M36",
+    "price": 23490,
+    "regular_price": 30490,
+    "url": "https://dazzle.com.bd/product/samsung-galaxy-m36",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F45552%2FSamsung-Galaxy-M36-price-in-Bangladesh-Orange-Haze.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Samsung Galaxy A26 Official",
+    "price": 33999,
+    "regular_price": 37499,
+    "url": "https://dazzle.com.bd/product/samsung-galaxy-a26-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F42633%2FSamsung-Galaxy-A26-Official-Price-in-bangladesh-light-green.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Tecno Spark Go 2",
+    "price": 14990,
+    "regular_price": 18990,
+    "url": "https://dazzle.com.bd/product/tecno-spark-go-2",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F44359%2FTecno-Spark-Go-2-Price-in-bangladesh-Turquoise-Green.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Vivo T4 Ultra",
+    "price": 62990,
+    "regular_price": 72990,
+    "url": "https://dazzle.com.bd/product/vivo-t4-ultra",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F42798%2Fvivo-T4-Ultra-Price-in-bangladesh-Phoenix-Gold.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Realme Narzo 80 Lite",
+    "price": 14990,
+    "regular_price": 19990,
+    "url": "https://dazzle.com.bd/product/realme-narzo-80-lite",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F49715%2FRealme-Narzo-80-Lite-price-in-Bangladesh-.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Infinix Smart 10",
+    "price": 12490,
+    "regular_price": 16490,
+    "url": "https://dazzle.com.bd/product/infinix-smart-10",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F43098%2FInfinix-Smart-10-Price-in-bangladesh-Titanium-Silver.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Infinix Smart 10 Plus",
+    "price": 13490,
+    "regular_price": 17490,
+    "url": "https://dazzle.com.bd/product/infinix-smart-10-plus",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F43241%2FInfinix-Smart-10-Plus-Price-in-bangladesh-Infinix-Smart-10-Plus-Price-in-bangladesh-Ruby-Red.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Infinix Smart 10 HD",
+    "price": 11990,
+    "regular_price": 16990,
+    "url": "https://dazzle.com.bd/product/infinix-smart-10-hd",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F43303%2FInfinix-Smart-10-HD-Price-in-bangladesh-Crystal-Green.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "iQOO Z10 Lite",
+    "price": 14222,
+    "regular_price": 22490,
+    "url": "https://dazzle.com.bd/product/iqoo-z10-lite",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F43417%2FiQOO-Z10-Lite-Price-in-bangladesh-Titanium-Blue.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Vivo Y400 Pro",
+    "price": 37999,
+    "regular_price": 47999,
+    "url": "https://dazzle.com.bd/product/vivo-y400-pro",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F43743%2Fvivo-Y400-Pro-Price-in-bangladesh-Fest-Gold.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Vivo X200 FE",
+    "price": 69899,
+    "regular_price": 89899,
+    "url": "https://dazzle.com.bd/product/vivo-x200-fe",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F44271%2Fvivo-X200-FE-Price-in-bangladesh-Pink.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Xiaomi Poco F7",
+    "price": 45977,
+    "regular_price": 55977,
+    "url": "https://dazzle.com.bd/product/xiaomi-poco-f7",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F45833%2FUntitled-design(15)(1).jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Vivo T4 Lite",
+    "price": 18990,
+    "regular_price": 24990,
+    "url": "https://dazzle.com.bd/product/vivo-t4-lite",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F44344%2FVivo-T4-Lite-Price-in-bangladesh-Prism-Blue.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Vivo Y19s Pro",
+    "price": 16999,
+    "regular_price": 19999,
+    "url": "https://dazzle.com.bd/product/vivo-y19s-pro",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F42787%2Fvivo-Y19s-Pro-Price-in-bangladesh-Glacier-Blue.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Tecno Pova 7",
+    "price": 23990,
+    "regular_price": 28990,
+    "url": "https://dazzle.com.bd/product/tecno-pova-7",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F44385%2FTecno-Pova-7-Price-in-bangladesh-Hyper-Titanium.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Tecno Pova 7 Ultra",
+    "price": 32990,
+    "regular_price": 35990,
+    "url": "https://dazzle.com.bd/product/tecno-pova-7-ultra",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F44396%2FTecno-Pova-7-Ultra-Price-in-bangladesh-Geek-Black.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Oppo K13x",
+    "price": 17990,
+    "regular_price": 19990,
+    "url": "https://dazzle.com.bd/product/oppo-k13x",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F44421%2FOppo-K13x-Price-in-bangladesh-Sunset-Peach.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Oppo Reno14 F",
+    "price": 44990,
+    "regular_price": 54990,
+    "url": "https://dazzle.com.bd/product/oppo-reno14-f",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F44439%2FOppo-Reno14-F-Price-in-bangladesh-Opal-Blue.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Vivo X Fold5",
+    "price": 124990,
+    "regular_price": 166990,
+    "url": "https://dazzle.com.bd/product/vivo-x-fold5",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F44453%2Fvivo-X-Fold5-Price-in-bangladesh-Titanium.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Infinix Hot 60i",
+    "price": 17990,
+    "regular_price": 24990,
+    "url": "https://dazzle.com.bd/product/infinix-hot-60i",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F45739%2FInfinix-Hot-60i-price-in-Bangladesh-Shadow-Blue.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Tecno Spark 40",
+    "price": 17990,
+    "regular_price": 19990,
+    "url": "https://dazzle.com.bd/product/tecno-spark-40",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F45771%2FTecno-Spark-40-price-in-Bangladesh-Titanium-Gray.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Tecno Pova 7 5G",
+    "price": 24990,
+    "regular_price": 27990,
+    "url": "https://dazzle.com.bd/product/tecno-pova-7-5g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F45792%2FTecno-Pova-7-5G-price-in-Bangladesh-Oasis-Green.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Tecno Pova 7 Pro",
+    "price": 29990,
+    "regular_price": 34990,
+    "url": "https://dazzle.com.bd/product/tecno-pova-7-pro",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F45802%2FTecno-Pova-7-Pro-price-in-Bangladesh-Geek-Black.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Motorola S50 Neo 5G",
+    "price": 25990,
+    "regular_price": 26990,
+    "url": "https://dazzle.com.bd/product/motorola-s50-neo",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F95590%2FMotorola-S50-Neo-price-in-Bangladesh-Surf.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Realme Note 60x Official",
+    "price": 12999,
+    "regular_price": 13000,
+    "url": "https://dazzle.com.bd/product/realme-note-60x-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F106304%2FRealme-Note-60x-Official-price-in-bangladesh.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Motorola Moto G05",
+    "price": 12490,
+    "regular_price": 15990,
+    "url": "https://dazzle.com.bd/product/motorola-moto-g05",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F50511%2FMotorola-Moto-G05-price-in-Bangladesh-Forest-Green.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Samsung Galaxy S25 5G",
+    "price": 73888,
+    "regular_price": 126990,
+    "url": "https://dazzle.com.bd/product/samsung-galaxy-s25-5g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F48254%2FSamsung-Galaxy-S25-price-in-Bangladesh-Blue-Black.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Samsung Galaxy A26 5G",
+    "price": 26290,
+    "regular_price": 39992,
+    "url": "https://dazzle.com.bd/product/samsung-galaxy-a26",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F44469%2FSamsung-Galaxy-A26-Price-in-bangladesh.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Samsung Galaxy A36 5G",
+    "price": 29192,
+    "regular_price": 39990,
+    "url": "https://dazzle.com.bd/product/samsung-galaxy-a36",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F44545%2FSamsung-Galaxy-A36-5G-price-in-bangladesh-White.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Samsung Galaxy S25 Plus 5G",
+    "price": 98990,
+    "regular_price": 132990,
+    "url": "https://dazzle.com.bd/product/samsung-galaxy-s25-plus",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F41770%2FUntitled-design-(78)-(1).jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Xiaomi Poco X7 Pro 5G",
+    "price": 32490,
+    "regular_price": 44490,
+    "url": "https://dazzle.com.bd/product/xiaomi-poco-x7-pro-5g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F46156%2FPoco-X7-Pro-price-in-Bangladesh-Yellow.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Oppo Reno 13 5G",
+    "price": 44490,
+    "regular_price": 54990,
+    "url": "https://dazzle.com.bd/product/oppo-reno13-5g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F57083%2FOppo-Reno-13-price-in-Bangladesh-Purple.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Samsung Galaxy XCover 7 5G",
+    "price": 36990,
+    "regular_price": 46990,
+    "url": "https://dazzle.com.bd/product/samsung-galaxy-xcover-7",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F44527%2FSamsung-Galaxy-XCover7-Price-in-bangladesh.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Realme C67 Official",
+    "price": 22990,
+    "regular_price": 22999,
+    "url": "https://dazzle.com.bd/product/realme-c67-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F42065%2FRealme-C67-Official-Price-in-bangladesh-Sunny-Oasis.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Realme C55 Official",
+    "price": 19990,
+    "regular_price": 19999,
+    "url": "https://dazzle.com.bd/product/realme-c55-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F42048%2FRealme-C55-official-Price-in-bangladesh-Rainy-Night.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "OPPO Reno12 F (Official)",
+    "price": 27990,
+    "regular_price": 27999,
+    "url": "https://dazzle.com.bd/product/oppo-reno12-f-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F35512%2FOPPO-Reno-12-F-(Official)-price-in-Bangladesh-(3).png&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Vivo S19 Pro 5G",
+    "price": 55990,
+    "regular_price": 65990,
+    "url": "https://dazzle.com.bd/product/vivo-s19-pro-5g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F51494%2FVivo-S19-Pro-5G-Price-in-Bangladesh-Gray.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Vivo T3 Lite 5G",
+    "price": 22990,
+    "regular_price": 27990,
+    "url": "https://dazzle.com.bd/product/vivo-t3-lite-5g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F49543%2FVivo-T3-Lite-5G-Majestic-Black-Price-in-Bangladesh.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Oppo A3 (Official)",
+    "price": 20990,
+    "regular_price": 20999,
+    "url": "https://dazzle.com.bd/product/oppo-a3-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F35484%2FOppo-A3-(Official)-price-in-Bangladesh-(4).png&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Oppo A57 (Official)",
+    "price": 16990,
+    "regular_price": 16999,
+    "url": "https://dazzle.com.bd/product/oppo-a57-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F35491%2FOFFICIAL-(3).png&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Vivo V40 Lite 5G",
+    "price": 32990,
+    "regular_price": 37990,
+    "url": "https://dazzle.com.bd/product/vivo-v40-lite-5g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F51502%2FVivo-V40-Lite-5G-Price-in-Bangladesh-Classy-Brown.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Vivo X100 Ultra 5G",
+    "price": 120990,
+    "regular_price": 130990,
+    "url": "https://dazzle.com.bd/product/vivo-x100-ultra-5g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F51362%2FVivo-X100-Ultra-5G-Price-in-Bangladesh-titanium.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Vivo X100s 5G",
+    "price": 70990,
+    "regular_price": 80990,
+    "url": "https://dazzle.com.bd/product/vivo-x100s-5g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F51508%2FVivo-X100s-5G-Price-in-Bangladesh-Green.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Vivo Y100",
+    "price": 30990,
+    "regular_price": 34990,
+    "url": "https://dazzle.com.bd/product/vivo-y100-4g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F48935%2FVivo-Y100-price-in-Bangladesh-green.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Vivo Y28s 5G",
+    "price": 20990,
+    "regular_price": 24990,
+    "url": "https://dazzle.com.bd/product/vivo-y28s-5g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F48942%2FVivo-Y28s-5G-price-in-Bangladesh-mocha-brown.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Vivo Y18e",
+    "price": 12990,
+    "regular_price": 17990,
+    "url": "https://dazzle.com.bd/product/vivo-y18e",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F48954%2FVivo-Y18e-price-in-Bangladesh-Gem-Green.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Vivo Y200 GT 5G",
+    "price": 30990,
+    "regular_price": 34990,
+    "url": "https://dazzle.com.bd/product/vivo-y200-gt-5g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F48924%2FVivo-Y200-gt-price-in-Bangladesh-Black.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "iQOO Z9 Turbo 5G",
+    "price": 30990,
+    "regular_price": 42990,
+    "url": "https://dazzle.com.bd/product/iqoo-z9-turbo-5g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F46623%2FiQOO-Z9-Turbo-Price-in-Bangladesh-Mint.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Realme GT5 5G",
+    "price": 57999,
+    "regular_price": 60999,
+    "url": "https://dazzle.com.bd/product/realme-gt5-5g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F49693%2FRealme-GT5-price-in-Bangladesh-Silver.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Realme C33",
+    "price": 12799,
+    "regular_price": 12999,
+    "url": "https://dazzle.com.bd/product/realme-c33",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F49686%2FRealme-C33-price-in-Bangladesh-Sandy-Gold.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Vivo Y17s",
+    "price": 13690,
+    "regular_price": 15990,
+    "url": "https://dazzle.com.bd/product/vivo-y17s",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F48867%2FVivo-Y17s-price-in-Bangladesh-Forest-Green.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Oppo A38 Official",
+    "price": 14990,
+    "regular_price": 14999,
+    "url": "https://dazzle.com.bd/product/oppo-a38-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F35516%2FOPPO-Reno-A38-(Official)-price-in-Bangladesh.png&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Vivo S19 Pro 5G",
+    "price": 55990,
+    "regular_price": 65990,
+    "url": "https://dazzle.com.bd/product/vivo-s19-pro-5g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F51494%2FVivo-S19-Pro-5G-Price-in-Bangladesh-Gray.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Vivo T3 Lite 5G",
+    "price": 22990,
+    "regular_price": 27990,
+    "url": "https://dazzle.com.bd/product/vivo-t3-lite-5g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F49543%2FVivo-T3-Lite-5G-Majestic-Black-Price-in-Bangladesh.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Oppo A3 (Official)",
+    "price": 20990,
+    "regular_price": 20999,
+    "url": "https://dazzle.com.bd/product/oppo-a3-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F35484%2FOppo-A3-(Official)-price-in-Bangladesh-(4).png&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Oppo A57 (Official)",
+    "price": 16990,
+    "regular_price": 16999,
+    "url": "https://dazzle.com.bd/product/oppo-a57-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F35491%2FOFFICIAL-(3).png&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Vivo V40 Lite 5G",
+    "price": 32990,
+    "regular_price": 37990,
+    "url": "https://dazzle.com.bd/product/vivo-v40-lite-5g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F51502%2FVivo-V40-Lite-5G-Price-in-Bangladesh-Classy-Brown.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Vivo X100 Ultra 5G",
+    "price": 120990,
+    "regular_price": 130990,
+    "url": "https://dazzle.com.bd/product/vivo-x100-ultra-5g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F51362%2FVivo-X100-Ultra-5G-Price-in-Bangladesh-titanium.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Vivo X100s 5G",
+    "price": 70990,
+    "regular_price": 80990,
+    "url": "https://dazzle.com.bd/product/vivo-x100s-5g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F51508%2FVivo-X100s-5G-Price-in-Bangladesh-Green.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "OPPO Reno12 F (Official)",
+    "price": 27990,
+    "regular_price": 27999,
+    "url": "https://dazzle.com.bd/product/oppo-reno12-f-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F35512%2FOPPO-Reno-12-F-(Official)-price-in-Bangladesh-(3).png&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Vivo X100s Pro 5G",
+    "price": 111990,
+    "regular_price": 121990,
+    "url": "https://dazzle.com.bd/product/vivo-x100s-pro-5g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F51520%2FVivo-X100s-Pro-5G-Price-in-Bangladesh-Titanium.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Vivo V30 SE 5G",
+    "price": 30990,
+    "regular_price": 34990,
+    "url": "https://dazzle.com.bd/product/vivo-v30-se-5g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F49540%2FVivo-V30-SE-5G-price-in-Bangladesh-Leather-Purple.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Vivo Y18e",
+    "price": 12990,
+    "regular_price": 17990,
+    "url": "https://dazzle.com.bd/product/vivo-y18e",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F48954%2FVivo-Y18e-price-in-Bangladesh-Gem-Green.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Vivo Y28s 5G",
+    "price": 20990,
+    "regular_price": 24990,
+    "url": "https://dazzle.com.bd/product/vivo-y28s-5g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F48942%2FVivo-Y28s-5G-price-in-Bangladesh-mocha-brown.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Vivo Y100",
+    "price": 30990,
+    "regular_price": 34990,
+    "url": "https://dazzle.com.bd/product/vivo-y100-4g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F48935%2FVivo-Y100-price-in-Bangladesh-green.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Vivo Y200 GT 5G",
+    "price": 30990,
+    "regular_price": 34990,
+    "url": "https://dazzle.com.bd/product/vivo-y200-gt-5g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F48924%2FVivo-Y200-gt-price-in-Bangladesh-Black.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "iQOO Z9s Pro 5G",
+    "price": 33990,
+    "regular_price": 58000,
+    "url": "https://dazzle.com.bd/product/iqoo-z9s-pro-5g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F46647%2FiQOO-Z9s-Pro-price-in-Bangladesh-Orange.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "iQOO Z9 5G",
+    "price": 21990,
+    "regular_price": 30990,
+    "url": "https://dazzle.com.bd/product/iqoo-z9-5g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F85095%2FiQOO-Z9-5G-Price-in-Bangladesh--(1).jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "iQOO Z9 Lite 5G",
+    "price": 16990,
+    "regular_price": 31000,
+    "url": "https://dazzle.com.bd/product/iqoo-z9-lite-5g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F46644%2FiQOO-Z9-Lite-price-in-Bangladesh-brown.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "iQOO Z7s 5G",
+    "price": 21999,
+    "regular_price": 35000,
+    "url": "https://dazzle.com.bd/product/iqoo-z7s-5g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F50412%2FiQOO-Z7s-price-in-bangladesh-Norway-Blue.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Tecno Pova 6 Neo 5G",
+    "price": 21999,
+    "regular_price": 24999,
+    "url": "https://dazzle.com.bd/product/tecno-pova-6-neo-5g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F63262%2FTecno-Pova-6-Neo-5G-Price-in-Bangladesh-Azure-Sky.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Google Pixel 6",
+    "price": 27777,
+    "regular_price": 39990,
+    "url": "https://dazzle.com.bd/product/google-pixel-6",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F45421%2FGoogle-Pixel-6-price-in-Bangladesh-Kinda-Coral.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "iQOO 13 5G",
+    "price": 68166,
+    "regular_price": 89990,
+    "url": "https://dazzle.com.bd/product/iqoo-13-5g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F78430%2FiQOO-13-5G-Price-in-Bangladesh--(2).jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "iQOO Z9 Turbo 5G",
+    "price": 30990,
+    "regular_price": 42990,
+    "url": "https://dazzle.com.bd/product/iqoo-z9-turbo-5g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F46623%2FiQOO-Z9-Turbo-Price-in-Bangladesh-Mint.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Vivo X200 5G",
+    "price": 69990,
+    "regular_price": 89390,
+    "url": "https://dazzle.com.bd/product/vivo-x200-5g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F49965%2FVivo-X200-5G-Price-in-Bangladesh-aurora-Green.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Google Pixel 9 Pro",
+    "price": 93990,
+    "regular_price": 95990,
+    "url": "https://dazzle.com.bd/product/google-pixel-9-pro",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F45334%2FGoogle-Pixel-9-pro-price-in-Bangladesh-Obsidian.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Vivo X200 Pro 5G",
+    "price": 81490,
+    "regular_price": 109899,
+    "url": "https://dazzle.com.bd/product/vivo-x200-pro-5g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F51427%2FVivo-X200-Pro-5G-Price-in-Bangladesh-blue.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Vivo X200 Pro Mini 5G",
+    "price": 69990,
+    "regular_price": 106990,
+    "url": "https://dazzle.com.bd/product/vivo-x200-pro-mini-5g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F51436%2FVivo-X200-Pro-Mini-5G-Price-in-Bangladesh-Pink.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "iQOO Z9 5G",
+    "price": 21990,
+    "regular_price": 30990,
+    "url": "https://dazzle.com.bd/product/iqoo-z9-5g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F85095%2FiQOO-Z9-5G-Price-in-Bangladesh--(1).jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "iQOO Z9 Lite 5G",
+    "price": 16990,
+    "regular_price": 31000,
+    "url": "https://dazzle.com.bd/product/iqoo-z9-lite-5g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F46644%2FiQOO-Z9-Lite-price-in-Bangladesh-brown.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "iQOO Z9s Pro 5G",
+    "price": 33990,
+    "regular_price": 58000,
+    "url": "https://dazzle.com.bd/product/iqoo-z9s-pro-5g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F46647%2FiQOO-Z9s-Pro-price-in-Bangladesh-Orange.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "iQOO Z9s 5G",
+    "price": 28499,
+    "regular_price": 41990,
+    "url": "https://dazzle.com.bd/product/iqoo-z9s-5g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F50483%2FiQOO-Z9s-price-in-bangladesh-Titanium-Matte.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "iQOO Z7s 5G",
+    "price": 21999,
+    "regular_price": 35000,
+    "url": "https://dazzle.com.bd/product/iqoo-z7s-5g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F50412%2FiQOO-Z7s-price-in-bangladesh-Norway-Blue.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Tecno Pova 6 Neo 5G",
+    "price": 21999,
+    "regular_price": 24999,
+    "url": "https://dazzle.com.bd/product/tecno-pova-6-neo-5g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F63262%2FTecno-Pova-6-Neo-5G-Price-in-Bangladesh-Azure-Sky.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Vivo Y03t",
+    "price": 10490,
+    "regular_price": 10499,
+    "url": "https://dazzle.com.bd/product/vivo-y03t",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F48876%2FVivo-Y03t-price-in-Bangladesh-gem-green.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Vivo T3 Pro 5G",
+    "price": 38990,
+    "regular_price": 43990,
+    "url": "https://dazzle.com.bd/product/vivo-t3-pro-5g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F48900%2FVivo-T3-Pro-price-in-Bangladesh-Sandstone-Orange.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Vivo T3 Ultra 5G",
+    "price": 40990,
+    "regular_price": 45990,
+    "url": "https://dazzle.com.bd/product/vivo-t3-ultra-5g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F48886%2FVivo-T3-Ultra-price-in-Bangladesh-Frost-Green.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Vivo V40e 5G",
+    "price": 38990,
+    "regular_price": 48990,
+    "url": "https://dazzle.com.bd/product/vivo-v40e-5g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F51547%2FVivo-V40e-5G-Price-in-Bangladesh-Royal-Bronze.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Realme Narzo N63",
+    "price": 12990,
+    "regular_price": 17990,
+    "url": "https://dazzle.com.bd/product/realme-narzo-n63",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F49621%2FRealme-Narzo-N63-price-in-Bangladesh-Leather-Blue.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Motorola Razr 50 5G",
+    "price": 60990,
+    "regular_price": 65990,
+    "url": "https://dazzle.com.bd/product/motorola-razr-50",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F48982%2FMotorola-Razr-50-5G-price-in-Bangladesh-Beach-Sand.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Motorola Razr 5G 2024",
+    "price": 85990,
+    "regular_price": 95990,
+    "url": "https://dazzle.com.bd/product/motorola-razr-2024",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F52729%2FMotorola-razr-2024-price-in-Bangladesh-Spritz-Orange.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Motorola Moto S50 5G",
+    "price": 27990,
+    "regular_price": 45990,
+    "url": "https://dazzle.com.bd/product/motorola-moto-s50",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F48972%2FMotorola-Moto-S50-price-in-Bangladesh-Nautical-Blue.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Oppo Reno13 F Official",
+    "price": 34990,
+    "regular_price": 34999,
+    "url": "https://dazzle.com.bd/product/oppo-reno13-f-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F35629%2FOppo-Reno13-F-Official-Price-in-Bangladesh.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Realme GT Neo 6 SE 5G",
+    "price": 37399,
+    "regular_price": 40399,
+    "url": "https://dazzle.com.bd/product/realme-gt-neo6-se-5g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F49550%2FRealme-GT-Neo-6-SE-price-in-Bangladesh-Green.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Vivo Y37 5G",
+    "price": 20990,
+    "regular_price": 25990,
+    "url": "https://dazzle.com.bd/product/vivo-y37-5g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F48789%2FVivo-Y37-5G-Price-in-Bangladesh-Ocean-Blue.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "iQOO Neo 10R",
+    "price": 33990,
+    "regular_price": 43990,
+    "url": "https://dazzle.com.bd/product/iqoo-neo-10r",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F40167%2FiQOO-Neo-10R-Price-in-bangladesh-Raging-Blue.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Motorola Edge 60",
+    "price": 30490,
+    "regular_price": 39993,
+    "url": "https://dazzle.com.bd/product/motorola-edge-60",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F46852%2FMotorola-Edge-60-price-in-bangladesh-pantone-Shamrock.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Motorola Edge 60 Pro",
+    "price": 40490,
+    "regular_price": 51990,
+    "url": "https://dazzle.com.bd/product/motorola-edge-60-pro",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F46822%2FMotorola-Edge-60-Pro-price-in-bangladesh-Pantone-Dazzling-Blue.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "iQOO Z10 Turbo",
+    "price": 37899,
+    "regular_price": 44490,
+    "url": "https://dazzle.com.bd/product/iqoo-z10-turbo",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F46570%2FiQOO-Z10-Turbo-price-in-bangladesh-orange.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "iQOO Z10 Turbo Pro",
+    "price": 42490,
+    "regular_price": 43988,
+    "url": "https://dazzle.com.bd/product/iqoo-z10-turbo-pro",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F46549%2FiQOO-Z10-Turbo-pro-price-in-bangladesh-Gold.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Tecno Phantom V Flip Official",
+    "price": 59990,
+    "regular_price": 59999,
+    "url": "https://dazzle.com.bd/product/tecno-phantom-v-flip-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F41869%2FTecno-Phantom-V-Flip-Official-Price-in-bangladesh-Mystic-Dawn.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Samsung Galaxy F56",
+    "price": 39990,
+    "regular_price": 49990,
+    "url": "https://dazzle.com.bd/product/samsung-galaxy-f56",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F40402%2FSamsung-Galaxy-F56-Price-in-bangladesh-green.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Samsung Galaxy S25 Edge",
+    "price": 79990,
+    "regular_price": 143990,
+    "url": "https://dazzle.com.bd/product/samsung-galaxy-s25-edge",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F40270%2FSamsung-Galaxy-S25-Edge-Price-in-bangladesh-Titanium-Icyblue.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Tecno Spark 20 Pro Official",
+    "price": 19990,
+    "regular_price": 19999,
+    "url": "https://dazzle.com.bd/product/tecno-spark-20-pro-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F39483%2FTecno-SPARK-20-Pro-Official-Price-in-bangladesh.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Tecno Spark 20 Pro Plus Official",
+    "price": 26990,
+    "regular_price": 26999,
+    "url": "https://dazzle.com.bd/product/tecno-spark-20-pro-plus-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F39474%2FTecno-SPARK-20-Pro-Plus-Official-Price-in-bangladesh.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Tecno Camon 30 Official",
+    "price": 22990,
+    "regular_price": 22999,
+    "url": "https://dazzle.com.bd/product/tecno-camon-30-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F41445%2FTecno-CAMON-30-Official-Price-in-bangladesh0.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Tecno Camon 30 Premier Official",
+    "price": 69990,
+    "regular_price": 69999,
+    "url": "https://dazzle.com.bd/product/tecno-camon-30-premier-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F41471%2FTecno-CAMON-30-Premier-Official-Alps-Snowy-Silver.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Tecno Spark 20C Official",
+    "price": 11990,
+    "regular_price": 11999,
+    "url": "https://dazzle.com.bd/product/tecno-spark-20c-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F41509%2FTecno-Spark-20C-Official-Mystery-White-price-in-Bangladesh.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Tecno Camon 30S Official",
+    "price": 27990,
+    "regular_price": 27999,
+    "url": "https://dazzle.com.bd/product/tecno-camon-30s-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F41478%2FTecno-CAMON-30S-Official-Price-in-bangladesh-Dawn-Gold.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Tecno Spark 30 Pro Official",
+    "price": 19990,
+    "regular_price": 19999,
+    "url": "https://dazzle.com.bd/product/tecno-spark-30-pro-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F41711%2FTecno-SPARK-30-Pro-Official-Price-in-bangladesh-Arctic-Glow1.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Tecno Spark 30 Official",
+    "price": 17990,
+    "regular_price": 17999,
+    "url": "https://dazzle.com.bd/product/tecno-spark-30-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F39410%2FTecno-SPARK-30-Official-Price-in-bangladesh.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Tecno Spark Go 2024 Official",
+    "price": 9990,
+    "regular_price": 9999,
+    "url": "https://dazzle.com.bd/product/tecno-spark-go-2024-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F41720%2FTecno-Spark-Go-2024-Official-Price-in-bangladesh-Magic-Skin.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Tecno Spark 30C Official",
+    "price": 13990,
+    "regular_price": 13999,
+    "url": "https://dazzle.com.bd/product/tecno-spark-30c-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F39379%2FTecno-SPARK-30C-Official-Price-in-bangladesh.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Tecno Phantom V Fold2 Official",
+    "price": 139990,
+    "regular_price": 139999,
+    "url": "https://dazzle.com.bd/product/tecno-phantom-v-fold2-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F39374%2FPHANTOM-V-Fold2-5G-Official-Price-in-bangladesh.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Samsung M33 5G Official",
+    "price": 29990,
+    "regular_price": 29999,
+    "url": "https://dazzle.com.bd/product/samsung-m33-5g-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F39112%2FSamsung-M33-5G-official-Price-in-bangladesh.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Realme 14T",
+    "price": 24990,
+    "regular_price": 29990,
+    "url": "https://dazzle.com.bd/product/realme-14t",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F46432%2FRealme-14T-price-in-bangladesh-Lightning-Purple.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Vivo Y19",
+    "price": 14990,
+    "regular_price": 17990,
+    "url": "https://dazzle.com.bd/product/vivo-y19",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F45816%2Fvivo-Y19-Price-in-bangladesh-Majestic-Green.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Samsung Galaxy Z Flip4 Official",
+    "price": 79990,
+    "regular_price": 79999,
+    "url": "https://dazzle.com.bd/product/samsung-galaxy-z-flip4-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F39101%2FSamsung-Galaxy-Z-Flip-4-official-Price-in-bangladesh.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Realme C75",
+    "price": 19490,
+    "regular_price": 24490,
+    "url": "https://dazzle.com.bd/product/realme-c75",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F46406%2FRealme-C75-official-Price-in-bangladesh-Lightning-Gold.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "iQOO Neo 10R",
+    "price": 33990,
+    "regular_price": 43990,
+    "url": "https://dazzle.com.bd/product/iqoo-neo-10r",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F40167%2FiQOO-Neo-10R-Price-in-bangladesh-Raging-Blue.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "iPhone Air",
+    "price": 114444,
+    "regular_price": 169990,
+    "url": "https://dazzle.com.bd/product/iphone-air-price-in-bangladesh",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F63451%2FiPhone-Air-Price-in-Bangladesh-Sky-Blue.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Vivo S30 Pro Mini",
+    "price": 54490,
+    "regular_price": 88990,
+    "url": "https://dazzle.com.bd/product/vivo-s30-pro-mini",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F42350%2Fvivo-S30-Pro-Mini-Price-in-bangladesh-Blue.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Vivo S30",
+    "price": 43466,
+    "regular_price": 54990,
+    "url": "https://dazzle.com.bd/product/vivo-s30",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F42333%2Fvivo-S30-Price-in-bangladesh-Yellow.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Motorola Moto G86 Power",
+    "price": 27990,
+    "regular_price": 35490,
+    "url": "https://dazzle.com.bd/product/motorola-moto-g86-power",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F42301%2FMotorola-Moto-G86-power-Price-in-bangladesh-Pantone-Spellbound.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Motorola Moto G86",
+    "price": 48990,
+    "regular_price": 58990,
+    "url": "https://dazzle.com.bd/product/motorola-moto-g86",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F42284%2FMotorola-Moto-G86-Price-in-bangladesh-Pantone-Cosmic-Sky.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Motorola Moto G56",
+    "price": 38990,
+    "regular_price": 48990,
+    "url": "https://dazzle.com.bd/product/motorola-moto-g56",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F42259%2FMotorola-Moto-G56-Price-in-bangladesh-pantone-gray-mist.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Oppo Reno 14",
+    "price": 39989,
+    "regular_price": 51290,
+    "url": "https://dazzle.com.bd/product/oppo-reno14",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F40646%2FOppo-Reno14-Price-in-bangladesh-white.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Tecno Camon 30 Official",
+    "price": 22990,
+    "regular_price": 22999,
+    "url": "https://dazzle.com.bd/product/tecno-camon-30-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F41445%2FTecno-CAMON-30-Official-Price-in-bangladesh0.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Tecno Spark 20 Pro Plus Official",
+    "price": 26990,
+    "regular_price": 26999,
+    "url": "https://dazzle.com.bd/product/tecno-spark-20-pro-plus-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F39474%2FTecno-SPARK-20-Pro-Plus-Official-Price-in-bangladesh.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Tecno Spark 20 Pro Official",
+    "price": 19990,
+    "regular_price": 19999,
+    "url": "https://dazzle.com.bd/product/tecno-spark-20-pro-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F39483%2FTecno-SPARK-20-Pro-Official-Price-in-bangladesh.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Samsung Galaxy S25 Edge",
+    "price": 79990,
+    "regular_price": 143990,
+    "url": "https://dazzle.com.bd/product/samsung-galaxy-s25-edge",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F40270%2FSamsung-Galaxy-S25-Edge-Price-in-bangladesh-Titanium-Icyblue.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Samsung Galaxy F56",
+    "price": 39990,
+    "regular_price": 49990,
+    "url": "https://dazzle.com.bd/product/samsung-galaxy-f56",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F40402%2FSamsung-Galaxy-F56-Price-in-bangladesh-green.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Samsung Galaxy A26 Official",
+    "price": 33999,
+    "regular_price": 37499,
+    "url": "https://dazzle.com.bd/product/samsung-galaxy-a26-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F42633%2FSamsung-Galaxy-A26-Official-Price-in-bangladesh-light-green.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Samsung Galaxy M15 Official",
+    "price": 23990,
+    "regular_price": 24999,
+    "url": "https://dazzle.com.bd/product/samsung-galaxy-m15-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F42626%2FSamsung-Galaxy-M15-Official-Price-in-bangladesh-Light-Blue.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Realme C73",
+    "price": 14990,
+    "regular_price": 19990,
+    "url": "https://dazzle.com.bd/product/realme-c73",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F42555%2FRealme-C73-Price-in-bangladesh-Jade-Green.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Realme C71",
+    "price": 15899,
+    "regular_price": 19999,
+    "url": "https://dazzle.com.bd/product/realme-c71",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F42548%2FRealme-C71-Price-in-bangladesh-lily-white.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Tecno Pova Curve",
+    "price": 25490,
+    "regular_price": 31990,
+    "url": "https://dazzle.com.bd/product/tecno-pova-curve",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F42441%2FTecno-Pova-Curve-Price-in-bangladesh-Magic-Silver.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Samsung A36 Official",
+    "price": 40999,
+    "regular_price": 42999,
+    "url": "https://dazzle.com.bd/product/samsung-a36-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F42408%2FSamsung-A36-5G-Official-Black-price-in-Bangladesh-(2).jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Realme Neo7 Turbo",
+    "price": 47990,
+    "regular_price": 57990,
+    "url": "https://dazzle.com.bd/product/realme-neo7-turbo",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F42322%2FRealme-Neo7-Turbo-Price-in-bangladesh-Silver.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Realme GT 7T",
+    "price": 59990,
+    "regular_price": 69990,
+    "url": "https://dazzle.com.bd/product/realme-gt-7t",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F42208%2FRealme-GT-7T-Price-in-bangladesh-Racing-Yellow.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Oppo A5x",
+    "price": 13490,
+    "regular_price": 18490,
+    "url": "https://dazzle.com.bd/product/oppo-a5x",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F40681%2FOppo-A5x-Price-in-bangladesh-Laser-White.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Oppo Reno14 Pro",
+    "price": 51990,
+    "regular_price": 68500,
+    "url": "https://dazzle.com.bd/product/oppo-reno14-pro",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F40665%2FOppo-Reno14-Pro-Price-in-bangladesh-Purple.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Motorola Edge 2025",
+    "price": 74990,
+    "regular_price": 89990,
+    "url": "https://dazzle.com.bd/product/motorola-edge-2025",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F42203%2FMotorola-Edge-2025-Price-in-bangladesh-Deep-forest-1.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "iQOO Z10 Turbo Pro",
+    "price": 42490,
+    "regular_price": 43988,
+    "url": "https://dazzle.com.bd/product/iqoo-z10-turbo-pro",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F46549%2FiQOO-Z10-Turbo-pro-price-in-bangladesh-Gold.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "iQOO Z10 Turbo",
+    "price": 37899,
+    "regular_price": 44490,
+    "url": "https://dazzle.com.bd/product/iqoo-z10-turbo",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F46570%2FiQOO-Z10-Turbo-price-in-bangladesh-orange.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Motorola Edge 60 Pro",
+    "price": 40490,
+    "regular_price": 51990,
+    "url": "https://dazzle.com.bd/product/motorola-edge-60-pro",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F46822%2FMotorola-Edge-60-Pro-price-in-bangladesh-Pantone-Dazzling-Blue.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Motorola Edge 60",
+    "price": 30490,
+    "regular_price": 39993,
+    "url": "https://dazzle.com.bd/product/motorola-edge-60",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F46852%2FMotorola-Edge-60-price-in-bangladesh-pantone-Shamrock.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Motorola Edge 60 Fusion",
+    "price": 30990,
+    "regular_price": 45399,
+    "url": "https://dazzle.com.bd/product/motorola-edge-60-fusion",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F46835%2FMotorola-Edge-60-Fusion-price-in-Bangladesh-Pantone-Amazonite.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Xiaomi Poco C71",
+    "price": 10490,
+    "regular_price": 13990,
+    "url": "https://dazzle.com.bd/product/xiaomi-poco-c71",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F46673%2FPoco-C71-price-in-Bangladesh-Cool-Blue.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Realme C75 5G",
+    "price": 21990,
+    "regular_price": 26990,
+    "url": "https://dazzle.com.bd/product/realme-c75-5g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F46415%2FRealme-C75-5G-Price-in-bangladesh-Lily-White.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Samsung Galaxy Z Fold4 Official",
+    "price": 99990,
+    "regular_price": 99999,
+    "url": "https://dazzle.com.bd/product/samsung-galaxy-z-fold4-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F42150%2FSamsung-Galaxy-Z-Fold4-official-Price-in-bangladesh-beige.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Vivo V50 Lite Official",
+    "price": 29990,
+    "regular_price": 29999,
+    "url": "https://dazzle.com.bd/product/vivo-v50-lite-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F39143%2FVivo-V50-Lite-official-Price-in-bangladesh.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Samsung M14 5G Official",
+    "price": 31990,
+    "regular_price": 31999,
+    "url": "https://dazzle.com.bd/product/samsung-m14-5g-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F39121%2FSamsung-M14-5G-official-Price-in-bangladesh.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Samsung M33 5G Official",
+    "price": 29990,
+    "regular_price": 29999,
+    "url": "https://dazzle.com.bd/product/samsung-m33-5g-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F39112%2FSamsung-M33-5G-official-Price-in-bangladesh.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Samsung Galaxy Z Flip4 Official",
+    "price": 79990,
+    "regular_price": 79999,
+    "url": "https://dazzle.com.bd/product/samsung-galaxy-z-flip4-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F39101%2FSamsung-Galaxy-Z-Flip-4-official-Price-in-bangladesh.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Vivo Y19",
+    "price": 14990,
+    "regular_price": 17990,
+    "url": "https://dazzle.com.bd/product/vivo-y19",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F45816%2Fvivo-Y19-Price-in-bangladesh-Majestic-Green.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Realme 14T",
+    "price": 24990,
+    "regular_price": 29990,
+    "url": "https://dazzle.com.bd/product/realme-14t",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F46432%2FRealme-14T-price-in-bangladesh-Lightning-Purple.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Samsung S25 Ultra Official",
+    "price": 199999,
+    "regular_price": 236999,
+    "url": "https://dazzle.com.bd/product/samsung-s25-ultra-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F36114%2FSamsung-S25-Ultra-Official-Price-in-Bangladesh.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Samsung A55 5G Official",
+    "price": 78990,
+    "regular_price": 78999,
+    "url": "https://dazzle.com.bd/product/samsung-a55-5g-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F36050%2FSamsung-A55-5G-Official-Price-in-Bangladesh.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Samsung F13 Official",
+    "price": 28990,
+    "regular_price": 28999,
+    "url": "https://dazzle.com.bd/product/samsung-f13-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F36059%2FSamsung-F13-Official-Price-in-Bangladesh.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Samsung S23 FE Official",
+    "price": 109990,
+    "regular_price": 109999,
+    "url": "https://dazzle.com.bd/product/samsung-s23-fe-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F36066%2FSamsung-S23-FE-Official-Price-in-Bangladesh.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Samsung S24 FE Official",
+    "price": 79999,
+    "regular_price": 132199,
+    "url": "https://dazzle.com.bd/product/samsung-s24-fe-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F36071%2FSamsung-S24-FE-Official-Price-in-Bangladesh.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Samsung S23 Ultra Official",
+    "price": 199990,
+    "regular_price": 199999,
+    "url": "https://dazzle.com.bd/product/samsung-s23-ultra-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F36081%2FSamsung-S23-Ultra-Official-Price-in-Bangladesh.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Samsung S24 Ultra Official",
+    "price": 243990,
+    "regular_price": 243999,
+    "url": "https://dazzle.com.bd/product/samsung-s24-ultra-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F36091%2FSamsung-S24-Ultra-Official-Price-in-Bangladesh.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Samsung S25 Plus Official",
+    "price": 139999,
+    "regular_price": 181999,
+    "url": "https://dazzle.com.bd/product/samsung-s25-plus-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F36100%2FSamsung-S25-Plus-Official-Price-in-Bangladesh.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Samsung Z Fold6 Official",
+    "price": 315990,
+    "regular_price": 315999,
+    "url": "https://dazzle.com.bd/product/samsung-z-fold6-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F36142%2FSamsung-Z-Fold6-Official-Price-in-Bangladesh.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Samsung Z Flip6 Official",
+    "price": 124999,
+    "regular_price": 208999,
+    "url": "https://dazzle.com.bd/product/samsung-z-flip6-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F36135%2FSamsung-Z-Flip6-Official-Price-in-Bangladesh.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Motorola Edge 60 Fusion",
+    "price": 30990,
+    "regular_price": 45399,
+    "url": "https://dazzle.com.bd/product/motorola-edge-60-fusion",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F46835%2FMotorola-Edge-60-Fusion-price-in-Bangladesh-Pantone-Amazonite.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Xiaomi Poco C71",
+    "price": 10490,
+    "regular_price": 13990,
+    "url": "https://dazzle.com.bd/product/xiaomi-poco-c71",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F46673%2FPoco-C71-price-in-Bangladesh-Cool-Blue.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Motorola Edge 60 Stylus",
+    "price": 29490,
+    "regular_price": 44492,
+    "url": "https://dazzle.com.bd/product/motorola-edge-60-stylus",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F43532%2FMotorola-Edge-60-Stylus-Price-in-bangladesh-Pantone-Gibraltar-sea1.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Samsung A04 Official",
+    "price": 10999,
+    "regular_price": 15999,
+    "url": "https://dazzle.com.bd/product/samsung-a04-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F35988%2FSamsung-A04-Official-Price-in-Bangladesh.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Samsung A04s Official",
+    "price": 20990,
+    "regular_price": 20999,
+    "url": "https://dazzle.com.bd/product/samsung-a04s-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F35998%2FSamsung-A04s-Official-Price-in-Bangladesh.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Samsung A16 5G Official",
+    "price": 22999,
+    "regular_price": 23999,
+    "url": "https://dazzle.com.bd/product/samsung-a16-5g-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F36025%2FSamsung-A16-5G-Official-Price-in-Bangladesh.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Samsung A35 5G Official",
+    "price": 62190,
+    "regular_price": 62199,
+    "url": "https://dazzle.com.bd/product/samsung-a35-5g-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F36041%2FSamsung-A35-5G-Official-Price-in-Bangladesh.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Samsung A55 5G Official",
+    "price": 78990,
+    "regular_price": 78999,
+    "url": "https://dazzle.com.bd/product/samsung-a55-5g-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F36050%2FSamsung-A55-5G-Official-Price-in-Bangladesh.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Samsung F13 Official",
+    "price": 28990,
+    "regular_price": 28999,
+    "url": "https://dazzle.com.bd/product/samsung-f13-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F36059%2FSamsung-F13-Official-Price-in-Bangladesh.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Samsung S23 FE Official",
+    "price": 109990,
+    "regular_price": 109999,
+    "url": "https://dazzle.com.bd/product/samsung-s23-fe-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F36066%2FSamsung-S23-FE-Official-Price-in-Bangladesh.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Samsung S24 FE Official",
+    "price": 79999,
+    "regular_price": 132199,
+    "url": "https://dazzle.com.bd/product/samsung-s24-fe-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F36071%2FSamsung-S24-FE-Official-Price-in-Bangladesh.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Samsung S23 Ultra Official",
+    "price": 199990,
+    "regular_price": 199999,
+    "url": "https://dazzle.com.bd/product/samsung-s23-ultra-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F36081%2FSamsung-S23-Ultra-Official-Price-in-Bangladesh.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Samsung S24 Ultra Official",
+    "price": 243990,
+    "regular_price": 243999,
+    "url": "https://dazzle.com.bd/product/samsung-s24-ultra-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F36091%2FSamsung-S24-Ultra-Official-Price-in-Bangladesh.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Samsung S25 Plus Official",
+    "price": 139999,
+    "regular_price": 181999,
+    "url": "https://dazzle.com.bd/product/samsung-s25-plus-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F36100%2FSamsung-S25-Plus-Official-Price-in-Bangladesh.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Samsung S25 Ultra Official",
+    "price": 199999,
+    "regular_price": 236999,
+    "url": "https://dazzle.com.bd/product/samsung-s25-ultra-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F36114%2FSamsung-S25-Ultra-Official-Price-in-Bangladesh.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Samsung Z Flip5 Official",
+    "price": 159990,
+    "regular_price": 159999,
+    "url": "https://dazzle.com.bd/product/samsung-z-flip5-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F36123%2FSamsung-Z-Flip5-Official-Price-in-Bangladesh.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Samsung Z Fold5 Official",
+    "price": 306990,
+    "regular_price": 306999,
+    "url": "https://dazzle.com.bd/product/samsung-z-fold5-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F36128%2FSamsung-Z-Fold5-Official-Price-in-Bangladesh.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Samsung Z Flip6 Official",
+    "price": 124999,
+    "regular_price": 208999,
+    "url": "https://dazzle.com.bd/product/samsung-z-flip6-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F36135%2FSamsung-Z-Flip6-Official-Price-in-Bangladesh.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Samsung Z Fold6 Official",
+    "price": 315990,
+    "regular_price": 315999,
+    "url": "https://dazzle.com.bd/product/samsung-z-fold6-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F36142%2FSamsung-Z-Fold6-Official-Price-in-Bangladesh.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Motorola Moto G Stylus 5G (2025)",
+    "price": 55990,
+    "regular_price": 75990,
+    "url": "https://dazzle.com.bd/product/motorola-moto-g-stylus-5g-2025",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F47022%2FMotorola-Moto-G-Stylus-5G-2025-price-in-Bangladesh-Pantone-Surf-the-Web.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Samsung XCover7 Pro",
+    "price": 94990,
+    "regular_price": 114990,
+    "url": "https://dazzle.com.bd/product/samsung-xcover7-pro",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F44619%2FUntitled-design(1666).jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Samsung Galaxy M56",
+    "price": 49990,
+    "regular_price": 59990,
+    "url": "https://dazzle.com.bd/product/samsung-m56",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F44485%2FSamsung-M56-price-in-Bangladesh-Light-Green.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Infinix Note 50 Pro Plus",
+    "price": 58990,
+    "regular_price": 73990,
+    "url": "https://dazzle.com.bd/product/infinix-note-50-pro-plus",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F61617%2FInfinix-Note-50-Pro-Plus-price-in-Bangladesh-Titanium-Gray.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "iQOO Z10",
+    "price": 29777,
+    "regular_price": 38490,
+    "url": "https://dazzle.com.bd/product/iqoo-z10",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F49529%2FiQOO-Z10x-price-in-Bangladesh-Glacier-Silver.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Samsung Galaxy S23 5G",
+    "price": 61990,
+    "regular_price": 74990,
+    "url": "https://dazzle.com.bd/product/samsung-galaxy-s23-5g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F47881%2FSamsung-Galaxy-S23-price-in-Bangladesh-Lavender.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Samsung Galaxy A16",
+    "price": 16990,
+    "regular_price": 26990,
+    "url": "https://dazzle.com.bd/product/samsung-galaxy-a16",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F44590%2FUntitled-design(1662).jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Samsung Galaxy C55 5G",
+    "price": 45990,
+    "regular_price": 53990,
+    "url": "https://dazzle.com.bd/product/samsung-galaxy-c55-5g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F49105%2FSamsung-Galaxy-C55-price-in-Bangladesh-Orange.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Samsung Galaxy F55 5G",
+    "price": 28990,
+    "regular_price": 38990,
+    "url": "https://dazzle.com.bd/product/samsung-galaxy-f55-5g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F49124%2FSamsung-Galaxy-F55-price-in-Bangladesh-Apricot.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Samsung Galaxy Z Flip 5 5G",
+    "price": 72990,
+    "regular_price": 76990,
+    "url": "https://dazzle.com.bd/product/samsung-galaxy-z-flip-5-5g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F49138%2FSamsung-Galaxy-Z-Flip-5-5G-price-in-Bangladesh-Blue.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Google Pixel 9 5G",
+    "price": 69500,
+    "regular_price": 100000,
+    "url": "https://dazzle.com.bd/product/google-pixel-9",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F45425%2FGoogle-Pixel-9-price-in-Bangladesh-Obsidian.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Google Pixel 9 Pro Fold",
+    "price": 146990,
+    "regular_price": 221000,
+    "url": "https://dazzle.com.bd/product/google-pixel-9-pro-fold",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F45377%2FGoogle-Pixel-9-pro-fold-price-in-Bangladesh-Porcelain.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Google Pixel 8a",
+    "price": 46490,
+    "regular_price": 69990,
+    "url": "https://dazzle.com.bd/product/google-pixel-8a",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F45363%2FGoogle-Pixel-8a-price-in-Bangladesh-Aloe.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Samsung Galaxy S22 5G",
+    "price": 59790,
+    "regular_price": 72990,
+    "url": "https://dazzle.com.bd/product/samsung-galaxy-s22-5g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F49158%2FSamsung-Galaxy-s22-price-in-Bangladesh-Bora-Purple.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Samsung Galaxy S22 Plus 5G",
+    "price": 69790,
+    "regular_price": 89790,
+    "url": "https://dazzle.com.bd/product/samsung-galaxy-s22-plus-5g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F49187%2FSamsung-Galaxy-s22-plus-price-in-Bangladesh-white.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Samsung Galaxy S23 Plus 5G",
+    "price": 79990,
+    "regular_price": 89990,
+    "url": "https://dazzle.com.bd/product/samsung-galaxy-s23-plus-5g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F47900%2FSamsung-Galaxy-S23-plus-price-in-Bangladesh-Lime.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Samsung Galaxy A14",
+    "price": 19990,
+    "regular_price": 24990,
+    "url": "https://dazzle.com.bd/product/samsung-galaxy-a14",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F44636%2FUntitled-design(1662).jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Samsung Galaxy A04",
+    "price": 18990,
+    "regular_price": 22990,
+    "url": "https://dazzle.com.bd/product/samsung-galaxy-a04",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F44680%2FSamsung-Galaxy-A04-Price-in-bangladesh-Copper.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Samsung Galaxy A04s",
+    "price": 19990,
+    "regular_price": 23990,
+    "url": "https://dazzle.com.bd/product/samsung-galaxy-a04s",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F44686%2FSamsung-Galaxy-A04s-Price-in-bangladesh-White.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Motorola Moto G35 5G",
+    "price": 18500,
+    "regular_price": 27990,
+    "url": "https://dazzle.com.bd/product/motorola-moto-g35-5g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F52953%2FMotorola-Moto-G35-5G-price-in-Bangladesh-Leaf-Green.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Samsung Galaxy A23 (Official)",
+    "price": 32490,
+    "regular_price": 32499,
+    "url": "https://dazzle.com.bd/product/samsung-galaxy-a23-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F35464%2FSamsung-Galaxy-A23-Official-Price-in-Bangladesh.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Samsung Galaxy A24 (Official)",
+    "price": 39990,
+    "regular_price": 39999,
+    "url": "https://dazzle.com.bd/product/samsung-galaxy-a24-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F35483%2FSamsung-Galaxy-A24-Official-Price-in-Bangladesh.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Samsung Galaxy A33 5G (Official)",
+    "price": 28990,
+    "regular_price": 30999,
+    "url": "https://dazzle.com.bd/product/samsung-galaxy-a33-5g-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F35563%2FSamsung-Galaxy-A33-5g-Official-Price-in-Bangladesh.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Realme P1 Speed 5G",
+    "price": 26990,
+    "regular_price": 27990,
+    "url": "https://dazzle.com.bd/product/realme-p1-speed-5g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F49607%2FRealme-P1-Speed-5G-price-in-Bangladesh-Brushed-Blue.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Realme 13 Plus 5G",
+    "price": 31990,
+    "regular_price": 36990,
+    "url": "https://dazzle.com.bd/product/realme-13-plus-5g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F49588%2FRealme-13-plus-5G-price-in-Bangladesh-victory-gold.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Realme C63 5G",
+    "price": 18990,
+    "regular_price": 21990,
+    "url": "https://dazzle.com.bd/product/realme-c63-5g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F51842%2FRealme-C63-5G-price-in-Bangladesh-forest-green.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Realme 13",
+    "price": 22490,
+    "regular_price": 26990,
+    "url": "https://dazzle.com.bd/product/realme-13-4g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F51896%2FRealme-13-price-in-Bangladesh-Blue.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Realme 13 Pro Plus 5G",
+    "price": 32990,
+    "regular_price": 47490,
+    "url": "https://dazzle.com.bd/product/realme-13-pro-plus-5g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F52357%2FRealme-13-Pro-Plus-5G-price-in-Bangladesh-Emerald-Green.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Realme 13 Pro 5G",
+    "price": 32990,
+    "regular_price": 37990,
+    "url": "https://dazzle.com.bd/product/realme-13-pro-5g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F49985%2FRealme-13-Pro-price-in-Bangladesh-Monet-Purple.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Realme Narzo 70x 5G",
+    "price": 18490,
+    "regular_price": 22990,
+    "url": "https://dazzle.com.bd/product/realme-narzo-70x-5g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F49561%2FRealme-Narzo-70x-price-in-Bangladesh-Ice-Blue.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Realme GT6 5G",
+    "price": 56990,
+    "regular_price": 59990,
+    "url": "https://dazzle.com.bd/product/realme-gt-6-5g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F49643%2FRealme-GT6-price-in-Bangladesh-Fluid-Silver.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Realme Narzo 70 5G",
+    "price": 25990,
+    "regular_price": 29990,
+    "url": "https://dazzle.com.bd/product/realme-narzo-70-5g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F49648%2FRealme-Narzo-70-price-in-Bangladesh-Olive-Green.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Realme C63",
+    "price": 16190,
+    "regular_price": 18190,
+    "url": "https://dazzle.com.bd/product/realme-c63-4g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F49653%2FRealme-C63-price-in-Bangladesh-Jade-Green.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Realme Narzo 60 5G",
+    "price": 23999,
+    "regular_price": 25999,
+    "url": "https://dazzle.com.bd/product/realme-narzo-60-5g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F49660%2FRealme-Narzo-60-price-in-Bangladesh-1.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Realme Narzo 50",
+    "price": 15999,
+    "regular_price": 17999,
+    "url": "https://dazzle.com.bd/product/realme-narzo-50",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F49668%2FRealme-Narzo-50-price-in-Bangladesh-Speed-Blue.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Realme C65",
+    "price": 18499,
+    "regular_price": 18999,
+    "url": "https://dazzle.com.bd/product/realme-c65-4g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F49673%2FRealme-C65-price-in-Bangladesh-Purple.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Realme Narzo N55",
+    "price": 14999,
+    "regular_price": 17999,
+    "url": "https://dazzle.com.bd/product/realme-narzo-n55",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F49610%2FRealme-Narzo-n55-price-in-Bangladesh-Prime-Blue.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Realme Narzo 50 Pro 5G",
+    "price": 25499,
+    "regular_price": 27499,
+    "url": "https://dazzle.com.bd/product/realme-narzo-50-pro-5g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F49596%2FRealme-Narzo-50-Pro-price-in-Bangladesh-Hyper-Black.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Realme C65 5G",
+    "price": 15990,
+    "regular_price": 19990,
+    "url": "https://dazzle.com.bd/product/realme-c65-5g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F49579%2FRealme-C65-5G-price-in-Bangladesh-Feather-Green.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Realme Narzo 60 Pro 5G",
+    "price": 32999,
+    "regular_price": 37999,
+    "url": "https://dazzle.com.bd/product/realme-narzo-60-pro-5g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F49571%2FRealme-Narzo-60-pro-price-in-Bangladesh-Mars-Orange.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Realme GT5 5G",
+    "price": 57999,
+    "regular_price": 60999,
+    "url": "https://dazzle.com.bd/product/realme-gt5-5g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F49693%2FRealme-GT5-price-in-Bangladesh-Silver.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Realme C33",
+    "price": 12799,
+    "regular_price": 12999,
+    "url": "https://dazzle.com.bd/product/realme-c33",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F49686%2FRealme-C33-price-in-Bangladesh-Sandy-Gold.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Vivo Y17s",
+    "price": 13690,
+    "regular_price": 15990,
+    "url": "https://dazzle.com.bd/product/vivo-y17s",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F48867%2FVivo-Y17s-price-in-Bangladesh-Forest-Green.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Oppo A38 Official",
+    "price": 14990,
+    "regular_price": 14999,
+    "url": "https://dazzle.com.bd/product/oppo-a38-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F35516%2FOPPO-Reno-A38-(Official)-price-in-Bangladesh.png&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Vivo S19 Pro 5G",
+    "price": 55990,
+    "regular_price": 65990,
+    "url": "https://dazzle.com.bd/product/vivo-s19-pro-5g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F51494%2FVivo-S19-Pro-5G-Price-in-Bangladesh-Gray.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Vivo T3 Lite 5G",
+    "price": 22990,
+    "regular_price": 27990,
+    "url": "https://dazzle.com.bd/product/vivo-t3-lite-5g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F49543%2FVivo-T3-Lite-5G-Majestic-Black-Price-in-Bangladesh.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Oppo A3 (Official)",
+    "price": 20990,
+    "regular_price": 20999,
+    "url": "https://dazzle.com.bd/product/oppo-a3-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F35484%2FOppo-A3-(Official)-price-in-Bangladesh-(4).png&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Oppo A57 (Official)",
+    "price": 16990,
+    "regular_price": 16999,
+    "url": "https://dazzle.com.bd/product/oppo-a57-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F35491%2FOFFICIAL-(3).png&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Vivo V40 Lite 5G",
+    "price": 32990,
+    "regular_price": 37990,
+    "url": "https://dazzle.com.bd/product/vivo-v40-lite-5g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F51502%2FVivo-V40-Lite-5G-Price-in-Bangladesh-Classy-Brown.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Vivo X100 Ultra 5G",
+    "price": 120990,
+    "regular_price": 130990,
+    "url": "https://dazzle.com.bd/product/vivo-x100-ultra-5g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F51362%2FVivo-X100-Ultra-5G-Price-in-Bangladesh-titanium.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Vivo X100s 5G",
+    "price": 70990,
+    "regular_price": 80990,
+    "url": "https://dazzle.com.bd/product/vivo-x100s-5g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F51508%2FVivo-X100s-5G-Price-in-Bangladesh-Green.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "OPPO Reno12 F (Official)",
+    "price": 27990,
+    "regular_price": 27999,
+    "url": "https://dazzle.com.bd/product/oppo-reno12-f-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F35512%2FOPPO-Reno-12-F-(Official)-price-in-Bangladesh-(3).png&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Vivo X100s Pro 5G",
+    "price": 111990,
+    "regular_price": 121990,
+    "url": "https://dazzle.com.bd/product/vivo-x100s-pro-5g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F51520%2FVivo-X100s-Pro-5G-Price-in-Bangladesh-Titanium.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Vivo X200 5G",
+    "price": 69990,
+    "regular_price": 89390,
+    "url": "https://dazzle.com.bd/product/vivo-x200-5g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F49965%2FVivo-X200-5G-Price-in-Bangladesh-aurora-Green.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Google Pixel 9 Pro",
+    "price": 93990,
+    "regular_price": 95990,
+    "url": "https://dazzle.com.bd/product/google-pixel-9-pro",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F45334%2FGoogle-Pixel-9-pro-price-in-Bangladesh-Obsidian.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Vivo X200 Pro 5G",
+    "price": 81490,
+    "regular_price": 109899,
+    "url": "https://dazzle.com.bd/product/vivo-x200-pro-5g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F51427%2FVivo-X200-Pro-5G-Price-in-Bangladesh-blue.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Vivo X200 Pro Mini 5G",
+    "price": 69990,
+    "regular_price": 106990,
+    "url": "https://dazzle.com.bd/product/vivo-x200-pro-mini-5g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F51436%2FVivo-X200-Pro-Mini-5G-Price-in-Bangladesh-Pink.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Vivo V30 SE 5G",
+    "price": 30990,
+    "regular_price": 34990,
+    "url": "https://dazzle.com.bd/product/vivo-v30-se-5g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F49540%2FVivo-V30-SE-5G-price-in-Bangladesh-Leather-Purple.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Vivo Y18e",
+    "price": 12990,
+    "regular_price": 17990,
+    "url": "https://dazzle.com.bd/product/vivo-y18e",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F48954%2FVivo-Y18e-price-in-Bangladesh-Gem-Green.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Vivo Y28s 5G",
+    "price": 20990,
+    "regular_price": 24990,
+    "url": "https://dazzle.com.bd/product/vivo-y28s-5g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F48942%2FVivo-Y28s-5G-price-in-Bangladesh-mocha-brown.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Vivo Y100",
+    "price": 30990,
+    "regular_price": 34990,
+    "url": "https://dazzle.com.bd/product/vivo-y100-4g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F48935%2FVivo-Y100-price-in-Bangladesh-green.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Vivo Y200 GT 5G",
+    "price": 30990,
+    "regular_price": 34990,
+    "url": "https://dazzle.com.bd/product/vivo-y200-gt-5g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F48924%2FVivo-Y200-gt-price-in-Bangladesh-Black.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Vivo Y200t 5G",
+    "price": 20990,
+    "regular_price": 25990,
+    "url": "https://dazzle.com.bd/product/vivo-y200t-5g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F48913%2FVivo-Y200t-price-in-Bangladesh-Blue.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Vivo T3 Pro 5G",
+    "price": 38990,
+    "regular_price": 43990,
+    "url": "https://dazzle.com.bd/product/vivo-t3-pro-5g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F48900%2FVivo-T3-Pro-price-in-Bangladesh-Sandstone-Orange.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Vivo T3 Ultra 5G",
+    "price": 40990,
+    "regular_price": 45990,
+    "url": "https://dazzle.com.bd/product/vivo-t3-ultra-5g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F48886%2FVivo-T3-Ultra-price-in-Bangladesh-Frost-Green.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Vivo V40e 5G",
+    "price": 38990,
+    "regular_price": 48990,
+    "url": "https://dazzle.com.bd/product/vivo-v40e-5g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F51547%2FVivo-V40e-5G-Price-in-Bangladesh-Royal-Bronze.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Vivo Y03t",
+    "price": 10490,
+    "regular_price": 10499,
+    "url": "https://dazzle.com.bd/product/vivo-y03t",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F48876%2FVivo-Y03t-price-in-Bangladesh-gem-green.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Vivo Y37 5G",
+    "price": 20990,
+    "regular_price": 25990,
+    "url": "https://dazzle.com.bd/product/vivo-y37-5g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F48789%2FVivo-Y37-5G-Price-in-Bangladesh-Ocean-Blue.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Realme GT Neo 6 SE 5G",
+    "price": 37399,
+    "regular_price": 40399,
+    "url": "https://dazzle.com.bd/product/realme-gt-neo6-se-5g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F49550%2FRealme-GT-Neo-6-SE-price-in-Bangladesh-Green.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Realme Narzo N63",
+    "price": 12990,
+    "regular_price": 17990,
+    "url": "https://dazzle.com.bd/product/realme-narzo-n63",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F49621%2FRealme-Narzo-N63-price-in-Bangladesh-Leather-Blue.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Motorola Moto S50 5G",
+    "price": 27990,
+    "regular_price": 45990,
+    "url": "https://dazzle.com.bd/product/motorola-moto-s50",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F48972%2FMotorola-Moto-S50-price-in-Bangladesh-Nautical-Blue.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Motorola Razr 5G 2024",
+    "price": 85990,
+    "regular_price": 95990,
+    "url": "https://dazzle.com.bd/product/motorola-razr-2024",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F52729%2FMotorola-razr-2024-price-in-Bangladesh-Spritz-Orange.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Motorola Razr 50 5G",
+    "price": 60990,
+    "regular_price": 65990,
+    "url": "https://dazzle.com.bd/product/motorola-razr-50",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F48982%2FMotorola-Razr-50-5G-price-in-Bangladesh-Beach-Sand.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Motorola Moto E14",
+    "price": 14990,
+    "regular_price": 16990,
+    "url": "https://dazzle.com.bd/product/motorola-moto-e14",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F52714%2FMotorola-Moto-E14-price-in-Bangladesh-Pastel-Purple.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Tecno Pova 6 Neo 5G",
+    "price": 21999,
+    "regular_price": 24999,
+    "url": "https://dazzle.com.bd/product/tecno-pova-6-neo-5g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F63262%2FTecno-Pova-6-Neo-5G-Price-in-Bangladesh-Azure-Sky.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "iQOO Z7s 5G",
+    "price": 21999,
+    "regular_price": 35000,
+    "url": "https://dazzle.com.bd/product/iqoo-z7s-5g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F50412%2FiQOO-Z7s-price-in-bangladesh-Norway-Blue.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "iQOO Z9s 5G",
+    "price": 28499,
+    "regular_price": 41990,
+    "url": "https://dazzle.com.bd/product/iqoo-z9s-5g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F50483%2FiQOO-Z9s-price-in-bangladesh-Titanium-Matte.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "iQOO Z9 Turbo 5G",
+    "price": 30990,
+    "regular_price": 42990,
+    "url": "https://dazzle.com.bd/product/iqoo-z9-turbo-5g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F46623%2FiQOO-Z9-Turbo-Price-in-Bangladesh-Mint.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "iQOO 13 5G",
+    "price": 68166,
+    "regular_price": 89990,
+    "url": "https://dazzle.com.bd/product/iqoo-13-5g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F78430%2FiQOO-13-5G-Price-in-Bangladesh--(2).jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Google Pixel 6",
+    "price": 27777,
+    "regular_price": 39990,
+    "url": "https://dazzle.com.bd/product/google-pixel-6",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F45421%2FGoogle-Pixel-6-price-in-Bangladesh-Kinda-Coral.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Samsung Galaxy S25 Ultra 5G",
+    "price": 102989,
+    "regular_price": 189990,
+    "url": "https://dazzle.com.bd/product/samsung-galaxy-s25-ultra-5g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F53606%2F1Samsung-S25-Ultra-Price-in-Bangladesh-Titanium-Black.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Xiaomi Poco X7 Pro 5G",
+    "price": 32490,
+    "regular_price": 44490,
+    "url": "https://dazzle.com.bd/product/xiaomi-poco-x7-pro-5g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F46156%2FPoco-X7-Pro-price-in-Bangladesh-Yellow.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Samsung Galaxy S25 Plus 5G",
+    "price": 98990,
+    "regular_price": 132990,
+    "url": "https://dazzle.com.bd/product/samsung-galaxy-s25-plus",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F41770%2FUntitled-design-(78)-(1).jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Samsung Galaxy A36 5G",
+    "price": 29192,
+    "regular_price": 39990,
+    "url": "https://dazzle.com.bd/product/samsung-galaxy-a36",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F44545%2FSamsung-Galaxy-A36-5G-price-in-bangladesh-White.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Samsung Galaxy A26 5G",
+    "price": 26290,
+    "regular_price": 39992,
+    "url": "https://dazzle.com.bd/product/samsung-galaxy-a26",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F44469%2FSamsung-Galaxy-A26-Price-in-bangladesh.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Samsung Galaxy S25 5G",
+    "price": 73888,
+    "regular_price": 126990,
+    "url": "https://dazzle.com.bd/product/samsung-galaxy-s25-5g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F48254%2FSamsung-Galaxy-S25-price-in-Bangladesh-Blue-Black.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Motorola Moto G05",
+    "price": 12490,
+    "regular_price": 15990,
+    "url": "https://dazzle.com.bd/product/motorola-moto-g05",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F50511%2FMotorola-Moto-G05-price-in-Bangladesh-Forest-Green.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Realme Note 60x Official",
+    "price": 12999,
+    "regular_price": 13000,
+    "url": "https://dazzle.com.bd/product/realme-note-60x-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F106304%2FRealme-Note-60x-Official-price-in-bangladesh.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Motorola S50 Neo 5G",
+    "price": 25990,
+    "regular_price": 26990,
+    "url": "https://dazzle.com.bd/product/motorola-s50-neo",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F95590%2FMotorola-S50-Neo-price-in-Bangladesh-Surf.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "iQOO Z9s Pro 5G",
+    "price": 33990,
+    "regular_price": 58000,
+    "url": "https://dazzle.com.bd/product/iqoo-z9s-pro-5g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F46647%2FiQOO-Z9s-Pro-price-in-Bangladesh-Orange.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "iQOO Z9 Lite 5G",
+    "price": 16990,
+    "regular_price": 31000,
+    "url": "https://dazzle.com.bd/product/iqoo-z9-lite-5g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F46644%2FiQOO-Z9-Lite-price-in-Bangladesh-brown.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "iQOO Z9 5G",
+    "price": 21990,
+    "regular_price": 30990,
+    "url": "https://dazzle.com.bd/product/iqoo-z9-5g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F85095%2FiQOO-Z9-5G-Price-in-Bangladesh--(1).jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Motorola Moto G84 5G",
+    "price": 27490,
+    "regular_price": 29490,
+    "url": "https://dazzle.com.bd/product/motorola-moto-g84-5g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F49494%2FMotorola-Moto-G84-price-in-Bangladesh-Marshmallow-Blue.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Samsung Galaxy F34 5G",
+    "price": 21399,
+    "regular_price": 31399,
+    "url": "https://dazzle.com.bd/product/samsung-galaxy-f34-5g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F44624%2FUntitled-design(1667).jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Realme C75 (Official)",
+    "price": 19990,
+    "regular_price": 19999,
+    "url": "https://dazzle.com.bd/product/realme-c75-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F42077%2FRealme-C75-official-Price-in-bangladesh-Lightning-Gold.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Realme Note 50 Official",
+    "price": 10990,
+    "regular_price": 10999,
+    "url": "https://dazzle.com.bd/product/realme-note-50-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F42069%2FRealme-Note-50-Official-Price-in-bangladesh-Sky-Blue.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Realme Note 60 Official",
+    "price": 11490,
+    "regular_price": 11499,
+    "url": "https://dazzle.com.bd/product/realme-note-60-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F42054%2FRealme-Note-60-Official-price-in-Bangladesh-Voyage-Blue.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Realme C55 Official",
+    "price": 19990,
+    "regular_price": 19999,
+    "url": "https://dazzle.com.bd/product/realme-c55-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F42048%2FRealme-C55-official-Price-in-bangladesh-Rainy-Night.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Realme C67 Official",
+    "price": 22990,
+    "regular_price": 22999,
+    "url": "https://dazzle.com.bd/product/realme-c67-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F42065%2FRealme-C67-Official-Price-in-bangladesh-Sunny-Oasis.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Samsung Galaxy XCover 7 5G",
+    "price": 36990,
+    "regular_price": 46990,
+    "url": "https://dazzle.com.bd/product/samsung-galaxy-xcover-7",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F44527%2FSamsung-Galaxy-XCover7-Price-in-bangladesh.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Oppo Reno 13 5G",
+    "price": 44490,
+    "regular_price": 54990,
+    "url": "https://dazzle.com.bd/product/oppo-reno13-5g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F57083%2FOppo-Reno-13-price-in-Bangladesh-Purple.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Xiaomi Poco X7 5G",
+    "price": 26499,
+    "regular_price": 35490,
+    "url": "https://dazzle.com.bd/product/xiaomi-poco-x7-5g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F46658%2FXiaomi-Poco-X7-price-in-Bangladesh-Black.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Samsung M16 5G",
+    "price": 18490,
+    "regular_price": 22190,
+    "url": "https://dazzle.com.bd/product/samsung-galaxy-m16-5g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F41861%2FSamsung-M16-5G-price-in-bangladesh.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Oppo Find X8 5G",
+    "price": 61989,
+    "regular_price": 68666,
+    "url": "https://dazzle.com.bd/product/oppo-find-x8-price-in-bangladesh",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F57192%2FOppo-Find-X8-price-in-Bangladesh-Space-Black.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Samsung Galaxy A56 5G",
+    "price": 40490,
+    "regular_price": 46990,
+    "url": "https://dazzle.com.bd/product/samsung-galaxy-a56-5g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F41853%2FSamsung-Galaxy-A56-5G-price-in-bangladesh.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "iQOO Neo 10 5G",
+    "price": 41990,
+    "regular_price": 51000,
+    "url": "https://dazzle.com.bd/product/iqoo-neo-10-5g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F47206%2FiQOO-Neo-10-5G-price-in-Bangladesh-Orange.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "iPhone 16e",
+    "price": 74490,
+    "regular_price": 119999,
+    "url": "https://dazzle.com.bd/product/iphone-16e",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F48645%2FiPhone-16e-price-in-Bangladesh-white.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Samsung Galaxy A06 5G",
+    "price": 14490,
+    "regular_price": 18490,
+    "url": "https://dazzle.com.bd/product/samsung-galaxy-a06-5g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F44512%2FSamsung-Galaxy-A06-Price-in-bangladesh-green.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Oppo Find N5 5G",
+    "price": 159990,
+    "regular_price": 167990,
+    "url": "https://dazzle.com.bd/product/oppo-find-n5-5g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F57412%2FOppo-Find-N5-5G-price-in-Bangladesh-Dusk-Purple.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Oppo Reno13 Pro 5G",
+    "price": 71990,
+    "regular_price": 86990,
+    "url": "https://dazzle.com.bd/product/oppo-reno13-pro-5g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F57147%2FOppo-Reno-13-pro-price-in-Bangladesh-Pink.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Oppo A5 Pro 5G",
+    "price": 23990,
+    "regular_price": 23999,
+    "url": "https://dazzle.com.bd/product/oppo-a5-pro-5g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F57098%2FOppo-A5-Pro-price-in-Bangladesh-Red.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Samsung Galaxy M06 5G",
+    "price": 14990,
+    "regular_price": 19990,
+    "url": "https://dazzle.com.bd/product/samsung-galaxy-m06-5g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F44500%2FSamsung-Galaxy-M06-5G-Price-in-bangladesh-Sage-Green.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Oppo Find X8 Pro",
+    "price": 84990,
+    "regular_price": 89987,
+    "url": "https://dazzle.com.bd/product/oppo-find-x8-pro-5g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F57180%2FOppo-Find-X8-Pro-price-in-Bangladesh-Blue.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Oppo F27 5G",
+    "price": 37990,
+    "regular_price": 47990,
+    "url": "https://dazzle.com.bd/product/oppo-f27-5g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F57158%2FOppo-F27-price-in-Bangladesh-Amber-Orange.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Oppo K12x 5G",
+    "price": 18590,
+    "regular_price": 22590,
+    "url": "https://dazzle.com.bd/product/oppo-k12x-5g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F57116%2FOppo-K12x-price-in-Bangladesh-Breeze-Blue.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Realme 14 Pro Lite 5G",
+    "price": 32990,
+    "regular_price": 42990,
+    "url": "https://dazzle.com.bd/product/realme-14-pro-lite-5g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F49627%2FRealme-14-Pro-Lite-price-in-Bangladesh-Glass-Gold.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Realme Note 60x",
+    "price": 17990,
+    "regular_price": 23990,
+    "url": "https://dazzle.com.bd/product/realme-note-60x",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F52322%2FRealme-Note-60x-price-in-Bangladesh-black.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Realme V60 Pro 5G",
+    "price": 31990,
+    "regular_price": 36990,
+    "url": "https://dazzle.com.bd/product/realme-v60-pro-5g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F51906%2FRealme-V60-Pro-price-in-Bangladesh-jewel-red.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Realme Neo 7 5G",
+    "price": 39990,
+    "regular_price": 49990,
+    "url": "https://dazzle.com.bd/product/realme-neo-7-5g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F51851%2FRealme-Neo-7-price-in-Bangladesh-blue.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Realme Neo 7x 5G",
+    "price": 24990,
+    "regular_price": 29990,
+    "url": "https://dazzle.com.bd/product/realme-neo-7x-5g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F46397%2FRealme-Neo7x-price-in-Bangladesh-gray.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Realme P3 Pro 5G",
+    "price": 31490,
+    "regular_price": 39490,
+    "url": "https://dazzle.com.bd/product/realme-p3-pro-5g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F46383%2FRealme-P3x-Pro-price-in-Bangladesh-brown.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Realme P3x 5G",
+    "price": 20490,
+    "regular_price": 24490,
+    "url": "https://dazzle.com.bd/product/realme-p3x-5g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F46379%2FRealme-P3x-5G-price-in-Bangladesh-Pink.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Realme GT7 Pro Racing 5G",
+    "price": 59990,
+    "regular_price": 69990,
+    "url": "https://dazzle.com.bd/product/realme-gt7-pro-racing-5g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F46356%2FRealme-GT7-Pro-Racing-5G-Blue.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Realme 12x 5G",
+    "price": 21999,
+    "regular_price": 27999,
+    "url": "https://dazzle.com.bd/product/realme-12x-5g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F46345%2FRealme-12x-price-in-Bangladesh-green.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Vivo V50 5G",
+    "price": 47399,
+    "regular_price": 60000,
+    "url": "https://dazzle.com.bd/product/vivo-v50-5g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F48703%2FVivo-V50-price-in-Bangladesh-Starry-Night.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Tecno Camon 40",
+    "price": 37990,
+    "regular_price": 45990,
+    "url": "https://dazzle.com.bd/product/tecno-camon-40-price-in-bangladesh",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F63228%2FTecno-Camon-40-Price-in-Bangladesh-Glacier-White.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "iQOO Z9 Turbo Endurance 5G",
+    "price": 33490,
+    "regular_price": 37000,
+    "url": "https://dazzle.com.bd/product/iqoo-z9-turbo-endurance-5g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F46606%2FiQOO-Z9-Turbo-Endurance-5G-price-in-bangladesh-white.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Xiaomi Poco M7 5G",
+    "price": 16490,
+    "regular_price": 19790,
+    "url": "https://dazzle.com.bd/product/xiaomi-poco-m7-5g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F45935%2Fpoco-m7-5g-price-in-Bangladesh-Ocean-Blue.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Tecno Spark Go 1S",
+    "price": 11990,
+    "regular_price": 14990,
+    "url": "https://dazzle.com.bd/product/tecno-spark-go-1s",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F63218%2FTecno-Spark-Go-1S-Price-in-Bangladesh-white.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Realme Narzo 50A Prime Official",
+    "price": 14490,
+    "regular_price": 14499,
+    "url": "https://dazzle.com.bd/product/realme-narzo-50a-prime-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F42043%2FRealme-Narzo-50A-Prime-Official-Price-in-bangladesh-blue.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Tecno Camon 40 Pro",
+    "price": 25690,
+    "regular_price": 34999,
+    "url": "https://dazzle.com.bd/product/tecno-camon-40-pro",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F63240%2FTecno-Camon-40-Pro-Price-in-Bangladesh-Galaxy-Black.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Tecno Camon 40 Premier 5G",
+    "price": 57990,
+    "regular_price": 63990,
+    "url": "https://dazzle.com.bd/product/tecno-camon-40-premier-5g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F63256%2FTecno-Camon-40-Premier-Price-in-Bangladesh-Galaxy-Black.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Vivo S20 Pro 5G",
+    "price": 56990,
+    "regular_price": 66990,
+    "url": "https://dazzle.com.bd/product/vivo-s20-pro",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F48857%2FVivo-S20-pro-price-in-Bangladesh-Purple.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Vivo Y300 5G",
+    "price": 36990,
+    "regular_price": 46990,
+    "url": "https://dazzle.com.bd/product/vivo-y300-5g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F48853%2FVivo-Y300-5G-price-in-Bangladesh-Carbon-Black.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Vivo S20 5G",
+    "price": 42990,
+    "regular_price": 49990,
+    "url": "https://dazzle.com.bd/product/vivo-s20-5g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F48822%2FVivo-S20-price-in-Bangladesh-Gold.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Vivo V40 Pro 5G",
+    "price": 59999,
+    "regular_price": 71490,
+    "url": "https://dazzle.com.bd/product/vivo-v40-pro-5g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F48807%2FVivo-V40-Pro-price-in-Bangladesh-Moonlight-White.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Vivo Y04",
+    "price": 10990,
+    "regular_price": 11999,
+    "url": "https://dazzle.com.bd/product/vivo-y04",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F48688%2FVivo-Y04-price-in-Bangladesh-Green.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Vivo T4x 5G",
+    "price": 22899,
+    "regular_price": 26000,
+    "url": "https://dazzle.com.bd/product/vivo-t4x-5g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F45916%2FVivo-T4x-price-in-Bangladesh-Pronto-Purple.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Samsung Galaxy F16 5G",
+    "price": 17990,
+    "regular_price": 23990,
+    "url": "https://dazzle.com.bd/product/samsung-galaxy-f16-5g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F41819%2FSamsung-galaxy-f16-5g-price-in-bangladesh-(3).jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Xiaomi Poco M6",
+    "price": 16990,
+    "regular_price": 21990,
+    "url": "https://dazzle.com.bd/product/xiaomi-poco-m6",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F50890%2FXiaomi-Poco-M6-price-in-Bangladesh-Purple.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Xiaomi Poco M6 Pro",
+    "price": 16990,
+    "regular_price": 26990,
+    "url": "https://dazzle.com.bd/product/xiaomi-poco-m6-pro",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F51738%2FXiaomi-Poco-M6-Pro-price-in-Bangladesh-Blue.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Vivo Y29 Official",
+    "price": 19990,
+    "regular_price": 19999,
+    "url": "https://dazzle.com.bd/product/vivo-y29-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F42034%2FVivo-Y29-Official-Price-in-bangladesh-Elegant-White.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Vivo Y19s Official",
+    "price": 14990,
+    "regular_price": 14999,
+    "url": "https://dazzle.com.bd/product/vivo-y19s-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F42024%2FVivo-Y19s-Official-Price-in-bangladesh-Pearl-Silver.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Vivo Y04  Official",
+    "price": 11990,
+    "regular_price": 11999,
+    "url": "https://dazzle.com.bd/product/vivo-y04-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F42031%2FVivo-Y04-Official-Price-in-bangladesh-Jade-Green.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Vivo Y03t Official",
+    "price": 10490,
+    "regular_price": 10499,
+    "url": "https://dazzle.com.bd/product/vivo-y03t-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F42013%2FVivo-Y03t-Space-Black-Price-in-Bangladesh.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Vivo V50 Official",
+    "price": 62990,
+    "regular_price": 62999,
+    "url": "https://dazzle.com.bd/product/vivo-v50-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F42008%2FVivo-V50-Official-Price-in-bangladesh-satin-black.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Oppo A5 Pro Official",
+    "price": 23990,
+    "regular_price": 23999,
+    "url": "https://dazzle.com.bd/product/oppo-a5-pro-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F35617%2FOppo-A5-Pro-Official-Price-in-Bangladesh-.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Oppo Reno13 F Official",
+    "price": 34990,
+    "regular_price": 34999,
+    "url": "https://dazzle.com.bd/product/oppo-reno13-f-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F35629%2FOppo-Reno13-F-Official-Price-in-Bangladesh.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Vivo V40 Lite   Official",
+    "price": 28990,
+    "regular_price": 28999,
+    "url": "https://dazzle.com.bd/product/vivo-v40-lite-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F41983%2FVivo-V40-Lite-Official-Price-in-bangladesh-Emerald-Green.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Vivo x80 Official",
+    "price": 79990,
+    "regular_price": 79999,
+    "url": "https://dazzle.com.bd/product/vivo-x80-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F41978%2FVivo-x80-Official-Price-in-bangladesh-Urban-Blue.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Vivo X200 Official",
+    "price": 139990,
+    "regular_price": 139999,
+    "url": "https://dazzle.com.bd/product/vivo-x200-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F41973%2FVivo-X200-Official-Price-in-bangladesh-Cosmos-Black.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Samsung A05 Official",
+    "price": 15290,
+    "regular_price": 15299,
+    "url": "https://dazzle.com.bd/product/samsung-galaxy-a05-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F35703%2FOFFICIAL.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Samsung A05s  Official",
+    "price": 21990,
+    "regular_price": 21999,
+    "url": "https://dazzle.com.bd/product/samsung-galaxy-a05s-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F35713%2FSamsung-Galaxy-A05s-Official-Light-violet-price-in-Bangladesh.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Samsung M14 Official",
+    "price": 17899,
+    "regular_price": 18299,
+    "url": "https://dazzle.com.bd/product/galaxy-m14-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F35723%2FGalaxy-M14-Official-Navy-Blue-price-in-Bangladesh.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Samsung A13 Official",
+    "price": 20990,
+    "regular_price": 20999,
+    "url": "https://dazzle.com.bd/product/samsung-a13-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F35783%2FSamsung-A13-Official-Black-price-in-Bangladesh-(2).jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Samsung A14 Official",
+    "price": 24890,
+    "regular_price": 24999,
+    "url": "https://dazzle.com.bd/product/samsung-a14-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F35823%2FSamsung-A14-Official-Black-price-in-Bangladesh-(1).png&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Samsung A15 5G Official",
+    "price": 28690,
+    "regular_price": 28699,
+    "url": "https://dazzle.com.bd/product/samsung-a15-5g-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F35837%2FSamsung-A15-5G-Official-Optimistic-Blue-price-in-Bangladesh.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Samsung A03 Core Official",
+    "price": 12290,
+    "regular_price": 12299,
+    "url": "https://dazzle.com.bd/product/samsung-a03-core-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F35952%2FSamsung-A03-Core-Official-Price-in-Bangladesh.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Samsung A03 Official",
+    "price": 14990,
+    "regular_price": 14999,
+    "url": "https://dazzle.com.bd/product/samsung-a03-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F35961%2FSamsung-A03-Official-Price-in-Bangladesh.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Samsung A04e Official",
+    "price": 15690,
+    "regular_price": 15699,
+    "url": "https://dazzle.com.bd/product/samsung-a04e-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F35981%2FSamsung-A04e-Official-Price-in-Bangladesh.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Samsung A04 Official",
+    "price": 10999,
+    "regular_price": 15999,
+    "url": "https://dazzle.com.bd/product/samsung-a04-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F35988%2FSamsung-A04-Official-Price-in-Bangladesh.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Samsung A04s Official",
+    "price": 20990,
+    "regular_price": 20999,
+    "url": "https://dazzle.com.bd/product/samsung-a04s-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F35998%2FSamsung-A04s-Official-Price-in-Bangladesh.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Samsung A16 5G Official",
+    "price": 22999,
+    "regular_price": 23999,
+    "url": "https://dazzle.com.bd/product/samsung-a16-5g-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F36025%2FSamsung-A16-5G-Official-Price-in-Bangladesh.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Samsung A35 5G Official",
+    "price": 62190,
+    "regular_price": 62199,
+    "url": "https://dazzle.com.bd/product/samsung-a35-5g-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F36041%2FSamsung-A35-5G-Official-Price-in-Bangladesh.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Samsung A55 5G Official",
+    "price": 78990,
+    "regular_price": 78999,
+    "url": "https://dazzle.com.bd/product/samsung-a55-5g-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F36050%2FSamsung-A55-5G-Official-Price-in-Bangladesh.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Samsung F13 Official",
+    "price": 28990,
+    "regular_price": 28999,
+    "url": "https://dazzle.com.bd/product/samsung-f13-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F36059%2FSamsung-F13-Official-Price-in-Bangladesh.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Samsung S23 FE Official",
+    "price": 109990,
+    "regular_price": 109999,
+    "url": "https://dazzle.com.bd/product/samsung-s23-fe-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F36066%2FSamsung-S23-FE-Official-Price-in-Bangladesh.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Samsung S24 FE Official",
+    "price": 79999,
+    "regular_price": 132199,
+    "url": "https://dazzle.com.bd/product/samsung-s24-fe-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F36071%2FSamsung-S24-FE-Official-Price-in-Bangladesh.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Samsung S23 Ultra Official",
+    "price": 199990,
+    "regular_price": 199999,
+    "url": "https://dazzle.com.bd/product/samsung-s23-ultra-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F36081%2FSamsung-S23-Ultra-Official-Price-in-Bangladesh.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Samsung S24 Ultra Official",
+    "price": 243990,
+    "regular_price": 243999,
+    "url": "https://dazzle.com.bd/product/samsung-s24-ultra-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F36091%2FSamsung-S24-Ultra-Official-Price-in-Bangladesh.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Samsung S25 Plus Official",
+    "price": 139999,
+    "regular_price": 181999,
+    "url": "https://dazzle.com.bd/product/samsung-s25-plus-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F36100%2FSamsung-S25-Plus-Official-Price-in-Bangladesh.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Samsung S25 Ultra Official",
+    "price": 199999,
+    "regular_price": 236999,
+    "url": "https://dazzle.com.bd/product/samsung-s25-ultra-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F36114%2FSamsung-S25-Ultra-Official-Price-in-Bangladesh.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Samsung Z Flip5 Official",
+    "price": 159990,
+    "regular_price": 159999,
+    "url": "https://dazzle.com.bd/product/samsung-z-flip5-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F36123%2FSamsung-Z-Flip5-Official-Price-in-Bangladesh.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Motorola Edge 60 Fusion",
+    "price": 30990,
+    "regular_price": 45399,
+    "url": "https://dazzle.com.bd/product/motorola-edge-60-fusion",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F46835%2FMotorola-Edge-60-Fusion-price-in-Bangladesh-Pantone-Amazonite.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Xiaomi Poco C71",
+    "price": 10490,
+    "regular_price": 13990,
+    "url": "https://dazzle.com.bd/product/xiaomi-poco-c71",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F46673%2FPoco-C71-price-in-Bangladesh-Cool-Blue.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Oppo Find X8s",
+    "price": 64998,
+    "regular_price": 109990,
+    "url": "https://dazzle.com.bd/product/oppo-find-x8s",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F57340%2FOppo-Find-X8s-price-in-Bangladesh-White.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "iQOO Z10x",
+    "price": 18888,
+    "regular_price": 28990,
+    "url": "https://dazzle.com.bd/product/iqoo-z10x",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F69888%2FiQOO-Z10x-price-in-Bangladesh-Ultramarine.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Samsung Z Fold5 Official",
+    "price": 306990,
+    "regular_price": 306999,
+    "url": "https://dazzle.com.bd/product/samsung-z-fold5-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F36128%2FSamsung-Z-Fold5-Official-Price-in-Bangladesh.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Samsung Z Flip6 Official",
+    "price": 124999,
+    "regular_price": 208999,
+    "url": "https://dazzle.com.bd/product/samsung-z-flip6-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F36135%2FSamsung-Z-Flip6-Official-Price-in-Bangladesh.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Samsung Z Fold6 Official",
+    "price": 315990,
+    "regular_price": 315999,
+    "url": "https://dazzle.com.bd/product/samsung-z-fold6-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F36142%2FSamsung-Z-Fold6-Official-Price-in-Bangladesh.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Xiaomi Poco F7 Pro",
+    "price": 63990,
+    "regular_price": 69990,
+    "url": "https://dazzle.com.bd/product/xiaomi-poco-f7-pro",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F51749%2FPoco-F7-Pro-price-in-Bangladesh-Silver.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Xiaomi Poco F7 Ultra",
+    "price": 72990,
+    "regular_price": 79990,
+    "url": "https://dazzle.com.bd/product/xiaomi-poco-f7-ultra",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F51786%2FPoco-F7-Ultra-price-in-Bangladesh-Yellow.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Pixel 9a",
+    "price": 52990,
+    "regular_price": 69989,
+    "url": "https://dazzle.com.bd/product/pixel-9a",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F45406%2FPixel-9a-price-in-Bangladesh-Iris.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Oppo A5 Pro",
+    "price": 23990,
+    "regular_price": 24990,
+    "url": "https://dazzle.com.bd/product/oppo-a5-pro",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F57140%2FOppo-a5-Pro-price-in-Bangladesh-Mocha-Brown.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Oppo F29",
+    "price": 29790,
+    "regular_price": 33790,
+    "url": "https://dazzle.com.bd/product/oppo-f29",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F57135%2FOppo-F29-price-in-Bangladesh-Deep-Purple.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Oppo F29 Pro",
+    "price": 36890,
+    "regular_price": 39890,
+    "url": "https://dazzle.com.bd/product/oppo-f29-pro",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F57130%2FOppo-F29-Pro-price-in-Bangladesh-Marble-White.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Realme P3",
+    "price": 25990,
+    "regular_price": 29990,
+    "url": "https://dazzle.com.bd/product/realme-p3",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F46516%2FRealme-P3-price-in-Bangladesh-Space-Silver.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Realme P3 Ultra",
+    "price": 36990,
+    "regular_price": 43990,
+    "url": "https://dazzle.com.bd/product/realme-p3-ultra",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F46501%2FRealme-P3-ultra-price-in-Bangladesh-Orion-Red.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Realme 14",
+    "price": 41899,
+    "regular_price": 46899,
+    "url": "https://dazzle.com.bd/product/realme-14",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F46475%2FRealme-14-price-in-Bangladesh-Titanium.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Realme Narzo 80x",
+    "price": 21990,
+    "regular_price": 24990,
+    "url": "https://dazzle.com.bd/product/realme-narzo-80x",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F46468%2FRealme-Narzo-80x-price-in-Bangladesh-Sunlit-Gold.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Realme Narzo 80 Pro",
+    "price": 28990,
+    "regular_price": 34990,
+    "url": "https://dazzle.com.bd/product/realme-narzo-80-pro",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F46459%2FRealme-Narzo-80-pro-price-in-Bangladesh-Racing-Green.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Vivo Y300t",
+    "price": 23990,
+    "regular_price": 29990,
+    "url": "https://dazzle.com.bd/product/vivo-y300t",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F45889%2FVivo-Y300t-price-in-Bangladesh-Black.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Vivo V50e",
+    "price": 39990,
+    "regular_price": 49990,
+    "url": "https://dazzle.com.bd/product/vivo-v50e",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F45882%2FVivo-V50e-price-in-Bangladesh-Sapphire-Blue.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Infinix Note 50 Pro Plus",
+    "price": 58990,
+    "regular_price": 73990,
+    "url": "https://dazzle.com.bd/product/infinix-note-50-pro-plus",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F61617%2FInfinix-Note-50-Pro-Plus-price-in-Bangladesh-Titanium-Gray.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Infinix Note 50x",
+    "price": 24490,
+    "regular_price": 29490,
+    "url": "https://dazzle.com.bd/product/infinix-note-50x",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F63160%2FInfinix-Note-50x-5G-Price-in-Bangladesh-Sunset-Spice-Pink.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Motorola Moto G Stylus 5G (2025)",
+    "price": 55990,
+    "regular_price": 75990,
+    "url": "https://dazzle.com.bd/product/motorola-moto-g-stylus-5g-2025",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F47022%2FMotorola-Moto-G-Stylus-5G-2025-price-in-Bangladesh-Pantone-Surf-the-Web.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "iQOO Z10",
+    "price": 29777,
+    "regular_price": 38490,
+    "url": "https://dazzle.com.bd/product/iqoo-z10",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F49529%2FiQOO-Z10x-price-in-Bangladesh-Glacier-Silver.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Motorola Edge 60 Stylus",
+    "price": 29490,
+    "regular_price": 44492,
+    "url": "https://dazzle.com.bd/product/motorola-edge-60-stylus",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F43532%2FMotorola-Edge-60-Stylus-Price-in-bangladesh-Pantone-Gibraltar-sea1.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Vivo X200s",
+    "price": 68166,
+    "regular_price": 97990,
+    "url": "https://dazzle.com.bd/product/vivo-x200s",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F45857%2FVivo-X200s-price-in-bangladesh-Mint.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Vivo X200 Ultra",
+    "price": 106666,
+    "regular_price": 147990,
+    "url": "https://dazzle.com.bd/product/vivo-x200-ultra",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F45839%2Fvivo-X200-Ultra-price-in-Bangladesh-Red.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Motorola Edge 60",
+    "price": 30490,
+    "regular_price": 39993,
+    "url": "https://dazzle.com.bd/product/motorola-edge-60",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F46852%2FMotorola-Edge-60-price-in-bangladesh-pantone-Shamrock.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Motorola Edge 60 Pro",
+    "price": 40490,
+    "regular_price": 51990,
+    "url": "https://dazzle.com.bd/product/motorola-edge-60-pro",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F46822%2FMotorola-Edge-60-Pro-price-in-bangladesh-Pantone-Dazzling-Blue.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "iQOO Z10 Turbo",
+    "price": 37899,
+    "regular_price": 44490,
+    "url": "https://dazzle.com.bd/product/iqoo-z10-turbo",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F46570%2FiQOO-Z10-Turbo-price-in-bangladesh-orange.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "iQOO Z10 Turbo Pro",
+    "price": 42490,
+    "regular_price": 43988,
+    "url": "https://dazzle.com.bd/product/iqoo-z10-turbo-pro",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F46549%2FiQOO-Z10-Turbo-pro-price-in-bangladesh-Gold.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Samsung Galaxy M56",
+    "price": 49990,
+    "regular_price": 59990,
+    "url": "https://dazzle.com.bd/product/samsung-m56",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F44485%2FSamsung-M56-price-in-Bangladesh-Light-Green.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Samsung XCover7 Pro",
+    "price": 94990,
+    "regular_price": 114990,
+    "url": "https://dazzle.com.bd/product/samsung-xcover7-pro",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F44619%2FUntitled-design(1666).jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Oppo Find X8 Ultra",
+    "price": 109990,
+    "regular_price": 152990,
+    "url": "https://dazzle.com.bd/product/oppo-find-x8-ultra",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F57385%2FOppo-Find-X8-Ultra-price-in-Bangladesh-Shell-Pink.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Oppo K13",
+    "price": 25290,
+    "regular_price": 28290,
+    "url": "https://dazzle.com.bd/product/oppo-k13",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F57123%2FOppo-K13-price-in-Bangladesh-Icy-Purple.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Realme GT7",
+    "price": 63990,
+    "regular_price": 69990,
+    "url": "https://dazzle.com.bd/product/realme-gt7",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F46448%2FRealme-GT7-price-in-bangladesh-Blue.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Vivo T4",
+    "price": 31990,
+    "regular_price": 39990,
+    "url": "https://dazzle.com.bd/product/vivo-t4",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F45825%2Fvivo-T4-price-in-bangladesh-Emerald-Blaze.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Motorola Razr 60",
+    "price": 51989,
+    "regular_price": 105990,
+    "url": "https://dazzle.com.bd/product/motorola-razr-60",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F46877%2FMotorola-Razr-60-price-in-bangladesh-Pantone-Parfait-Pink.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Motorola Razr 60 Ultra",
+    "price": 94990,
+    "regular_price": 99990,
+    "url": "https://dazzle.com.bd/product/motorola-razr-60-ultra",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F46861%2FMotorola-Razr-60-Ultra-price-in-bangladesh-pantone-cabaret.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Realme 14T",
+    "price": 24990,
+    "regular_price": 29990,
+    "url": "https://dazzle.com.bd/product/realme-14t",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F46432%2FRealme-14T-price-in-bangladesh-Lightning-Purple.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Vivo Y19",
+    "price": 14990,
+    "regular_price": 17990,
+    "url": "https://dazzle.com.bd/product/vivo-y19",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F45816%2Fvivo-Y19-Price-in-bangladesh-Majestic-Green.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Samsung Galaxy Z Flip4 Official",
+    "price": 79990,
+    "regular_price": 79999,
+    "url": "https://dazzle.com.bd/product/samsung-galaxy-z-flip4-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F39101%2FSamsung-Galaxy-Z-Flip-4-official-Price-in-bangladesh.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Samsung M33 5G Official",
+    "price": 29990,
+    "regular_price": 29999,
+    "url": "https://dazzle.com.bd/product/samsung-m33-5g-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F39112%2FSamsung-M33-5G-official-Price-in-bangladesh.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Samsung M14 5G Official",
+    "price": 31990,
+    "regular_price": 31999,
+    "url": "https://dazzle.com.bd/product/samsung-m14-5g-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F39121%2FSamsung-M14-5G-official-Price-in-bangladesh.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Vivo V50 Lite Official",
+    "price": 29990,
+    "regular_price": 29999,
+    "url": "https://dazzle.com.bd/product/vivo-v50-lite-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F39143%2FVivo-V50-Lite-official-Price-in-bangladesh.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Samsung Galaxy Z Fold4 Official",
+    "price": 99990,
+    "regular_price": 99999,
+    "url": "https://dazzle.com.bd/product/samsung-galaxy-z-fold4-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F42150%2FSamsung-Galaxy-Z-Fold4-official-Price-in-bangladesh-beige.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Realme C75 5G",
+    "price": 21990,
+    "regular_price": 26990,
+    "url": "https://dazzle.com.bd/product/realme-c75-5g",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F46415%2FRealme-C75-5G-Price-in-bangladesh-Lily-White.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Realme C75",
+    "price": 19490,
+    "regular_price": 24490,
+    "url": "https://dazzle.com.bd/product/realme-c75",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F46406%2FRealme-C75-official-Price-in-bangladesh-Lightning-Gold.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "iQOO Neo 10R",
+    "price": 33990,
+    "regular_price": 43990,
+    "url": "https://dazzle.com.bd/product/iqoo-neo-10r",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F40167%2FiQOO-Neo-10R-Price-in-bangladesh-Raging-Blue.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Oppo Reno 14",
+    "price": 39989,
+    "regular_price": 51290,
+    "url": "https://dazzle.com.bd/product/oppo-reno14",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F40646%2FOppo-Reno14-Price-in-bangladesh-white.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Tecno Camon 40 Official",
+    "price": 22490,
+    "regular_price": 22499,
+    "url": "https://dazzle.com.bd/product/tecno-camon-40-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F41827%2FTecno-Camon-40-official-price-in-Bangladesh-Emerald-Glow-Green1.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Tecno Phantom V Flip Official",
+    "price": 59990,
+    "regular_price": 59999,
+    "url": "https://dazzle.com.bd/product/tecno-phantom-v-flip-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F41869%2FTecno-Phantom-V-Flip-Official-Price-in-bangladesh-Mystic-Dawn.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Tecno Phantom V Fold2 Official",
+    "price": 139990,
+    "regular_price": 139999,
+    "url": "https://dazzle.com.bd/product/tecno-phantom-v-fold2-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F39374%2FPHANTOM-V-Fold2-5G-Official-Price-in-bangladesh.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Tecno Spark 30C Official",
+    "price": 13990,
+    "regular_price": 13999,
+    "url": "https://dazzle.com.bd/product/tecno-spark-30c-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F39379%2FTecno-SPARK-30C-Official-Price-in-bangladesh.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Tecno Spark Go 2024 Official",
+    "price": 9990,
+    "regular_price": 9999,
+    "url": "https://dazzle.com.bd/product/tecno-spark-go-2024-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F41720%2FTecno-Spark-Go-2024-Official-Price-in-bangladesh-Magic-Skin.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Tecno Spark 30 Official",
+    "price": 17990,
+    "regular_price": 17999,
+    "url": "https://dazzle.com.bd/product/tecno-spark-30-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F39410%2FTecno-SPARK-30-Official-Price-in-bangladesh.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Tecno Spark 30 Pro Official",
+    "price": 19990,
+    "regular_price": 19999,
+    "url": "https://dazzle.com.bd/product/tecno-spark-30-pro-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F41711%2FTecno-SPARK-30-Pro-Official-Price-in-bangladesh-Arctic-Glow1.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Tecno Camon 30S Official",
+    "price": 27990,
+    "regular_price": 27999,
+    "url": "https://dazzle.com.bd/product/tecno-camon-30s-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F41478%2FTecno-CAMON-30S-Official-Price-in-bangladesh-Dawn-Gold.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Tecno Spark 20C Official",
+    "price": 11990,
+    "regular_price": 11999,
+    "url": "https://dazzle.com.bd/product/tecno-spark-20c-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F41509%2FTecno-Spark-20C-Official-Mystery-White-price-in-Bangladesh.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Tecno Camon 30 Premier Official",
+    "price": 69990,
+    "regular_price": 69999,
+    "url": "https://dazzle.com.bd/product/tecno-camon-30-premier-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F41471%2FTecno-CAMON-30-Premier-Official-Alps-Snowy-Silver.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Tecno Camon 30 Official",
+    "price": 22990,
+    "regular_price": 22999,
+    "url": "https://dazzle.com.bd/product/tecno-camon-30-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F41445%2FTecno-CAMON-30-Official-Price-in-bangladesh0.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Tecno Spark 20 Pro Plus Official",
+    "price": 26990,
+    "regular_price": 26999,
+    "url": "https://dazzle.com.bd/product/tecno-spark-20-pro-plus-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F39474%2FTecno-SPARK-20-Pro-Plus-Official-Price-in-bangladesh.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Tecno Spark 20 Pro Official",
+    "price": 19990,
+    "regular_price": 19999,
+    "url": "https://dazzle.com.bd/product/tecno-spark-20-pro-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F39483%2FTecno-SPARK-20-Pro-Official-Price-in-bangladesh.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Samsung Galaxy S25 Edge",
+    "price": 79990,
+    "regular_price": 143990,
+    "url": "https://dazzle.com.bd/product/samsung-galaxy-s25-edge",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F40270%2FSamsung-Galaxy-S25-Edge-Price-in-bangladesh-Titanium-Icyblue.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Samsung Galaxy F56",
+    "price": 39990,
+    "regular_price": 49990,
+    "url": "https://dazzle.com.bd/product/samsung-galaxy-f56",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F40402%2FSamsung-Galaxy-F56-Price-in-bangladesh-green.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Realme 14 Official",
+    "price": 41999,
+    "regular_price": 42000,
+    "url": "https://dazzle.com.bd/product/realme-14-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F40417%2FRealme-14-Official-Price-in-bangladesh-Mecha-Silver.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Realme 14T Official",
+    "price": 31999,
+    "regular_price": 32000,
+    "url": "https://dazzle.com.bd/product/realme-14t-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F40422%2FRealme-14T-Official-Price-in-bangladesh-Obsidian-Black.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Samsung Galaxy A06 Official",
+    "price": 12599,
+    "regular_price": 14399,
+    "url": "https://dazzle.com.bd/product/samsung-galaxy-a06-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F42620%2FSamsung-Galaxy-A06-Official-Price-in-bangladesh-Gold.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Samsung Galaxy A56 5G Official",
+    "price": 49999,
+    "regular_price": 59499,
+    "url": "https://dazzle.com.bd/product/samsung-galaxy-a56-5g-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F40528%2FSamsung-Galaxy-A56-5G-Official-Price-in-bangladesh-olive.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Oppo Reno14 Pro",
+    "price": 51990,
+    "regular_price": 68500,
+    "url": "https://dazzle.com.bd/product/oppo-reno14-pro",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F40665%2FOppo-Reno14-Pro-Price-in-bangladesh-Purple.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Oppo A5x",
+    "price": 13490,
+    "regular_price": 18490,
+    "url": "https://dazzle.com.bd/product/oppo-a5x",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F40681%2FOppo-A5x-Price-in-bangladesh-Laser-White.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Vivo Y300 GT",
+    "price": 34990,
+    "regular_price": 37990,
+    "url": "https://dazzle.com.bd/product/vivo-y300-gt",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F40741%2FVivo-Y300-GT-Price-in-bangladesh-gold.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Motorola Edge 60s",
+    "price": 30665,
+    "regular_price": 32666,
+    "url": "https://dazzle.com.bd/product/motorola-edge-60s",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F41332%2FMotorola-Edge-60s-price-in-Bangladesh-Pantone-Mykonos-Blue.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Motorola Moto G56",
+    "price": 38990,
+    "regular_price": 48990,
+    "url": "https://dazzle.com.bd/product/motorola-moto-g56",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F42259%2FMotorola-Moto-G56-Price-in-bangladesh-pantone-gray-mist.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Motorola Moto G86",
+    "price": 48990,
+    "regular_price": 58990,
+    "url": "https://dazzle.com.bd/product/motorola-moto-g86",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F42284%2FMotorola-Moto-G86-Price-in-bangladesh-Pantone-Cosmic-Sky.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Motorola Moto G86 Power",
+    "price": 27990,
+    "regular_price": 35490,
+    "url": "https://dazzle.com.bd/product/motorola-moto-g86-power",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F42301%2FMotorola-Moto-G86-power-Price-in-bangladesh-Pantone-Spellbound.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Vivo S30",
+    "price": 43466,
+    "regular_price": 54990,
+    "url": "https://dazzle.com.bd/product/vivo-s30",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F42333%2Fvivo-S30-Price-in-bangladesh-Yellow.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Vivo S30 Pro Mini",
+    "price": 54490,
+    "regular_price": 88990,
+    "url": "https://dazzle.com.bd/product/vivo-s30-pro-mini",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F42350%2Fvivo-S30-Pro-Mini-Price-in-bangladesh-Blue.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "iPhone Air",
+    "price": 114444,
+    "regular_price": 169990,
+    "url": "https://dazzle.com.bd/product/iphone-air-price-in-bangladesh",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F63451%2FiPhone-Air-Price-in-Bangladesh-Sky-Blue.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "iQOO Neo10 Pro Plus",
+    "price": 46989,
+    "regular_price": 72990,
+    "url": "https://dazzle.com.bd/product/iqoo-neo10-pro-plus",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F41310%2FiQOO-Neo10-Pro-Plus-Price-in-bangladesh-.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Motorola Razr Ultra 2025",
+    "price": 166990,
+    "regular_price": 186990,
+    "url": "https://dazzle.com.bd/product/motorola-razr-ultra-2025",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F41354%2FMotorola-Razr-Ultra-2025-Price-in-bangladesh-Pantone-Scarab.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Motorola Razr 2025",
+    "price": 89990,
+    "regular_price": 104990,
+    "url": "https://dazzle.com.bd/product/motorola-razr-2025",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F41363%2FMotorola-Razr-2025-Price-in-bangladesh-PANTONE--Lightest-Sky.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Motorola Razr Plus 2025",
+    "price": 132990,
+    "regular_price": 152990,
+    "url": "https://dazzle.com.bd/product/motorola-razr-plus-2025",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F47058%2FMotorola-Razr-Plus-2025-Price-in-bangladesh-pantone-Mocha-Mousse.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Realme C71 Official",
+    "price": 14999,
+    "regular_price": 16999,
+    "url": "https://dazzle.com.bd/product/realme-c71-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F106544%2FRealme-C71-Official-price-in-bangladesh.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Infinix GT 30 Pro",
+    "price": 39990,
+    "regular_price": 47990,
+    "url": "https://dazzle.com.bd/product/infinix-gt-30-pro",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F41944%2FInfinix-GT-30-Pro-Price-in-bangladesh-Blade-White.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Realme GT 7T",
+    "price": 59990,
+    "regular_price": 69990,
+    "url": "https://dazzle.com.bd/product/realme-gt-7t",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F42208%2FRealme-GT-7T-Price-in-bangladesh-Racing-Yellow.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Realme Neo7 Turbo",
+    "price": 47990,
+    "regular_price": 57990,
+    "url": "https://dazzle.com.bd/product/realme-neo7-turbo",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F42322%2FRealme-Neo7-Turbo-Price-in-bangladesh-Silver.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Samsung A36 Official",
+    "price": 40999,
+    "regular_price": 42999,
+    "url": "https://dazzle.com.bd/product/samsung-a36-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F42408%2FSamsung-A36-5G-Official-Black-price-in-Bangladesh-(2).jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Tecno Pova Curve",
+    "price": 25490,
+    "regular_price": 31990,
+    "url": "https://dazzle.com.bd/product/tecno-pova-curve",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F42441%2FTecno-Pova-Curve-Price-in-bangladesh-Magic-Silver.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Realme C71",
+    "price": 15899,
+    "regular_price": 19999,
+    "url": "https://dazzle.com.bd/product/realme-c71",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F42548%2FRealme-C71-Price-in-bangladesh-lily-white.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Realme C73",
+    "price": 14990,
+    "regular_price": 19990,
+    "url": "https://dazzle.com.bd/product/realme-c73",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F42555%2FRealme-C73-Price-in-bangladesh-Jade-Green.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Samsung Galaxy M15 Official",
+    "price": 23990,
+    "regular_price": 24999,
+    "url": "https://dazzle.com.bd/product/samsung-galaxy-m15-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F42626%2FSamsung-Galaxy-M15-Official-Price-in-bangladesh-Light-Blue.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Samsung Galaxy A26 Official",
+    "price": 33999,
+    "regular_price": 37499,
+    "url": "https://dazzle.com.bd/product/samsung-galaxy-a26-official",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F42633%2FSamsung-Galaxy-A26-Official-Price-in-bangladesh-light-green.jpg&w=640&q=75",
+    "in_stock": true
+  },
+  {
+    "retailer": "Dazzle",
+    "name": "Motorola Edge 2025",
+    "price": 74990,
+    "regular_price": 89990,
+    "url": "https://dazzle.com.bd/product/motorola-edge-2025",
+    "img_url": "https://dazzle.com.bd/_next/image?url=https%3A%2F%2Fdazzle.sgp1.cdn.digitaloceanspaces.com%2F42203%2FMotorola-Edge-2025-Price-in-bangladesh-Deep-forest-1.jpg&w=640&q=75",
+    "in_stock": true
+  }
+]
