@@ -8,6 +8,7 @@ from app.services.search_logger import log_search
 from app.services.fuzzy_matcher import normalize
 from app.api.v1.redirect import register_url
 from app.ml.suggest import get_suggestions
+from app.ml.query_correction import correct_query
 import json, hashlib
 
 limiter = Limiter(key_func=get_remote_address)
@@ -67,16 +68,22 @@ async def search(request: Request, q: str = Query(..., max_length=150)):
     ip = request.client.host
 
     cached = await get_cached(q)
-    if cached:
+    if cached is not None:
+        corrected = await correct_query(q)
+        was_corrected = corrected is not None
         await log_search(
             raw_query=q,
             norm_query=normalize(q),
             result_count=len(cached),
-            ip=ip
+            ip=ip,
+            was_corrected=was_corrected
         )
         async def cached_stream():
             for item in cached:
                 yield f"data: {json.dumps(item)}\n\n"
+            if not cached:
+                if corrected:
+                    yield f'data: {json.dumps({"type": "suggestion", "suggestions": [{"text": corrected, "type": "correction"}]})}\n\n'
             yield 'data: {"event":"done","cached":true}\n\n'
         return StreamingResponse(cached_stream(), media_type="text/event-stream")
 
@@ -95,13 +102,18 @@ async def search(request: Request, q: str = Query(..., max_length=150)):
                 serialized.append(data)
                 yield f"data: {json.dumps(data)}\n\n"
 
-        await set_cached(q, serialized)
+        corrected = await correct_query(q)
+        was_corrected = corrected is not None
         await log_search(
             raw_query=q,
             norm_query=normalize(q),
             result_count=len(serialized),
-            ip=ip
+            ip=ip,
+            was_corrected=was_corrected
         )
+        if not serialized:
+            if corrected:
+                yield f'data: {json.dumps({"type": "suggestion", "suggestions": [{"text": corrected, "type": "correction"}]})}\n\n'
         yield 'data: {"event":"done","cached":false}\n\n'
 
     return StreamingResponse(live_stream(), media_type="text/event-stream")

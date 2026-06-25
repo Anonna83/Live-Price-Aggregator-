@@ -11,8 +11,8 @@ from app.db.postgresql import (
     get_click_stats,
     get_total_searches_today,
     get_total_visitors_today,
-    get_buy_clicks_summary,   # ← নতুন
-    get_buy_clicks_detail,    # ← নতুন
+    get_buy_clicks_summary,   
+    get_buy_clicks_detail,    
 )
 from app.services.orchestrator import SCRAPER_STATUS
 

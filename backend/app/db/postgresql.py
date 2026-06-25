@@ -41,6 +41,11 @@ async def _create_tables():
         """)
 
         await conn.execute("""
+            ALTER TABLE search_logs
+            ADD COLUMN IF NOT EXISTS was_corrected BOOLEAN DEFAULT FALSE
+        """)
+
+        await conn.execute("""
             CREATE TABLE IF NOT EXISTS click_logs (
                 id SERIAL PRIMARY KEY,
                 norm_query TEXT,
@@ -109,7 +114,8 @@ async def log_search(
     raw_query: str,
     norm_query: str,
     result_count: int,
-    ip_hash: str
+    ip_hash: str,
+    was_corrected: bool = False
 ) -> None:
     if _pool is None:
         return
@@ -117,9 +123,9 @@ async def log_search(
     async with _pool.acquire() as conn:
         await conn.execute("""
             INSERT INTO search_logs
-                (raw_query, norm_query, result_count, ip_hash)
-            VALUES ($1, $2, $3, $4)
-        """, raw_query, norm_query, result_count, ip_hash)
+                (raw_query, norm_query, result_count, ip_hash, was_corrected)
+            VALUES ($1, $2, $3, $4, $5)
+        """, raw_query, norm_query, result_count, ip_hash, was_corrected)
 
 
 async def log_click(
@@ -248,13 +254,32 @@ async def get_trending(limit: int = 10) -> list[dict]:
             SELECT norm_query AS query, COUNT(*) AS count
             FROM search_logs
             WHERE created_at > NOW() - INTERVAL '24 hours'
+              AND result_count > 0
             GROUP BY norm_query
+            HAVING COUNT(*) >= 3
             ORDER BY count DESC
             LIMIT $1
         """, limit)
 
     return [{"query": r["query"], "count": r["count"]} for r in rows]
 
+async def get_popular_phones(limit: int = 20) -> list[dict]:
+    if _pool is None:
+        return []
+
+    async with _pool.acquire() as conn:
+        rows = await conn.fetch("""
+            SELECT norm_query AS query, COUNT(*) AS count
+            FROM search_logs
+            WHERE created_at > NOW() - INTERVAL '24 hours'
+              AND result_count > 0
+            GROUP BY norm_query
+            HAVING COUNT(*) >= 3
+            ORDER BY count DESC
+            LIMIT $1
+        """, limit)
+
+    return [{"query": r["query"], "count": r["count"]} for r in rows]
 
 async def get_scraper_health() -> list:
     if _pool is None:

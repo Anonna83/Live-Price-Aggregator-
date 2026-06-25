@@ -1,6 +1,5 @@
 import aiohttp
-from .keywords import skip_keywords
-
+from app.scrapers.keywords import skip_keywords
 async def search_applegadgets(query: str) -> list:
     url = "https://storeapi.applegadgetsbd.com/api/mini-search"
     payload = {"search_term": query}
@@ -40,11 +39,19 @@ async def search_applegadgets(query: str) -> list:
                 except (ValueError, TypeError):
                     price_int = 0
 
+            media = item.get("media", [])
+            img_url = ""
+            if media:
+                file_name = media[0].get("file_name", "")
+                if file_name:
+                    img_url = f"https://adminapi.applegadgetsbd.com/storage/media/large/{file_name}"
+
             results.append({
                 "retailer": "Apple Gadgets",
                 "name": name,
                 "price": price_int,
                 "url": f"https://www.applegadgetsbd.com/product/{slug}",
+                "img_url": img_url,
                 "in_stock": in_stock,
                 "regular_price": None,
             })

@@ -1,0 +1,10 @@
+{
+  "date": "2026-06-18",
+  "generated_at": "2026-06-18T10:00:00",
+  "total_clusters": 42,
+  "spike_count": 5,
+  "dead_count": 3,
+  "regret_count": 2,
+  "intent_distribution": {"buy": 30, "compare": 12},
+  "top_queries": [{"query": "redmi 13c", "count": 120}]
+}
