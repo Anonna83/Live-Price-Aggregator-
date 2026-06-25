@@ -1,10 +1,21 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Inter, Poppins } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 
-const inter = Inter({ subsets: ["latin"] });
+// Inter as primary sans font (body)
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+});
+
+// Poppins for headings (bold, premium feel)
+const poppins = Poppins({
+  weight: ["400", "500", "600", "700", "800", "900"],
+  subsets: ["latin"],
+  variable: "--font-poppins",
+});
 
 export const metadata: Metadata = {
   title: "TechPrice BD | Smartest Tech Deals",
@@ -17,10 +28,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${inter.variable} ${poppins.variable}`}>
       <body
         suppressHydrationWarning
-        className={`${inter.className} min-h-screen flex flex-col justify-between bg-[#F8FAFC] text-slate-900 transition-colors duration-200`}
+        className="min-h-screen flex flex-col justify-between bg-[#F8FAFC] text-slate-900 transition-colors duration-200 font-sans"
       >
         <Navbar />
         <main className="flex-grow">{children}</main>
