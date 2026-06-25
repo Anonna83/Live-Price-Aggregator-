@@ -31,7 +31,7 @@ export default function ChatWindow({ productSlug, onClose }: ChatWindowProps) {
   return (
     <div className="fixed bottom-24 right-6 z-50 w-96 h-[500px] bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl shadow-2xl flex flex-col overflow-hidden">
       {/* Header */}
-      <div className="flex items-center justify-between px-4 py-3 bg-gradient-to-r from-navy900 to-emerald-900 dark:from-navy500 dark:to-emerald-500">
+      <div className="flex items-center justify-between px-4 py-3 bg-gradient-to-r from-teal-900 to-emerald-900 dark:from-teal-500 dark:to-emerald-500">
         <div className="flex items-center gap-2">
           <div className="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center">
             <span className="text-white text-lg">🤖</span>
@@ -89,12 +89,12 @@ export default function ChatWindow({ productSlug, onClose }: ChatWindowProps) {
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={(e) => e.key === "Enter" && handleSubmit(e)}
             placeholder="Ask about this phone..."
-            className="flex-1 px-3 py-2 text-sm border border-slate-200 dark:border-slate-200 rounded-xl bg-white dark:bg-slate-900 text-slate-800 dark:text-white outline-none focus:ring-2 focus:ring-navy900"
+            className="flex-1 px-3 py-2 text-sm border border-slate-200 dark:border-slate-200 rounded-xl bg-white dark:bg-slate-900 text-slate-800 dark:text-white outline-none focus:ring-2 focus:ring-teal-900"
             disabled={loading}
           />
           <button
             type="submit"
-            className="px-4 py-2 bg-navy900 hover:bg-navy700 text-white text-sm font-bold rounded-xl transition disabled:opacity-50 disabled:cursor-not-allowed"
+            className="px-4 py-2 bg-teal-900 hover:bg-teal-700 text-white text-sm font-bold rounded-xl transition disabled:opacity-50 disabled:cursor-not-allowed"
             disabled={loading || !input.trim()}
           >
             Send
