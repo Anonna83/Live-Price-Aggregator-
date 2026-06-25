@@ -1,0 +1,1262 @@
+[
+  {
+    "retailer": "Gadget & Gear",
+    "name": "iPhone 17",
+    "price": 147999,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/iphone-17",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/Offer Gift/apple-iphone-17-mist-blue877-1771129124028.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "iPhone 17 Pro",
+    "price": 196999,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/iphone-17-pro",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/Offer Gift/iphone-17-pro-deep-blue238-1771129631326.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "iPhone Air",
+    "price": 164999,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/iphone-air",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/iphone-air-space-black565.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "iPhone 17 Pro Max",
+    "price": 216999,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/iphone-17-pro-max",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/Offer Gift/iphone-17-pro-max-cosmic-orange565-1771129691561.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "Tecno SPARK 50 Pro (6/128GB)",
+    "price": 26999,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/tecno-spark-50-pro",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/tecno/tecno-spark-50-pro-grey.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "HONOR X9d 5G (12/512GB)",
+    "price": 48999,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/honor-x9d-5g-12gb-512gb",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/honor/honor-x9d-5g-12gb-512gb-midnight-black.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "Xiaomi 17T (12/256GB)",
+    "price": 74999,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/xiaomi-17t",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/xiaomi-redmi/xiaomi-17t-violet.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "Google Pixel 7 (8/128GB)",
+    "price": 49999,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/google-pixel-7",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/google-pixel/google-pixel-7-obsidian.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "Samsung Galaxy M06 5G (6/128GB)",
+    "price": 27499,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/galaxy-m06-5g-6gb-128gb",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/samsung/samsung-galaxy-m06-black.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "Samsung Galaxy M06 5G (4/64GB)",
+    "price": 19999,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/galaxy-m06-5g",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/samsung/samsung-galaxy-m06-green.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "Honor 600 Lite (8GB/256GB)",
+    "price": 44999,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/honor-600-lite",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/honor/honor-600-lite-green.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "Honor 600 Pro 5G (12/256GB)",
+    "price": 99999,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/honor-600-pro-5g",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/honor/honor-600-pro-5g-orange.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "Honor 600 5G (8/256GB)",
+    "price": 64999,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/honor-600-5g",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/honor/honor-600-5g-orange.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "Oppo A6c 4/64GB",
+    "price": 17999,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/oppo-a6c",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/oppo/oppo-a6c-white.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "Infinix Hot 70 (6/128GB)",
+    "price": 21999,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/infinix-hot-70-6gb-128gb",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/infinix/infinix-hot-70-night-pulse-4.jpg.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "OnePlus Nord CE5 5G (8/256GB)",
+    "price": 34999,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/oneplus-nord-ce5",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/oneplus-nord-ce5-marble-mist130.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "iPhone 16e 128GB",
+    "price": 99999,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/iphone-16e",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/iphone-16e-white803.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "iPhone 16 128GB",
+    "price": 119999,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/iphone-16",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/iphone-16-128gb-teal.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "Samsung Galaxy S26 Ultra (12/256GB)",
+    "price": 199999,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/samsung-galaxy-s26-ultra",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/Samsung Galaxy S26 Ultra (12/256GB)/samsung-galaxy-s26-ultra-1772347558401.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "Samsung Galaxy A06 (4/128GB)",
+    "price": 16299,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/galaxy-a06-4gb-128gb",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/galaxy-a06-black-4gb-128gb608.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "iPhone 17",
+    "price": 147999,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/iphone-17",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/Offer Gift/apple-iphone-17-mist-blue877-1771129124028.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "iPhone 17 Pro",
+    "price": 196999,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/iphone-17-pro",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/Offer Gift/iphone-17-pro-deep-blue238-1771129631326.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "iPhone Air",
+    "price": 164999,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/iphone-air",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/iphone-air-space-black565.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "iPhone 17 Pro Max",
+    "price": 216999,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/iphone-17-pro-max",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/Offer Gift/iphone-17-pro-max-cosmic-orange565-1771129691561.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "Tecno SPARK 50 Pro (6/128GB)",
+    "price": 26999,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/tecno-spark-50-pro",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/tecno/tecno-spark-50-pro-grey.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "HONOR X9d 5G (12/512GB)",
+    "price": 48999,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/honor-x9d-5g-12gb-512gb",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/honor/honor-x9d-5g-12gb-512gb-midnight-black.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "Xiaomi 17T (12/256GB)",
+    "price": 74999,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/xiaomi-17t",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/xiaomi-redmi/xiaomi-17t-violet.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "Google Pixel 7 (8/128GB)",
+    "price": 49999,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/google-pixel-7",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/google-pixel/google-pixel-7-obsidian.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "Samsung Galaxy M06 5G (6/128GB)",
+    "price": 27499,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/galaxy-m06-5g-6gb-128gb",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/samsung/samsung-galaxy-m06-black.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "Samsung Galaxy M06 5G (4/64GB)",
+    "price": 19999,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/galaxy-m06-5g",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/samsung/samsung-galaxy-m06-green.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "Honor 600 Lite (8GB/256GB)",
+    "price": 44999,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/honor-600-lite",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/honor/honor-600-lite-green.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "Honor 600 Pro 5G (12/256GB)",
+    "price": 99999,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/honor-600-pro-5g",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/honor/honor-600-pro-5g-orange.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "Honor 600 5G (8/256GB)",
+    "price": 64999,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/honor-600-5g",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/honor/honor-600-5g-orange.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "Oppo A6c 4/64GB",
+    "price": 17999,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/oppo-a6c",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/oppo/oppo-a6c-white.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "Infinix Hot 70 (6/128GB)",
+    "price": 21999,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/infinix-hot-70-6gb-128gb",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/infinix/infinix-hot-70-night-pulse-4.jpg.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "OnePlus Nord CE5 5G (8/256GB)",
+    "price": 34999,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/oneplus-nord-ce5",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/oneplus-nord-ce5-marble-mist130.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "iPhone 16e 128GB",
+    "price": 99999,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/iphone-16e",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/iphone-16e-white803.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "iPhone 16 128GB",
+    "price": 119999,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/iphone-16",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/iphone-16-128gb-teal.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "Samsung Galaxy S26 Ultra (12/256GB)",
+    "price": 199999,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/samsung-galaxy-s26-ultra",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/Samsung Galaxy S26 Ultra (12/256GB)/samsung-galaxy-s26-ultra-1772347558401.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "Samsung Galaxy A06 (4/128GB)",
+    "price": 16299,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/galaxy-a06-4gb-128gb",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/galaxy-a06-black-4gb-128gb608.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "iPhone 17",
+    "price": 147999,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/iphone-17",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/Offer Gift/apple-iphone-17-mist-blue877-1771129124028.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "iPhone 17 Pro",
+    "price": 196999,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/iphone-17-pro",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/Offer Gift/iphone-17-pro-deep-blue238-1771129631326.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "iPhone Air",
+    "price": 164999,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/iphone-air",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/iphone-air-space-black565.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "iPhone 17 Pro Max",
+    "price": 216999,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/iphone-17-pro-max",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/Offer Gift/iphone-17-pro-max-cosmic-orange565-1771129691561.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "Tecno SPARK 50 Pro (6/128GB)",
+    "price": 26999,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/tecno-spark-50-pro",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/tecno/tecno-spark-50-pro-grey.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "HONOR X9d 5G (12/512GB)",
+    "price": 48999,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/honor-x9d-5g-12gb-512gb",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/honor/honor-x9d-5g-12gb-512gb-midnight-black.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "Xiaomi 17T (12/256GB)",
+    "price": 74999,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/xiaomi-17t",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/xiaomi-redmi/xiaomi-17t-violet.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "Google Pixel 7 (8/128GB)",
+    "price": 49999,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/google-pixel-7",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/google-pixel/google-pixel-7-obsidian.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "Samsung Galaxy M06 5G (6/128GB)",
+    "price": 27499,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/galaxy-m06-5g-6gb-128gb",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/samsung/samsung-galaxy-m06-black.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "Samsung Galaxy M06 5G (4/64GB)",
+    "price": 19999,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/galaxy-m06-5g",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/samsung/samsung-galaxy-m06-green.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "Honor 600 Lite (8GB/256GB)",
+    "price": 44999,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/honor-600-lite",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/honor/honor-600-lite-green.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "Honor 600 Pro 5G (12/256GB)",
+    "price": 99999,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/honor-600-pro-5g",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/honor/honor-600-pro-5g-orange.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "Honor 600 5G (8/256GB)",
+    "price": 64999,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/honor-600-5g",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/honor/honor-600-5g-orange.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "Oppo A6c 4/64GB",
+    "price": 17999,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/oppo-a6c",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/oppo/oppo-a6c-white.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "Infinix Hot 70 (6/128GB)",
+    "price": 21999,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/infinix-hot-70-6gb-128gb",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/infinix/infinix-hot-70-night-pulse-4.jpg.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "OnePlus Nord CE5 5G (8/256GB)",
+    "price": 34999,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/oneplus-nord-ce5",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/oneplus-nord-ce5-marble-mist130.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "iPhone 16e 128GB",
+    "price": 99999,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/iphone-16e",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/iphone-16e-white803.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "iPhone 16 128GB",
+    "price": 119999,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/iphone-16",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/iphone-16-128gb-teal.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "Samsung Galaxy S26 Ultra (12/256GB)",
+    "price": 199999,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/samsung-galaxy-s26-ultra",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/Samsung Galaxy S26 Ultra (12/256GB)/samsung-galaxy-s26-ultra-1772347558401.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "Samsung Galaxy A06 (4/128GB)",
+    "price": 16299,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/galaxy-a06-4gb-128gb",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/galaxy-a06-black-4gb-128gb608.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "iPhone 17",
+    "price": 147999,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/iphone-17",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/Offer Gift/apple-iphone-17-mist-blue877-1771129124028.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "iPhone 17 Pro",
+    "price": 196999,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/iphone-17-pro",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/Offer Gift/iphone-17-pro-deep-blue238-1771129631326.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "iPhone Air",
+    "price": 164999,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/iphone-air",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/iphone-air-space-black565.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "iPhone 17 Pro Max",
+    "price": 216999,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/iphone-17-pro-max",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/Offer Gift/iphone-17-pro-max-cosmic-orange565-1771129691561.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "Tecno SPARK 50 Pro (6/128GB)",
+    "price": 26999,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/tecno-spark-50-pro",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/tecno/tecno-spark-50-pro-grey.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "HONOR X9d 5G (12/512GB)",
+    "price": 48999,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/honor-x9d-5g-12gb-512gb",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/honor/honor-x9d-5g-12gb-512gb-midnight-black.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "Xiaomi 17T (12/256GB)",
+    "price": 74999,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/xiaomi-17t",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/xiaomi-redmi/xiaomi-17t-violet.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "Google Pixel 7 (8/128GB)",
+    "price": 49999,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/google-pixel-7",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/google-pixel/google-pixel-7-obsidian.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "Samsung Galaxy M06 5G (6/128GB)",
+    "price": 27499,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/galaxy-m06-5g-6gb-128gb",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/samsung/samsung-galaxy-m06-black.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "Samsung Galaxy M06 5G (4/64GB)",
+    "price": 19999,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/galaxy-m06-5g",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/samsung/samsung-galaxy-m06-green.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "Honor 600 Lite (8GB/256GB)",
+    "price": 44999,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/honor-600-lite",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/honor/honor-600-lite-green.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "Honor 600 Pro 5G (12/256GB)",
+    "price": 99999,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/honor-600-pro-5g",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/honor/honor-600-pro-5g-orange.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "Honor 600 5G (8/256GB)",
+    "price": 64999,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/honor-600-5g",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/honor/honor-600-5g-orange.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "Oppo A6c 4/64GB",
+    "price": 17999,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/oppo-a6c",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/oppo/oppo-a6c-white.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "Infinix Hot 70 (6/128GB)",
+    "price": 21999,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/infinix-hot-70-6gb-128gb",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/infinix/infinix-hot-70-night-pulse-4.jpg.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "OnePlus Nord CE5 5G (8/256GB)",
+    "price": 34999,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/oneplus-nord-ce5",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/oneplus-nord-ce5-marble-mist130.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "iPhone 16e 128GB",
+    "price": 99999,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/iphone-16e",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/iphone-16e-white803.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "iPhone 16 128GB",
+    "price": 119999,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/iphone-16",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/iphone-16-128gb-teal.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "Samsung Galaxy S26 Ultra (12/256GB)",
+    "price": 199999,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/samsung-galaxy-s26-ultra",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/Samsung Galaxy S26 Ultra (12/256GB)/samsung-galaxy-s26-ultra-1772347558401.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "Samsung Galaxy A06 (4/128GB)",
+    "price": 16299,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/galaxy-a06-4gb-128gb",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/galaxy-a06-black-4gb-128gb608.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "iPhone 17",
+    "price": 147999,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/iphone-17",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/Offer Gift/apple-iphone-17-mist-blue877-1771129124028.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "iPhone 17 Pro",
+    "price": 196999,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/iphone-17-pro",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/Offer Gift/iphone-17-pro-deep-blue238-1771129631326.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "iPhone Air",
+    "price": 164999,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/iphone-air",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/iphone-air-space-black565.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "iPhone 17 Pro Max",
+    "price": 216999,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/iphone-17-pro-max",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/Offer Gift/iphone-17-pro-max-cosmic-orange565-1771129691561.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "Tecno SPARK 50 Pro (6/128GB)",
+    "price": 26999,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/tecno-spark-50-pro",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/tecno/tecno-spark-50-pro-grey.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "HONOR X9d 5G (12/512GB)",
+    "price": 48999,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/honor-x9d-5g-12gb-512gb",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/honor/honor-x9d-5g-12gb-512gb-midnight-black.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "Xiaomi 17T (12/256GB)",
+    "price": 74999,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/xiaomi-17t",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/xiaomi-redmi/xiaomi-17t-violet.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "Google Pixel 7 (8/128GB)",
+    "price": 49999,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/google-pixel-7",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/google-pixel/google-pixel-7-obsidian.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "Samsung Galaxy M06 5G (6/128GB)",
+    "price": 27499,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/galaxy-m06-5g-6gb-128gb",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/samsung/samsung-galaxy-m06-black.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "Samsung Galaxy M06 5G (4/64GB)",
+    "price": 19999,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/galaxy-m06-5g",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/samsung/samsung-galaxy-m06-green.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "Honor 600 Lite (8GB/256GB)",
+    "price": 44999,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/honor-600-lite",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/honor/honor-600-lite-green.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "Honor 600 Pro 5G (12/256GB)",
+    "price": 99999,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/honor-600-pro-5g",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/honor/honor-600-pro-5g-orange.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "Honor 600 5G (8/256GB)",
+    "price": 64999,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/honor-600-5g",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/honor/honor-600-5g-orange.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "Oppo A6c 4/64GB",
+    "price": 17999,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/oppo-a6c",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/oppo/oppo-a6c-white.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "Infinix Hot 70 (6/128GB)",
+    "price": 21999,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/infinix-hot-70-6gb-128gb",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/infinix/infinix-hot-70-night-pulse-4.jpg.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "OnePlus Nord CE5 5G (8/256GB)",
+    "price": 34999,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/oneplus-nord-ce5",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/oneplus-nord-ce5-marble-mist130.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "iPhone 16e 128GB",
+    "price": 99999,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/iphone-16e",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/iphone-16e-white803.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "iPhone 16 128GB",
+    "price": 119999,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/iphone-16",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/iphone-16-128gb-teal.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "Samsung Galaxy S26 Ultra (12/256GB)",
+    "price": 199999,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/samsung-galaxy-s26-ultra",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/Samsung Galaxy S26 Ultra (12/256GB)/samsung-galaxy-s26-ultra-1772347558401.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "Samsung Galaxy A06 (4/128GB)",
+    "price": 16299,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/galaxy-a06-4gb-128gb",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/galaxy-a06-black-4gb-128gb608.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "iPhone 17",
+    "price": 147999,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/iphone-17",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/Offer Gift/apple-iphone-17-mist-blue877-1771129124028.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "iPhone 17 Pro",
+    "price": 196999,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/iphone-17-pro",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/Offer Gift/iphone-17-pro-deep-blue238-1771129631326.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "iPhone Air",
+    "price": 164999,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/iphone-air",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/iphone-air-space-black565.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "iPhone 17 Pro Max",
+    "price": 216999,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/iphone-17-pro-max",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/Offer Gift/iphone-17-pro-max-cosmic-orange565-1771129691561.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "Tecno SPARK 50 Pro (6/128GB)",
+    "price": 26999,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/tecno-spark-50-pro",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/tecno/tecno-spark-50-pro-grey.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "HONOR X9d 5G (12/512GB)",
+    "price": 48999,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/honor-x9d-5g-12gb-512gb",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/honor/honor-x9d-5g-12gb-512gb-midnight-black.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "Xiaomi 17T (12/256GB)",
+    "price": 74999,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/xiaomi-17t",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/xiaomi-redmi/xiaomi-17t-violet.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "Google Pixel 7 (8/128GB)",
+    "price": 49999,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/google-pixel-7",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/google-pixel/google-pixel-7-obsidian.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "Samsung Galaxy M06 5G (6/128GB)",
+    "price": 27499,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/galaxy-m06-5g-6gb-128gb",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/samsung/samsung-galaxy-m06-black.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "Samsung Galaxy M06 5G (4/64GB)",
+    "price": 19999,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/galaxy-m06-5g",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/samsung/samsung-galaxy-m06-green.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "Honor 600 Lite (8GB/256GB)",
+    "price": 44999,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/honor-600-lite",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/honor/honor-600-lite-green.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "Honor 600 Pro 5G (12/256GB)",
+    "price": 99999,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/honor-600-pro-5g",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/honor/honor-600-pro-5g-orange.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "Honor 600 5G (8/256GB)",
+    "price": 64999,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/honor-600-5g",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/honor/honor-600-5g-orange.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "Oppo A6c 4/64GB",
+    "price": 17999,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/oppo-a6c",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/oppo/oppo-a6c-white.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "Infinix Hot 70 (6/128GB)",
+    "price": 21999,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/infinix-hot-70-6gb-128gb",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/infinix/infinix-hot-70-night-pulse-4.jpg.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "OnePlus Nord CE5 5G (8/256GB)",
+    "price": 34999,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/oneplus-nord-ce5",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/oneplus-nord-ce5-marble-mist130.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "iPhone 16e 128GB",
+    "price": 99999,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/iphone-16e",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/iphone-16e-white803.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "iPhone 16 128GB",
+    "price": 119999,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/iphone-16",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/iphone-16-128gb-teal.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "Samsung Galaxy S26 Ultra (12/256GB)",
+    "price": 199999,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/samsung-galaxy-s26-ultra",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/Samsung Galaxy S26 Ultra (12/256GB)/samsung-galaxy-s26-ultra-1772347558401.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "Samsung Galaxy A06 (4/128GB)",
+    "price": 16299,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/galaxy-a06-4gb-128gb",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/galaxy-a06-black-4gb-128gb608.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "iPhone 17",
+    "price": 147999,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/iphone-17",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/Offer Gift/apple-iphone-17-mist-blue877-1771129124028.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "iPhone 17 Pro",
+    "price": 196999,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/iphone-17-pro",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/Offer Gift/iphone-17-pro-deep-blue238-1771129631326.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "iPhone Air",
+    "price": 164999,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/iphone-air",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/iphone-air-space-black565.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "iPhone 17 Pro Max",
+    "price": 216999,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/iphone-17-pro-max",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/Offer Gift/iphone-17-pro-max-cosmic-orange565-1771129691561.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "Tecno SPARK 50 Pro (6/128GB)",
+    "price": 26999,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/tecno-spark-50-pro",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/tecno/tecno-spark-50-pro-grey.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "HONOR X9d 5G (12/512GB)",
+    "price": 48999,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/honor-x9d-5g-12gb-512gb",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/honor/honor-x9d-5g-12gb-512gb-midnight-black.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "Xiaomi 17T (12/256GB)",
+    "price": 74999,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/xiaomi-17t",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/xiaomi-redmi/xiaomi-17t-violet.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "Google Pixel 7 (8/128GB)",
+    "price": 49999,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/google-pixel-7",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/google-pixel/google-pixel-7-obsidian.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "Samsung Galaxy M06 5G (6/128GB)",
+    "price": 27499,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/galaxy-m06-5g-6gb-128gb",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/samsung/samsung-galaxy-m06-black.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "Samsung Galaxy M06 5G (4/64GB)",
+    "price": 19999,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/galaxy-m06-5g",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/samsung/samsung-galaxy-m06-green.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "Honor 600 Lite (8GB/256GB)",
+    "price": 44999,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/honor-600-lite",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/honor/honor-600-lite-green.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "Honor 600 Pro 5G (12/256GB)",
+    "price": 99999,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/honor-600-pro-5g",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/honor/honor-600-pro-5g-orange.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "Honor 600 5G (8/256GB)",
+    "price": 64999,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/honor-600-5g",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/honor/honor-600-5g-orange.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "Oppo A6c 4/64GB",
+    "price": 17999,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/oppo-a6c",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/oppo/oppo-a6c-white.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "Infinix Hot 70 (6/128GB)",
+    "price": 21999,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/infinix-hot-70-6gb-128gb",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/infinix/infinix-hot-70-night-pulse-4.jpg.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "OnePlus Nord CE5 5G (8/256GB)",
+    "price": 34999,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/oneplus-nord-ce5",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/oneplus-nord-ce5-marble-mist130.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "iPhone 16e 128GB",
+    "price": 99999,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/iphone-16e",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/iphone-16e-white803.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "iPhone 16 128GB",
+    "price": 119999,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/iphone-16",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/iphone-16-128gb-teal.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "Samsung Galaxy S26 Ultra (12/256GB)",
+    "price": 199999,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/samsung-galaxy-s26-ultra",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/Samsung Galaxy S26 Ultra (12/256GB)/samsung-galaxy-s26-ultra-1772347558401.jpeg",
+    "in_stock": true
+  },
+  {
+    "retailer": "Gadget & Gear",
+    "name": "Samsung Galaxy A06 (4/128GB)",
+    "price": 16299,
+    "regular_price": null,
+    "url": "https://gadgetandgear.com/product/galaxy-a06-4gb-128gb",
+    "img_url": "https://assets.gadgetandgear.com/upload/media/galaxy-a06-black-4gb-128gb608.jpeg",
+    "in_stock": true
+  }
+]
