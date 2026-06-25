@@ -91,7 +91,7 @@ export default function AboutUsPage() {
                 </div>
 
                 <h3 className="font-extrabold text-xs text-slate-800 tracking-tight mb-0.5">{member.name}</h3>
-                <span className="font-bold text-[10px] text-teal-600 uppercase tracking-wider block mb-2">{member.role}</span>
+                <span className="font-bold text-[10px] text-teal-900 uppercase tracking-wider block mb-2">{member.role}</span>
                 <span className="font-medium text-[9px] px-2 py-0.5 bg-slate-100 text-slate-600 rounded-full border border-slate-200 uppercase tracking-wider">{member.university}</span>
               </div>
             ))}

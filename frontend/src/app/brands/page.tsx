@@ -153,7 +153,7 @@ export default function BrandsFilterPage() {
               {selectedBrands.length > 0 && (
                 <button
                   onClick={clearFilters}
-                  className="text-xs text-teal-600 hover:text-teal-700 font-medium"
+                  className="text-xs text-teal-900 hover:text-teal-700 font-medium"
                 >
                   Clear All
                 </button>
@@ -170,7 +170,7 @@ export default function BrandsFilterPage() {
                     text-left px-3 py-2.5 rounded-lg transition-all duration-200
                     flex items-center justify-between w-full
                     ${selectedBrands.includes(item.brand)
-                      ? 'bg-teal-600 text-white shadow-md'
+                      ? 'bg-teal-900 text-white shadow-md'
                       : 'hover:bg-slate-100 text-slate-700'
                     }
                     ${filteringBrand === item.brand ? 'opacity-50 cursor-wait' : ''}
@@ -203,7 +203,7 @@ export default function BrandsFilterPage() {
                 {loading ? "Loading products..." : `${phones.length} product${phones.length !== 1 ? 's' : ''} found`}
               </p>
               {selectedBrands.length > 0 && (
-                <p className="text-sm text-teal-600">
+                <p className="text-sm text-teal-900">
                   Filtering by: {selectedBrands.join(', ')}
                 </p>
               )}
@@ -228,7 +228,7 @@ export default function BrandsFilterPage() {
                     : 'No products available at the moment'}
                 </p>
                 {selectedBrands.length > 0 && (
-                  <button onClick={clearFilters} className="mt-4 text-teal-600 hover:text-teal-700 font-medium">
+                  <button onClick={clearFilters} className="mt-4 text-teal-900 hover:text-teal-700 font-medium">
                     Clear filters
                   </button>
                 )}
@@ -256,7 +256,7 @@ export default function BrandsFilterPage() {
                     </div>
 
                     {product.brand && (
-                      <div className="text-xs font-medium text-teal-600 uppercase tracking-wider mb-1">
+                      <div className="text-xs font-medium text-teal-900 uppercase tracking-wider mb-1">
                         {product.brand}
                       </div>
                     )}
@@ -265,7 +265,7 @@ export default function BrandsFilterPage() {
                       {product.model}
                     </h3>
 
-                    <span className="inline-block mt-1 text-xs text-teal-600 group-hover:text-teal-700 font-medium transition-colors">
+                    <span className="inline-block mt-1 text-xs text-teal-900 group-hover:text-teal-700 font-medium transition-colors">
                       Check Live Price →
                     </span>
                   </Link>

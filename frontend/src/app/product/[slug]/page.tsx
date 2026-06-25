@@ -58,7 +58,7 @@ export default async function ProductDetailsPage({
     <div className="max-w-7xl mx-auto px-4 py-12 min-h-screen">
       {/* হেডার সেকশন */}
       <div className="border-b border-slate-100 pb-8 mb-8">
-        <span className="text-[10px] font-black uppercase tracking-wider text-teal-600 bg-teal-50 px-2.5 py-1 rounded-md">
+        <span className="text-[10px] font-black uppercase tracking-wider text-teal-900 bg-teal-50 px-2.5 py-1 rounded-md">
           {phone.brand}
         </span>
         <h1 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight mt-3 mb-2">
@@ -102,7 +102,7 @@ export default async function ProductDetailsPage({
                     href={p.productUrl} 
                     target="_blank" 
                     rel="noopener noreferrer"
-                    className="w-full py-2.5 bg-slate-900 hover:bg-teal-600 text-white text-center text-xs font-black rounded-xl transition-colors cursor-pointer"
+                    className="w-full py-2.5 bg-slate-900 hover:bg-teal-900 text-white text-center text-xs font-black rounded-xl transition-colors cursor-pointer"
                   >
                     Go to Store
                   </a>

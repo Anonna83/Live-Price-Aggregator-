@@ -18,22 +18,22 @@ export default function HowItWorksPage() {
         {/* ৪টি ধাপের সেকশন */}
         <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-20">
           <div className="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm text-center">
-            <span className="bg-teal-50 text-teal-600 font-black w-8 h-8 rounded-full flex items-center justify-center mx-auto mb-4 text-sm">1</span>
+            <span className="bg-teal-50 text-teal-900 font-black w-8 h-8 rounded-full flex items-center justify-center mx-auto mb-4 text-sm">1</span>
             <h3 className="font-bold text-xs text-slate-800 mb-2">Search a phone</h3>
             <p className="text-[10px] text-slate-500 leading-relaxed">Type any model name. We check all 13 Bangladeshi retailers live.</p>
           </div>
           <div className="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm text-center">
-            <span className="bg-teal-50 text-teal-600 font-black w-8 h-8 rounded-full flex items-center justify-center mx-auto mb-4 text-sm">2</span>
+            <span className="bg-teal-50 text-teal-900 font-black w-8 h-8 rounded-full flex items-center justify-center mx-auto mb-4 text-sm">2</span>
             <h3 className="font-bold text-xs text-slate-800 mb-2">Compare prices</h3>
             <p className="text-[10px] text-slate-500 leading-relaxed">Results stream in as stores respond. Sort by price or filter in-stock only.</p>
           </div>
           <div className="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm text-center">
-            <span className="bg-teal-50 text-teal-600 font-black w-8 h-8 rounded-full flex items-center justify-center mx-auto mb-4 text-sm">3</span>
+            <span className="bg-teal-50 text-teal-900 font-black w-8 h-8 rounded-full flex items-center justify-center mx-auto mb-4 text-sm">3</span>
             <h3 className="font-bold text-xs text-slate-800 mb-2">Compare models</h3>
             <p className="text-[10px] text-slate-500 leading-relaxed">Put two phones side by side. Share the link with friends.</p>
           </div>
           <div className="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm text-center">
-            <span className="bg-teal-50 text-teal-600 font-black w-8 h-8 rounded-full flex items-center justify-center mx-auto mb-4 text-sm">4</span>
+            <span className="bg-teal-50 text-teal-900 font-black w-8 h-8 rounded-full flex items-center justify-center mx-auto mb-4 text-sm">4</span>
             <h3 className="font-bold text-xs text-slate-800 mb-2">Buy at the store</h3>
             <p className="text-[10px] text-slate-500 leading-relaxed">Click "Buy Now" and go straight to the retailer's page.</p>
           </div>
