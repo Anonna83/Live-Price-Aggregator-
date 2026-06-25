@@ -70,11 +70,10 @@ async def search(request: Request, q: str = Query(..., max_length=150)):
     cached = await get_cached(q)
     if cached is not None:
         corrected = await correct_query(q)
-        log_query = corrected if corrected else q
         was_corrected = corrected is not None
         await log_search(
-            raw_query=log_query,
-            norm_query=normalize(log_query),
+            raw_query=q,
+            norm_query=normalize(q),
             result_count=len(cached),
             ip=ip,
             was_corrected=was_corrected
@@ -104,11 +103,10 @@ async def search(request: Request, q: str = Query(..., max_length=150)):
                 yield f"data: {json.dumps(data)}\n\n"
 
         corrected = await correct_query(q)
-        log_query = corrected if corrected else q
         was_corrected = corrected is not None
         await log_search(
-            raw_query=log_query,
-            norm_query=normalize(log_query),
+            raw_query=q,
+            norm_query=normalize(q),
             result_count=len(serialized),
             ip=ip,
             was_corrected=was_corrected

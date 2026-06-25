@@ -251,25 +251,35 @@ async def get_trending(limit: int = 10) -> list[dict]:
 
     async with _pool.acquire() as conn:
         rows = await conn.fetch("""
-            SELECT
-                norm_query AS query,
-                COUNT(*) AS count,
-                BOOL_OR(was_corrected) AS any_corrected
+            SELECT norm_query AS query, COUNT(*) AS count
             FROM search_logs
             WHERE created_at > NOW() - INTERVAL '24 hours'
               AND result_count > 0
             GROUP BY norm_query
-            HAVING (
-                (BOOL_OR(was_corrected) = TRUE AND COUNT(*) >= 3)
-                OR
-                (BOOL_OR(was_corrected) = FALSE AND COUNT(*) >= 10)
-            )
+            HAVING COUNT(*) >= 3
             ORDER BY count DESC
             LIMIT $1
         """, limit)
 
     return [{"query": r["query"], "count": r["count"]} for r in rows]
 
+async def get_popular_phones(limit: int = 20) -> list[dict]:
+    if _pool is None:
+        return []
+
+    async with _pool.acquire() as conn:
+        rows = await conn.fetch("""
+            SELECT norm_query AS query, COUNT(*) AS count
+            FROM search_logs
+            WHERE created_at > NOW() - INTERVAL '24 hours'
+              AND result_count > 0
+            GROUP BY norm_query
+            HAVING COUNT(*) >= 3
+            ORDER BY count DESC
+            LIMIT $1
+        """, limit)
+
+    return [{"query": r["query"], "count": r["count"]} for r in rows]
 
 async def get_scraper_health() -> list:
     if _pool is None:

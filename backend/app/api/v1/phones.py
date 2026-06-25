@@ -29,7 +29,6 @@ def is_phone(result: dict) -> bool:
 
 
 def get_all_prices_from_cache(cached_results: list, filter_slug: str = None) -> list:
-    """Redis cache থেকে সব retailer এর prices বের করো"""
     if not cached_results:
         return []
 
@@ -61,8 +60,6 @@ def get_all_prices_from_cache(cached_results: list, filter_slug: str = None) -> 
 
 
 async def fetch_prices_with_fallback(slug: str, phone: dict) -> list:
-    """Multiple strategies দিয়ে Redis থেকে prices খোঁজো"""
-
     cached = await get_cached(slug)
     prices = get_all_prices_from_cache(cached, filter_slug=slug) if cached else []
     if prices:
@@ -89,81 +86,109 @@ async def fetch_prices_with_fallback(slug: str, phone: dict) -> list:
             return prices
 
     return []
+
+
 @router.get("/phones/population-status")
 async def population_status():
-    """P3-এর scraper কতটা phone_specs populate করেছে দেখার জন্য —
-    browser/Swagger দিয়ে hit করো, MongoDB tool লাগবে না"""
     return await get_population_stats()
+
 
 @router.get("/phones/popular")
 async def get_popular():
-    """PostgreSQL trending queries থেকে popular phones বের করো"""
+    """Trending queries থেকে popular phones — cache miss হলে MongoDB fallback"""
     rows = await get_trending(limit=20)
 
     seen_slugs = set()
     result = []
 
     for row in rows:
-        if len(result) >= 10:
+        if len(result) >= 12:
             break
 
         query = row["query"]
         cached_results = await get_cached(query)
 
-        if not cached_results:
-            continue
+        phone_doc = None
+        image_url = None
+        price = None
+        retailer = None
+        offers = []
+        name = None
+        slug = None
 
-        valid = [
-            r for r in cached_results
-            if r.get("price_bdt", 0) > 0
-            and r.get("availability") == "in_stock"
-            and r.get("base_model_slug")
-            and is_phone(r)
-        ]
+        if cached_results:
+            # Cache hit — scraper data use করো
+            valid = [
+                r for r in cached_results
+                if r.get("price_bdt", 0) > 0
+                and r.get("base_model_slug")
+                and is_phone(r)
+            ]
 
-        if not valid:
-            continue
-
-        best = max(valid, key=lambda x: x.get("match_score", 0))
-        slug = best.get("base_model_slug")
-
-        if slug in seen_slugs:
-            continue
-        seen_slugs.add(slug)
-
-        # ── নতুন: একই slug-এর সব valid retailer offer একসাথে collect করা।
-        # আগে শুধু "best" (highest match_score) একটা retailer রাখা হতো,
-        # বাকি retailer-গুলো ফেলে দেওয়া হতো — এখন "Available At" শপ
-        # বাটনগুলোর জন্য পুরো list দরকার।
-        same_slug_offers = [r for r in valid if r.get("base_model_slug") == slug]
-        seen_retailers: dict = {}
-        for r in same_slug_offers:
-            retailer = r.get("retailer_name")
-            if not retailer:
+            if not valid:
                 continue
-            price = r.get("price_bdt", 0)
-            # একই retailer একাধিকবার থাকলে সবচেয়ে কম দামটা রাখা
-            if retailer not in seen_retailers or price < seen_retailers[retailer]["price_bdt"]:
-                seen_retailers[retailer] = {
-                    "retailer_name": retailer,
-                    "price_bdt": price,
-                    "product_url": r.get("product_url"),
-                    "availability": r.get("availability"),
-                }
-        offers = sorted(seen_retailers.values(), key=lambda x: x["price_bdt"])
 
-        # cache-এ image_url থাকে না, তাই phone_specs থেকে real image নেওয়া
-        phone_doc = await get_phone_specs(slug)
-        image_url = phone_doc.get("image_url") if phone_doc else None
+            best = max(valid, key=lambda x: x.get("match_score", 0))
+            slug = best.get("base_model_slug")
+
+            if slug in seen_slugs:
+                continue
+            seen_slugs.add(slug)
+
+            same_slug_offers = [r for r in valid if r.get("base_model_slug") == slug]
+            seen_retailers: dict = {}
+            for r in same_slug_offers:
+                ret = r.get("retailer_name")
+                if not ret:
+                    continue
+                p = r.get("price_bdt", 0)
+                if ret not in seen_retailers or p < seen_retailers[ret]["price_bdt"]:
+                    seen_retailers[ret] = {
+                        "retailer_name": ret,
+                        "price_bdt": p,
+                        "product_url": r.get("product_url"),
+                        "availability": r.get("availability"),
+                    }
+            offers = sorted(seen_retailers.values(), key=lambda x: x["price_bdt"])
+
+            phone_doc = await get_phone_specs(slug)
+            image_url = phone_doc.get("image_url") if phone_doc else None
+            name = best.get("product_title")
+            price = best.get("price_bdt")
+            retailer = best.get("retailer_name")
+
+        else:
+            # Cache miss — MongoDB থেকে fallback
+            # query দিয়ে MongoDB-তে phone খোঁজো
+            from app.db.mongo_client import suggest_phones
+            suggestions = await suggest_phones(query, limit=1)
+            if not suggestions:
+                continue
+
+            top = suggestions[0]
+            slug = top.get("slug")
+            if not slug or slug in seen_slugs:
+                continue
+            seen_slugs.add(slug)
+
+            phone_doc = await get_phone_specs(slug)
+            if not phone_doc:
+                continue
+
+            image_url = phone_doc.get("image_url")
+            name = f"{phone_doc.get('brand', '')} {phone_doc.get('model', '')}".strip()
+            price = phone_doc.get("last_known_price") or phone_doc.get("launch_price_bdt")
+            retailer = None
+            offers = []
 
         result.append({
             "query": query,
             "searchCount": row["count"],
-            "name": best.get("product_title"),
+            "name": name,
             "slug": slug,
             "image": image_url,
-            "price": best.get("price_bdt"),
-            "retailer": best.get("retailer_name"),
+            "price": price,
+            "retailer": retailer,
             "offers": offers,
             "productUrl": f"/product/{slug}",
         })
@@ -179,15 +204,6 @@ async def get_products(
     limit: int = Query(20, gt=0, le=100),
     page: int = Query(1, gt=0),
 ):
-    """
-    Catalog/browse endpoint — brand আর price range filter সাপোর্ট করে।
-    P1 এর "By Budget" / "By Brands" পেজের জন্য (lib/api.ts: getProducts())।
-    ⚠️ Price live scrape হয় (P3 এর scraper এখনো চালু হয়নি), তাই বেশিরভাগ
-    ফোনের price 0/null থাকবে যতক্ষণ না scraper populate করে।
-    min_price/max_price filter দেওয়া হলে শুধু known-price ফোন ফিরবে;
-    filter ছাড়া কল করলে price থাকুক বা না থাকুক সব ফোন (brand filter মেনে) ফিরবে।
-    P1-কে price 0/null হলে UI-তে "Price unavailable" দেখানোর কথা বলা হয়েছে।
-    """
     products = await get_products_filtered(
         brand=brand, min_price=min_price, max_price=max_price, limit=limit, page=page
     )
@@ -199,15 +215,12 @@ async def get_budget_phones_endpoint(
     max: int = Query(..., gt=0, description="Maximum price in BDT"),
     limit: int = Query(20, gt=0, le=100)
 ):
-    """MongoDB থেকে launch_price_bdt <= max এমন phones বের করো"""
     phones = await get_budget_phones(max_price=max, limit=limit)
     return {"max_price": max, "count": len(phones), "phones": phones}
 
 
 @router.get("/phones/{slug}")
 async def get_phone(slug: str):
-    """MongoDB থেকে specs + Redis থেকে সব retailer prices"""
-
     phone = await get_phone_specs(slug)
     if not phone:
         raise HTTPException(status_code=404, detail=f"Phone '{slug}' not found")
