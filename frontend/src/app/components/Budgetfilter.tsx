@@ -26,7 +26,7 @@ export default function BudgetFilter({ selectedBudget, onSelectBudget }: BudgetF
           onClick={() => onSelectBudget("All", 0, 999999)}
           className={`px-4 py-2 text-xs font-bold rounded-xl border transition-all ${
             selectedBudget === "All"
-              ? "bg-teal-600 border-teal-600 text-white"
+              ? "bg-teal-900 border-teal-900 text-white"
               : "bg-slate-50 dark:bg-slate-800/50 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:bg-slate-100"
           }`}
         >
@@ -39,7 +39,7 @@ export default function BudgetFilter({ selectedBudget, onSelectBudget }: BudgetF
             onClick={() => onSelectBudget(range.label, range.min, range.max)}
             className={`px-4 py-2 text-xs font-bold rounded-xl border transition-all ${
               selectedBudget === range.label
-                ? "bg-teal-600 border-teal-600 text-white"
+                ? "bg-teal-900 border-teal-900 text-white"
                 : "bg-slate-50 dark:bg-slate-800/50 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:bg-slate-100"
             }`}
           >

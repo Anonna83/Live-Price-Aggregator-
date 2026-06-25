@@ -10,11 +10,7 @@ export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const isHomepage = pathname === "/";
 
-  const handleSignInClick = () => {
-    setIsOpen(false);
-    router.push("/auth/signin");
-  };
-
+  
   const getLinkStyle = (path: string) => {
     const isActive = pathname === path;
     return isActive
@@ -70,12 +66,7 @@ export default function Navbar() {
                 />
               </form>
             )}
-            <button 
-              onClick={handleSignInClick}
-              className="px-5 py-2 border border-slate-200 hover:border-slate-900 rounded-xl text-xs font-black text-slate-800 transition-all cursor-pointer"
-            >
-              Sign In
-            </button>
+            
           </div>
 
           {/* Mobile Hamburger */}
@@ -117,12 +108,7 @@ export default function Navbar() {
           )}
 
           <div className="pt-4 px-3 border-t border-slate-100">
-            <button 
-              onClick={handleSignInClick}
-              className="w-full py-2.5 bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-xs font-black transition-colors cursor-pointer"
-            >
-              Sign In
-            </button>
+            
           </div>
         </div>
       )}
