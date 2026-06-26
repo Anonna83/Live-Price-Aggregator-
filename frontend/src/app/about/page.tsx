@@ -7,7 +7,7 @@ const teamMembers = [
     name: "Md. Mohoiminul Islam Chowdhury Sohol",
    
     university: "Project Manager at BrainStation 23",
-    image: "/logos/sohol bhai.jpeg", // ⚠️ Update with correct path
+    image: "/logos/sohol-bhai.jpeg", // ⚠️ Update with correct path
     isLead: true,
   },
   // ── Other Members ──
