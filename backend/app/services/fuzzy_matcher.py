@@ -20,9 +20,9 @@ NON_PHONE_KEYWORDS = [
     'gaming console', 'playstation', 'xbox', 'nintendo', 'air fryer',
 ]
 
-# ── strengthened: storage variant gulo aro comprehensive (digit + unit
-# combination, space/no-space, ROM/RAM combined notation jeমন "8/128",
-# "8+128" common retailer listing-e dekha jay) ──
+# ── strengthened: storage variant are comprehensive (digit + unit
+# combination, space/no-space, ROM/RAM combined notation like "8/128",
+# "8+128" common retailer listing- ──
 NOISE_TOKENS = [
     '32gb', '64gb', '128gb', '256gb', '512gb', '1tb', '2tb',
     '2gb', '3gb', '4gb', '6gb', '8gb', '12gb', '16gb', '18gb', '24gb',
@@ -44,9 +44,8 @@ NOISE_TOKENS = [
     'limited edition', 'special edition', 'exclusive',
 ]
 
-# ── strengthened: slug-er jonno aro tight, কারণ slug e kono brand/color/
-# storage thaka uchit na, kintu connector word ar marketing fluff bad
-# dewa jate same phone alada slug na পায় ──
+# ── strengthened: slug-
+
 SLUG_NOISE_TOKENS = [
     'black', 'white', 'blue', 'silver', 'gold', 'green',
     'purple', 'pink', 'red', 'orange', 'yellow', 'gray', 'grey',
@@ -63,9 +62,7 @@ SLUG_NOISE_TOKENS = [
     'in', 'for', 'the', 'with', 'a', 'an', 'of', 'and', 'on', 'at'
 ]
 
-# ── strengthened: aro common sub-brand/series codename map kora hoyeche,
-# jate ekই phone retailer-bhede vinno naam-e listed thakleo same canonical
-# brand-e map hoy (e.g. "Note 13" Xiaomi-r series, "M14" Samsung-er) ──
+
 SUB_BRAND_MAP = {
     'redmi'  : 'xiaomi',
     'poco'   : 'xiaomi',
@@ -193,10 +190,7 @@ async def filter_results(query: str, results: list[ProductResult]) -> list[Produ
 
     confident.sort(key=lambda x: x.match_score, reverse=True)
 
-    # ── নতুন: confident result গুলোর base_model_slug দিয়ে MongoDB থেকে
-    # canonical phone image batch lookup করে attach করা। scraper-এর raw
-    # result-এ কখনো phone-এর নিজের ছবি থাকে না (retailer-এর product photo
-    # থাকে), তাই এই lookup ছাড়া image_url সবসময় None থেকে যেত।
+   
     unique_slugs = list({r.base_model_slug for r in confident if r.base_model_slug})
     if unique_slugs:
         try:
