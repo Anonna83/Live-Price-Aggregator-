@@ -2,7 +2,7 @@ from sentence_transformers import SentenceTransformer
 from sklearn.metrics.pairwise import cosine_similarity
 import numpy as np
 
-# Model একবার load হবে, বারবার না
+
 _model = None
 
 def get_model() -> SentenceTransformer:

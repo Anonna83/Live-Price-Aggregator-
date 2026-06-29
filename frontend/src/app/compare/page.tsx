@@ -31,7 +31,7 @@ interface Product {
   os?: string;
   connectivity?: string;
   dimensions?: string;
-  weight_grams?: number;
+  weight?: string;
   launch_price_bdt?: number;
   release_year?: number;
   offers?: ShopOffer[];
@@ -143,7 +143,7 @@ export default function ComparisonPage() {
             os: apiProduct?.os || '',
             connectivity: apiProduct?.connectivity || '',
             dimensions: apiProduct?.dimensions || '',
-            weight_grams: apiProduct?.weight_grams || 0,
+            weight: apiProduct?.weight || '-',
             launch_price_bdt: apiProduct?.launch_price_bdt || 0,
             release_year: apiProduct?.release_year || 0,
             offers: apiProduct?.offers || [],
@@ -249,7 +249,7 @@ export default function ComparisonPage() {
                             {p.product_title || "Unnamed"}
                           </span>
                           {p.price_bdt && (
-                            <span className="text-xs font-bold text-teal-900 dark:text-teal-400">
+                            <span className="text-xs font-bold text-teal-600 dark:text-teal-400">
                               ৳ {p.price_bdt.toLocaleString()}
                             </span>
                           )}
@@ -323,7 +323,7 @@ export default function ComparisonPage() {
                             {p.product_title || "Unnamed"}
                           </span>
                           {p.price_bdt && (
-                            <span className="text-xs font-bold text-teal-900 dark:text-teal-400">
+                            <span className="text-xs font-bold text-teal-600 dark:text-teal-400">
                               ৳ {p.price_bdt.toLocaleString()}
                             </span>
                           )}
