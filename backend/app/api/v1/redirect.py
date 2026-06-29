@@ -43,7 +43,7 @@ async def redirect_to_retailer(retailer: str, product_id: str, request: Request)
     if not product_url:
         raise HTTPException(status_code=404, detail="Product not found")
 
-    # Click log করো redirect এর আগে
+    # Click log redirect
     norm_query = _query_store.get(product_id, "")
     await log_click(norm_query=norm_query, retailer=retailer, ip=ip)
 

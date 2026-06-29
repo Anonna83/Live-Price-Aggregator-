@@ -117,7 +117,7 @@ async def get_popular():
         slug = None
 
         if cached_results:
-            # Cache hit — scraper data use করো
+            # Cache hit — scraper data use 
             valid = [
                 r for r in cached_results
                 if r.get("price_bdt", 0) > 0
@@ -158,8 +158,8 @@ async def get_popular():
             retailer = best.get("retailer_name")
 
         else:
-            # Cache miss — MongoDB থেকে fallback
-            # query দিয়ে MongoDB-তে phone খোঁজো
+            # Cache miss — MongoDB  fallback
+            # query  MongoDB- search phone
             from app.db.mongo_client import suggest_phones
             suggestions = await suggest_phones(query, limit=1)
             if not suggestions:

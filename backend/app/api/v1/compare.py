@@ -30,7 +30,6 @@ async def build_model_result(slug: str):
     release_year = str(specs.get("release_year")) if specs and specs.get("release_year") else None
     os_info = specs.get("os") if specs else None
     weight = f'{specs.get("weight_grams")}g' if specs and specs.get("weight_grams") else None
-
     return {
         "id": slug,
         "slug": slug,
