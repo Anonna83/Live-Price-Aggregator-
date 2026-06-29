@@ -25,11 +25,11 @@ async def build_model_result(slug: str):
         for p in prices
     ] if prices else []
 
-    # connectivity & dimensions directly from raw specs
     connectivity = specs.get("connectivity") if specs else None
     dimensions = specs.get("dimensions") if specs else None
-    release_year = specs.get("release_year") if specs else None
+    release_year = str(specs.get("release_year")) if specs and specs.get("release_year") else None
     os_info = specs.get("os") if specs else None
+    weight = f'{specs.get("weight_grams")}g' if specs and specs.get("weight_grams") else None
 
     return {
         "id": slug,
@@ -47,6 +47,7 @@ async def build_model_result(slug: str):
         "connectivity": connectivity,
         "dimensions": dimensions,
         "release_year": release_year,
+        "weight": weight,
         "lowest_price_bdt": lowest,
         "offers": offers,
         "found": specs is not None
