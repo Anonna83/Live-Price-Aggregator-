@@ -1,8 +1,7 @@
-"use client";
+import React from 'react';
+import Image from 'next/image';
 
-import React from "react";
-import Link from "next/link";
-
+// Types
 interface ShopOffer {
   retailer_name: string;
   price_bdt: number;
@@ -12,253 +11,296 @@ interface ShopOffer {
 
 interface Product {
   id: string;
-  title?: string;
+  slug?: string;
   product_title?: string;
+  title?: string;
   name?: string;
-  image_url?: string; // প্রোডাক্টের ইমেজের জন্য ফিল্ড
+  brand?: string;
+  image_url?: string | null;
   
-  // একক শপের জন্য ব্যাকআপ ফিল্ডস
+  // Display
+  display?: string | null;
+  display_type?: string | null;
+  refresh_rate?: string | null;
+  resolution?: string | null;
+  brightness?: string | null;
+  screen_protection?: string | null;
+  
+  // Processor & Memory
+  processor?: string | null;
+  chipset?: string | null;
+  cpu?: string | null;
+  gpu?: string | null;
+  ram?: string | null;
+  ram_type?: string | null;
+  ram_gb?: number;
+  storage?: string | null;
+  storage_type?: string | null;
+  storage_options?: string[];
+  
+  // Camera
+  camera?: string | null;
+  rear_camera?: string | null;
+  rear_camera_setup?: string | null;
+  rear_camera_video?: string | null;
+  front_camera?: string | null;
+  front_camera_setup?: string | null;
+  
+  // Battery
+  battery?: string | null;
+  battery_mah?: string | number | null;
+  quick_charging?: string | null;
+  wireless_charging?: string | null;
+  
+  // Connectivity
+  os?: string | null;
+  connectivity?: string | null;
+  bluetooth?: string | null;
+  nfc?: string | null;
+  wlan?: string | null;
+  usb_type?: string | null;
+  
+  // Physical
+  dimensions?: string | null;
+  weight?: string | null;
+  build?: string | null;
+  waterproof?: string | null;
+  ip_rating?: string | null;
+  colors?: string | null;
+  
+  // Sensors & Features
+  release_year?: string | number | null;
+  fingerprint_sensor?: string | null;
+  fingerprint_position?: string | null;
+  sensors?: string | null;
+  audio_jack?: string | null;
+  
+  // Price & Offers
+  lowest_price_bdt?: number;
+  launch_price_bdt?: number;
   price?: number;
   price_bdt?: number;
-  shopName?: string;
-  retailer_name?: string;
-  productUrl?: string;
-  product_url?: string;
-  inStock?: boolean;
-  availability?: string;
-
-  // টেকনিক্যাল স্পেসিফিকেশনস
-  processor?: string;
-  weight?: string;
-  ram?: string;
-  memory?: string;
-  storage?: string;
-  display?: string;
-  camera?: string;
-  battery?: string;
-  release_year?: number;
-  connectivity?: string;
-  dimensions?: string;
-  
   offers?: ShopOffer[];
+  found?: boolean;
 }
 
 interface CompareTableProps {
-  product1: Product | null;
-  product2: Product | null;
+  product1: Product;
+  product2: Product;
 }
 
-
-
-export default function CompareTable({ product1, product2 }: CompareTableProps) {
-  console.log(product1, product2)
-  // ১. ডাইনামিক নাম ডিটেকশন হেল্পার (undefined এরর প্রোটেকশন)
-  const getTitle = (p: Product | null) => {
-    if (!p) return "-";
-    return p.product_title || p.title || p.name || "Unknown Product";
-  };
-
-  // ২. শপ অফার প্রসেসিং হেল্পার (Price Ascending Sort: ছোট থেকে বড় দাম)
-  const getSortedOffers = (p: Product | null): ShopOffer[] => {
-    if (!p) return [];
+const CompareTable: React.FC<CompareTableProps> = ({ product1, product2 }) => {
+  // Helper function to safely display any value
+  const getSpec = (value: any): string => {
+    // Null/undefined check
+    if (value === null || value === undefined) return "-";
     
-    let rawOffers: any[] = [];
-    
-    // এপিআই-এর সম্ভাব্য বিভিন্ন অ্যারে নাম চেক করা হচ্ছে
-    if (p.offers && Array.isArray(p.offers)) rawOffers = p.offers;
-    else if ((p as any).shops && Array.isArray((p as any).shops)) rawOffers = (p as any).shops;
-    else if ((p as any).retailers && Array.isArray((p as any).retailers)) rawOffers = (p as any).retailers;
-    
-    if (rawOffers.length > 0) {
-      return [...rawOffers]
-        .map((offer) => ({
-          retailer_name: offer.retailer_name || offer.shopName || offer.name || "Unknown Shop",
-          price_bdt: Number(offer.price_bdt || offer.price || 0),
-          product_url: offer.product_url || offer.productUrl || "#",
-          availability: offer.availability || (offer.inStock ? "in_stock" : "out_of_stock")
-        }))
-        // দাম অনুযায়ী ছোট থেকে বড় (Ascending Sort) সাজানো হচ্ছে
-        .sort((a, b) => a.price_bdt - b.price_bdt);
+    // Number to string
+    if (typeof value === "number") {
+      return String(value);
     }
     
-    // ব্যাকআপ ফলব্যাক: যদি এপিআই ভুলবশত সিঙ্গেল অবজেক্ট পাঠায়
-    const singlePrice = p.price_bdt ?? p.price;
-    const singleShop = p.retailer_name || p.shopName;
-    if (singlePrice && singleShop) {
-      return [{
-        retailer_name: singleShop,
-        price_bdt: Number(singlePrice),
-        product_url: p.product_url || p.productUrl || "#",
-        availability: p.availability || (p.inStock ? "in_stock" : "out_of_stock")
-      }];
+    // String handling
+    if (typeof value === "string") {
+      const trimmed = value.trim();
+      if (trimmed === "" || trimmed.toLowerCase() === "n/a" || trimmed.toLowerCase() === "na") {
+        return "-";
+      }
+      return trimmed;
     }
     
-    return [];
+    // Boolean
+    if (typeof value === "boolean") {
+      return value ? "Yes" : "No";
+    }
+    
+    // Array
+    if (Array.isArray(value)) {
+      if (value.length === 0) return "-";
+      if (value.length === 1) return String(value[0]);
+      return `${value.length} items`;
+    }
+    
+    // Object
+    if (typeof value === "object") {
+      try {
+        return JSON.stringify(value);
+      } catch {
+        return "-";
+      }
+    }
+    
+    return "-";
   };
 
-  // ৩. স্পেক্স ফিল্টারিং হেল্পার (N/A বা ফাকা থাকলে সুন্দর ড্যাশ দেখাবে)
-  const getSpec = (value: string | number | undefined | null): string => {
-  if (value === null || value === undefined) return "-";
-  if (typeof value === "number") return String(value);
-  if (typeof value === "string") {
-    const trimmed = value.trim();
-    if (trimmed === "" || trimmed.toLowerCase() === "n/a") return "-";
-    return trimmed;
-  }
-  return "-";
-};
+  // Get product name for display
+  const getProductName = (product: Product): string => {
+    return product.product_title || product.title || product.name || product.brand || product.id || "Unknown";
+  };
+
+  // Render row with two product values
+  const renderRow = (label: string, key1: keyof Product, key2: keyof Product) => {
+    const value1 = getSpec(product1[key1]);
+    const value2 = getSpec(product2[key2]);
+    
+    return (
+      <tr className="border-b border-gray-200 hover:bg-gray-50 transition-colors">
+        <td className="py-3 px-4 font-medium text-gray-700 bg-gray-50 w-48 sticky left-0">
+          {label}
+        </td>
+        <td className="py-3 px-4 text-gray-800">
+          {value1}
+        </td>
+        <td className="py-3 px-4 text-gray-800">
+          {value2}
+        </td>
+      </tr>
+    );
+  };
+
+  // Render section header
+  const renderSectionHeader = (title: string) => (
+    <tr className="bg-teal-50 border-t-2 border-b-2 border-teal-200">
+      <td className="py-2 px-4 font-semibold text-teal-800" colSpan={3}>
+        {title}
+      </td>
+    </tr>
+  );
+
   return (
-    <div className="max-w-7xl mx-auto p-4 flex flex-col gap-8">
-      
-      {/* ----------------- শর্ত ১: MANDATORY IMAGE PLACEHOLDER ----------------- */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {/* প্রোডাক্ট ১ এর ইমেজ কার্ড */}
-        <div className="bg-slate-50 dark:bg-slate-800/30 border border-slate-200 dark:border-slate-700 rounded-2xl p-6 flex flex-col items-center justify-center min-h-[320px] text-center shadow-2xs">
-          {product1 ? (
-            <div className="w-full flex flex-col items-center gap-4">
-              <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest bg-slate-200/50 dark:bg-slate-800 px-3 py-1 rounded-full">
-                Product 01
-              </span>
-              <div className="w-48 h-48 bg-white dark:bg-slate-800 rounded-xl border border-slate-200/60 dark:border-slate-700/80 flex items-center justify-center p-4 shadow-2xs overflow-hidden">
-                <img 
-                  src={product1.image_url || `https://placehold.co/300x300/f1f5f9/475569?text=${encodeURIComponent(getTitle(product1))}`} 
-                  alt={getTitle(product1)} 
-                  className="max-w-full max-h-full object-contain rounded-lg"
-                  onError={(e) => {
-                    (e.target as HTMLImageElement).src = `https://placehold.co/300x300/f1f5f9/475569?text=${encodeURIComponent(getTitle(product1))}`;
-                  }}
-                />
-              </div>
-              <h3 className="text-base font-black text-slate-800 dark:text-slate-200 line-clamp-2 max-w-sm">
-                {getTitle(product1)}
-              </h3>
-            </div>
-          ) : (
-            <div className="flex flex-col items-center gap-2 text-slate-400">
-              <div className="w-20 h-20 bg-slate-200/60 dark:bg-slate-800 rounded-full flex items-center justify-center text-xl font-bold">1</div>
-              <span className="font-extrabold text-xs uppercase tracking-wider">Select First Product</span>
-            </div>
-          )}
-        </div>
+    <div className="overflow-x-auto shadow-lg rounded-lg border border-gray-200">
 
-        {/* প্রোডাক্ট ২ এর ইমেজ কার্ড */}
-        <div className="bg-slate-50 dark:bg-slate-800/30 border border-slate-200 dark:border-slate-700 rounded-2xl p-6 flex flex-col items-center justify-center min-h-[320px] text-center shadow-2xs">
-          {product2 ? (
-            <div className="w-full flex flex-col items-center gap-4">
-              <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest bg-slate-200/50 dark:bg-slate-800 px-3 py-1 rounded-full">
-                Product 02
-              </span>
-              <div className="w-48 h-48 bg-white dark:bg-slate-800 rounded-xl border border-slate-200/60 dark:border-slate-700/80 flex items-center justify-center p-4 shadow-2xs overflow-hidden">
-                <img 
-                  src={product2.image_url || `https://placehold.co/300x300/f1f5f9/475569?text=${encodeURIComponent(getTitle(product2))}`} 
-                  alt={getTitle(product2)} 
-                  className="max-w-full max-h-full object-contain rounded-lg"
-                  onError={(e) => {
-                    (e.target as HTMLImageElement).src = `https://placehold.co/300x300/f1f5f9/475569?text=${encodeURIComponent(getTitle(product2))}`;
-                  }}
-                />
+      <table className="w-full border-collapse bg-white min-w-[800px]">
+        {/* Header */}
+        <thead >
+          <tr>
+            <th className="py-4 px-4 text-left font-semibold w-48 sticky left-0">
+              {/* Specifications */}
+            </th>
+            <th className="py-4 px-4 text-left font-semibold">
+              <div className="flex items-center gap-3 ">
+                {product1.image_url && (
+                  <Image 
+                    src={product1.image_url} 
+                    alt={getProductName(product1)}
+                    width={300}
+                    height={300}
+                    className="rounded-lg object-contain bg-white p-1"
+                    unoptimized
+                  />
+                )}
+               
               </div>
-              <h3 className="text-base font-black text-slate-800 dark:text-slate-200 line-clamp-2 max-w-sm">
-                {getTitle(product2)}
-              </h3>
-            </div>
-          ) : (
-            <div className="flex flex-col items-center gap-2 text-slate-400">
-              <div className="w-20 h-20 bg-slate-200/60 dark:bg-slate-800 rounded-full flex items-center justify-center text-xl font-bold">2</div>
-              <span className="font-extrabold text-xs uppercase tracking-wider">Select Second Product</span>
-            </div>
-          )}
-        </div>
-      </div>
+            </th>
+            <th className="py-4 px-4 text-left font-semibold">
+              <div className="flex items-center gap-3">
+                {product2.image_url && (
+                  <Image 
+                    src={product2.image_url} 
+                    alt={getProductName(product2)}
+                    width={300}
+                    height={300}
+                    className="rounded-lg object-contain bg-white p-1"
+                    unoptimized
+                  />
+                )}
+              
+              </div>
+            </th>
+          </tr>
 
-      
-      {/* ----------------- শর্ত ৪: SIDE-BY-SIDE SPECIFICATION TABLE ----------------- */}
-      <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-700 overflow-hidden shadow-xs">
-        <div className="p-4 bg-slate-50 dark:bg-slate-800/50 border-b border-slate-200 dark:border-slate-700">
-          <h2 className="text-base font-black text-slate-800 dark:text-white uppercase tracking-wider flex items-center gap-2">
-            ⚙️ Technical Specifications
-          </h2>
-        </div>
+
+          <tr className="bg-gradient-to-r from-teal-600 to-teal-700 text-white">
+            <th className="py-4 px-4 text-left font-semibold w-48 sticky left-0 bg-gradient-to-r from-teal-600 to-teal-700">
+              Specifications
+            </th>
+            <th className="py-4 px-4 text-left font-semibold">
+              <div className="flex items-center gap-3">
+                
+                <span className="text-lg">{getProductName(product1)}</span>
+              </div>
+            </th>
+            <th className="py-4 px-4 text-left font-semibold">
+              <div className="flex items-center gap-3">
+               
+                <span className="text-lg">{getProductName(product2)}</span>
+              </div>
+            </th>
+          </tr>
+        </thead>
         
-        <div className="overflow-x-auto">
-          <table className="w-full text-left border-collapse table-fixed min-w-[600px]">
-            <thead>
-              <tr className="bg-slate-50/50 dark:bg-slate-800/30 text-slate-500 dark:text-slate-400 font-extrabold text-xs uppercase tracking-wider border-b border-slate-200 dark:border-slate-700">
-                <th className="p-4 w-1/4 border-r border-slate-200 dark:border-slate-700">Specifications</th>
-                <th className="p-4 w-3/8 border-r border-slate-200 dark:border-slate-700 text-center font-black text-slate-700 dark:text-slate-300">
-                  {product1 ? getTitle(product1) : "-"}
-                </th>
-                <th className="p-4 w-3/8 text-center font-black text-slate-700 dark:text-slate-300">
-                  {product2 ? getTitle(product2) : "-"}
-                </th>
-              </tr>
-            </thead>
-            
-            <tbody className="divide-y divide-slate-100 dark:divide-slate-800 text-sm font-semibold text-slate-600 dark:text-slate-400">
-              <tr className="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors">
-                <td className="p-4 font-extrabold border-r border-slate-100 dark:border-slate-800 bg-slate-50/10 dark:bg-slate-800/5">Processor</td>
-                <td className="p-4 text-center border-r border-slate-100 dark:border-slate-800 text-slate-800 dark:text-slate-200">{getSpec(product1?.processor)}</td>
-                <td className="p-4 text-center text-slate-800 dark:text-slate-200">{getSpec(product2?.processor)}</td>
-              </tr>
-
-              <tr className="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors">
-                <td className="p-4 font-extrabold border-r border-slate-100 dark:border-slate-800 bg-slate-50/10 dark:bg-slate-800/5">Memory (RAM)</td>
-                <td className="p-4 text-center border-r border-slate-100 dark:border-slate-800 text-slate-800 dark:text-slate-200">{getSpec(product1?.ram || product1?.memory)}</td>
-                <td className="p-4 text-center text-slate-800 dark:text-slate-200">{getSpec(product2?.ram || product2?.memory)}</td>
-              </tr>
-
-              <tr className="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors">
-                <td className="p-4 font-extrabold border-r border-slate-100 dark:border-slate-800 bg-slate-50/10 dark:bg-slate-800/5">Weight</td>
-                <td className="p-4 text-center border-r border-slate-100 dark:border-slate-800 text-slate-800 dark:text-slate-200">{getSpec(product1?.weight)}</td>
-                <td className="p-4 text-center text-slate-800 dark:text-slate-200">{getSpec(product2?.weight)}</td>
-              </tr>
-
-              <tr className="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors">
-                <td className="p-4 font-extrabold border-r border-slate-100 dark:border-slate-800 bg-slate-50/10 dark:bg-slate-800/5">Internal Storage</td>
-                <td className="p-4 text-center border-r border-slate-100 dark:border-slate-800 text-slate-800 dark:text-slate-200">{getSpec(product1?.storage)}</td>
-                <td className="p-4 text-center text-slate-800 dark:text-slate-200">{getSpec(product2?.storage)}</td>
-              </tr>
-
-              <tr className="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors">
-                <td className="p-4 font-extrabold border-r border-slate-100 dark:border-slate-800 bg-slate-50/10 dark:bg-slate-800/5">Display Size</td>
-                <td className="p-4 text-center border-r border-slate-100 dark:border-slate-800 text-slate-800 dark:text-slate-200">{getSpec(product1?.display)}</td>
-                <td className="p-4 text-center text-slate-800 dark:text-slate-200">{getSpec(product2?.display)}</td>
-              </tr>
-
-              <tr className="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors">
-                <td className="p-4 font-extrabold border-r border-slate-100 dark:border-slate-800 bg-slate-50/10 dark:bg-slate-800/5">Dimensions</td>
-                <td className="p-4 text-center border-r border-slate-100 dark:border-slate-800 text-slate-800 dark:text-slate-200">{getSpec(product1?.dimensions)}</td>
-                <td className="p-4 text-center text-slate-800 dark:text-slate-200">{getSpec(product2?.dimensions)}</td>
-              </tr>
-
-              <tr className="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors">
-                <td className="p-4 font-extrabold border-r border-slate-100 dark:border-slate-800 bg-slate-50/10 dark:bg-slate-800/5">Camera</td>
-                <td className="p-4 text-center border-r border-slate-100 dark:border-slate-800 text-slate-800 dark:text-slate-200">{getSpec(product1?.camera)}</td>
-                <td className="p-4 text-center text-slate-800 dark:text-slate-200">{getSpec(product2?.camera)}</td>
-              </tr>
-
-              <tr className="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors">
-                <td className="p-4 font-extrabold border-r border-slate-100 dark:border-slate-800 bg-slate-50/10 dark:bg-slate-800/5">Battery & OS</td>
-                <td className="p-4 text-center border-r border-slate-100 dark:border-slate-800 text-slate-800 dark:text-slate-200">{getSpec(product1?.battery)}</td>
-                <td className="p-4 text-center text-slate-800 dark:text-slate-200">{getSpec(product2?.battery)}</td>
-              </tr>
-
-               <tr className="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors">
-                <td className="p-4 font-extrabold border-r border-slate-100 dark:border-slate-800 bg-slate-50/10 dark:bg-slate-800/5">Connectivity</td>
-                <td className="p-4 text-center border-r border-slate-100 dark:border-slate-800 text-slate-800 dark:text-slate-200">{getSpec(product1?.connectivity)}</td>
-                <td className="p-4 text-center text-slate-800 dark:text-slate-200">{getSpec(product2?.connectivity)}</td>
-              </tr>
-
-               <tr className="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors">
-                <td className="p-4 font-extrabold border-r border-slate-100 dark:border-slate-800 bg-slate-50/10 dark:bg-slate-800/5">Release year</td>
-                <td className="p-4 text-center border-r border-slate-100 dark:border-slate-800 text-slate-800 dark:text-slate-200">{getSpec(product1?.release_year)}</td>
-                <td className="p-4 text-center text-slate-800 dark:text-slate-200">{getSpec(product2?.release_year)}</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-
+        <tbody>
+          {/* Basic Info */}
+          {renderSectionHeader("Basic Information")}
+          {renderRow("Brand", "brand", "brand")}
+          {renderRow("Model", "product_title", "product_title")}
+          {renderRow("Release Year", "release_year", "release_year")}
+          {renderRow("Found", "found", "found")}
+          
+          {/* Display */}
+          {renderSectionHeader("Display")}
+          {renderRow("Display Type", "display_type", "display_type")}
+          {renderRow("Display Size", "display", "display")}
+          {renderRow("Resolution", "resolution", "resolution")}
+          {renderRow("Refresh Rate", "refresh_rate", "refresh_rate")}
+          {renderRow("Brightness", "brightness", "brightness")}
+          {renderRow("Screen Protection", "screen_protection", "screen_protection")}
+          
+          {/* Processor & Memory */}
+          {renderSectionHeader("Processor & Memory")}
+          {renderRow("Processor", "processor", "processor")}
+          {renderRow("Chipset", "chipset", "chipset")}
+          {renderRow("CPU", "cpu", "cpu")}
+          {renderRow("GPU", "gpu", "gpu")}
+          {renderRow("RAM", "ram", "ram")}
+          {renderRow("RAM Type", "ram_type", "ram_type")}
+          {renderRow("Storage", "storage", "storage")}
+          {renderRow("Storage Type", "storage_type", "storage_type")}
+          
+          {/* Camera */}
+          {renderSectionHeader("Camera")}
+          {renderRow("Camera", "camera", "camera")}
+          {renderRow("Rear Camera", "rear_camera", "rear_camera")}
+          {renderRow("Rear Camera Setup", "rear_camera_setup", "rear_camera_setup")}
+          {renderRow("Rear Video", "rear_camera_video", "rear_camera_video")}
+          {renderRow("Front Camera", "front_camera", "front_camera")}
+          {renderRow("Front Camera Setup", "front_camera_setup", "front_camera_setup")}
+          
+          {/* Battery */}
+          {renderSectionHeader("Battery")}
+          {renderRow("Battery", "battery", "battery")}
+          {renderRow("Battery Capacity", "battery_mah", "battery_mah")}
+          {renderRow("Quick Charging", "quick_charging", "quick_charging")}
+          {renderRow("Wireless Charging", "wireless_charging", "wireless_charging")}
+          
+          {/* Software & Connectivity */}
+          {renderSectionHeader("Software & Connectivity")}
+          {renderRow("Operating System", "os", "os")}
+          {renderRow("Connectivity", "connectivity", "connectivity")}
+          {renderRow("Bluetooth", "bluetooth", "bluetooth")}
+          {renderRow("NFC", "nfc", "nfc")}
+          {renderRow("Wi-Fi", "wlan", "wlan")}
+          {renderRow("USB Type", "usb_type", "usb_type")}
+          
+          {/* Physical */}
+          {renderSectionHeader("Physical Specifications")}
+          {renderRow("Dimensions", "dimensions", "dimensions")}
+          {renderRow("Weight", "weight", "weight")}
+          {renderRow("Build", "build", "build")}
+          {renderRow("Waterproof", "waterproof", "waterproof")}
+          {renderRow("IP Rating", "ip_rating", "ip_rating")}
+          {renderRow("Colors", "colors", "colors")}
+          
+          {/* Sensors & Features */}
+          {renderSectionHeader("Sensors & Features")}
+          {renderRow("Fingerprint Sensor", "fingerprint_sensor", "fingerprint_sensor")}
+          {renderRow("Fingerprint Position", "fingerprint_position", "fingerprint_position")}
+          {renderRow("Sensors", "sensors", "sensors")}
+          {renderRow("Audio Jack", "audio_jack", "audio_jack")}
+        </tbody>
+      </table>
     </div>
   );
-}
+};
+
+export default CompareTable;
