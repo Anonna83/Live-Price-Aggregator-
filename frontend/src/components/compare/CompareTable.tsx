@@ -35,6 +35,9 @@ interface Product {
   display?: string;
   camera?: string;
   battery?: string;
+  release_year?: number;
+  connectivity?: string;
+  dimensions?: string;
   
   offers?: ShopOffer[];
 }
@@ -47,7 +50,7 @@ interface CompareTableProps {
 
 
 export default function CompareTable({ product1, product2 }: CompareTableProps) {
-  
+
   // ১. ডাইনামিক নাম ডিটেকশন হেল্পার (undefined এরর প্রোটেকশন)
   const getTitle = (p: Product | null) => {
     if (!p) return "-";
@@ -93,11 +96,16 @@ export default function CompareTable({ product1, product2 }: CompareTableProps) 
   };
 
   // ৩. স্পেক্স ফিল্টারিং হেল্পার (N/A বা ফাকা থাকলে সুন্দর ড্যাশ দেখাবে)
-  const getSpec = (value: string | undefined) => {
-    if (!value || value.trim() === "" || value.toLowerCase() === "n/a") return "-";
-    return value;
-  };
-
+  const getSpec = (value: string | number | undefined | null): string => {
+  if (value === null || value === undefined) return "-";
+  if (typeof value === "number") return String(value);
+  if (typeof value === "string") {
+    const trimmed = value.trim();
+    if (trimmed === "" || trimmed.toLowerCase() === "n/a") return "-";
+    return trimmed;
+  }
+  return "-";
+};
   return (
     <div className="max-w-7xl mx-auto p-4 flex flex-col gap-8">
       
@@ -211,6 +219,12 @@ export default function CompareTable({ product1, product2 }: CompareTableProps) 
               </tr>
 
               <tr className="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors">
+                <td className="p-4 font-extrabold border-r border-slate-100 dark:border-slate-800 bg-slate-50/10 dark:bg-slate-800/5">Dimensions</td>
+                <td className="p-4 text-center border-r border-slate-100 dark:border-slate-800 text-slate-800 dark:text-slate-200">{getSpec(product1?.dimensions)}</td>
+                <td className="p-4 text-center text-slate-800 dark:text-slate-200">{getSpec(product2?.dimensions)}</td>
+              </tr>
+
+              <tr className="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors">
                 <td className="p-4 font-extrabold border-r border-slate-100 dark:border-slate-800 bg-slate-50/10 dark:bg-slate-800/5">Camera</td>
                 <td className="p-4 text-center border-r border-slate-100 dark:border-slate-800 text-slate-800 dark:text-slate-200">{getSpec(product1?.camera)}</td>
                 <td className="p-4 text-center text-slate-800 dark:text-slate-200">{getSpec(product2?.camera)}</td>
@@ -220,6 +234,18 @@ export default function CompareTable({ product1, product2 }: CompareTableProps) 
                 <td className="p-4 font-extrabold border-r border-slate-100 dark:border-slate-800 bg-slate-50/10 dark:bg-slate-800/5">Battery & OS</td>
                 <td className="p-4 text-center border-r border-slate-100 dark:border-slate-800 text-slate-800 dark:text-slate-200">{getSpec(product1?.battery)}</td>
                 <td className="p-4 text-center text-slate-800 dark:text-slate-200">{getSpec(product2?.battery)}</td>
+              </tr>
+
+               <tr className="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors">
+                <td className="p-4 font-extrabold border-r border-slate-100 dark:border-slate-800 bg-slate-50/10 dark:bg-slate-800/5">Connectivity</td>
+                <td className="p-4 text-center border-r border-slate-100 dark:border-slate-800 text-slate-800 dark:text-slate-200">{getSpec(product1?.connectivity)}</td>
+                <td className="p-4 text-center text-slate-800 dark:text-slate-200">{getSpec(product2?.connectivity)}</td>
+              </tr>
+
+               <tr className="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors">
+                <td className="p-4 font-extrabold border-r border-slate-100 dark:border-slate-800 bg-slate-50/10 dark:bg-slate-800/5">Release year</td>
+                <td className="p-4 text-center border-r border-slate-100 dark:border-slate-800 text-slate-800 dark:text-slate-200">{getSpec(product1?.release_year)}</td>
+                <td className="p-4 text-center text-slate-800 dark:text-slate-200">{getSpec(product2?.release_year)}</td>
               </tr>
             </tbody>
           </table>
