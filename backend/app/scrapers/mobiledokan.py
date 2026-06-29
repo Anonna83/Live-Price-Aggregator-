@@ -10,6 +10,7 @@ HEADERS = {
     "Referer": "https://www.mobiledokan.com/",
 }
 
+
 async def get_all_phone_urls(session: aiohttp.ClientSession) -> list[str]:
     base_urls = [
         "https://www.mobiledokan.com/official-mobile-phones",
@@ -48,7 +49,6 @@ async def get_all_phone_urls(session: aiohttp.ClientSession) -> list[str]:
 
             print(f"  Page {page}: {new_found} new phones")
 
-            # next page আছে কিনা
             next_page = soup.select_one(f"a[href*='page={page+1}']")
             if not next_page:
                 break
@@ -57,6 +57,16 @@ async def get_all_phone_urls(session: aiohttp.ClientSession) -> list[str]:
             await asyncio.sleep(0.5)
 
     return all_urls
+
+
+def extract_int(text: str) -> int:
+    m = re.search(r"(\d+)", str(text))
+    return int(m.group(1)) if m else 0
+
+
+def extract_float(text: str) -> float:
+    m = re.search(r"([\d]+(?:\.\d+)?)", str(text))
+    return float(m.group(1)) if m else 0.0
 
 
 async def get_phone_specs(session: aiohttp.ClientSession, url: str) -> dict:
@@ -70,7 +80,7 @@ async def get_phone_specs(session: aiohttp.ClientSession, url: str) -> dict:
 
     soup = BeautifulSoup(html, "lxml")
 
-    # সব specs collect
+    # ── Collect ALL specs into a flat dict ────────────────────────────────────
     all_specs = {}
     for table in soup.select("table.spec-grp-tbl"):
         for row in table.select("tr"):
@@ -78,100 +88,204 @@ async def get_phone_specs(session: aiohttp.ClientSession, url: str) -> dict:
             if len(cells) == 2:
                 key = cells[0].text.strip()
                 val = cells[1].text.strip()
-                if key not in all_specs:  # first occurrence নাও
+                # Collapse whitespace / SVG noise
+                val = re.sub(r"\s+", " ", val).strip()
+                if key not in all_specs:
                     all_specs[key] = val
 
-    # camera — subgroup aware
-    rear_camera = "N/A"
-    front_camera = "N/A"
-    for row in soup.select(".row.mb-2"):
-        header = row.select_one("h3")
-        if header and "Camera" in header.text:
-            current_group = None
-            for elem in row.select(".subgroup, tr"):
-                if "subgroup" in elem.get("class", []):
-                    current_group = elem.text.strip()
-                elif elem.name == "tr":
-                    cells = elem.select("td")
-                    if len(cells) == 2 and cells[0].text.strip() == "Resolution":
-                        if current_group and "Selfie" in current_group:
-                            front_camera = cells[1].text.strip()
-                        elif current_group and "Primary" in current_group:
-                            rear_camera = cells[1].text.strip()
-            break
-
-    # image
-    img_tag = soup.select_one(".featured-img-container .swiper-slide-active img")
-    
-    # Fallback to any image in the featured container if swiper hasn't initialized
-    if not img_tag:
-        img_tag = soup.select_one(".featured-img-container img")
-        
-    image_url = ""
-    if img_tag:
-        # Check data-src (for lazy loading) then src
-        image_url = img_tag.get("data-src") or img_tag.get("src") or ""
-
-    slug = url.rstrip("/").split("/")[-1]
-
-    def get(key):
+    def get(key: str) -> str:
         return all_specs.get(key, "N/A")
 
-    def extract_int(text):
-        m = re.search(r"(\d+)", str(text))
-        return int(m.group(1)) if m else 0
+    # ── Camera — subgroup-aware ───────────────────────────────────────────────
+    camera_data: dict[str, dict] = {}
+    for row in soup.select(".row.mb-2"):
+        header = row.select_one("h3")
+        if not (header and "Camera" in header.text):
+            continue
 
-    # storage options
+        current_group = None
+        for elem in row.select(".subgroup, tr"):
+            if "subgroup" in elem.get("class", []):
+                current_group = elem.text.strip()
+                camera_data.setdefault(current_group, {})
+            elif elem.name == "tr" and current_group:
+                cells = elem.select("td")
+                if len(cells) == 2:
+                    k = cells[0].text.strip()
+                    v = re.sub(r"\s+", " ", cells[1].text.strip())
+                    camera_data[current_group][k] = v
+        break
+
+    def cam(group_keyword: str, key: str) -> str:
+        for g, data in camera_data.items():
+            if group_keyword.lower() in g.lower():
+                return data.get(key, "N/A")
+        return "N/A"
+
+    # ── Image ─────────────────────────────────────────────────────────────────
+    img_tag = soup.select_one(".featured-img-container .swiper-slide-active img")
+    if not img_tag:
+        img_tag = soup.select_one(".featured-img-container img")
+    image_url = ""
+    if img_tag:
+        image_url = img_tag.get("data-src") or img_tag.get("src") or ""
+
+    # ── Derived helpers ───────────────────────────────────────────────────────
+    slug = url.rstrip("/").split("/")[-1]
+
     storage_options = [int(s) for s in re.findall(r"(\d+)\s*GB", get("Internal Storage"))]
 
-    # connectivity
-    parts = []
-    network = get("Network")
-    if network != "N/A":
-        parts.append(network)
-    if "Wi-Fi" in get("WLAN") or "WiFi" in get("WLAN"):
-        parts.append("WiFi")
-    if get("NFC") == "Yes":
-        parts.append("NFC")
-    connectivity = ", ".join(parts)
-
-    # dimensions
-    h, w, t = get("Height"), get("Width"), get("Thickness")
-    dimensions = f"{h} x {w} x {t}" if h != "N/A" else "N/A"
-
-    # price
     price_raw = get("Price In Bangladesh")
     if price_raw == "N/A":
         price_raw = get("Unofficial Price")
     price_match = re.search(r"[\d,]+", price_raw.replace(" ", ""))
     launch_price = int(price_match.group().replace(",", "")) if price_match else 0
 
-    # release year
     year_match = re.search(r"(\d{4})", get("Release Date"))
     release_year = int(year_match.group(1)) if year_match else 0
 
-    # os
     os_name = get("Operating System")
     os_ver = get("OS Version")
-    os = f"{os_name} {os_ver}".strip() if os_ver != "N/A" else os_name
+    os_full = f"{os_name} {os_ver}".strip() if os_ver != "N/A" else os_name
 
+    h, w, t = get("Height"), get("Width"), get("Thickness")
+    dimensions = f"{h} x {w} x {t}" if h != "N/A" else "N/A"
+
+    connectivity_parts = []
+    network = get("Network")
+    if network != "N/A":
+        connectivity_parts.append(network)
+    wlan = get("WLAN")
+    if "Wi-Fi" in wlan or "WiFi" in wlan:
+        connectivity_parts.append(wlan)
+    if get("NFC") not in ("N/A", "No"):
+        connectivity_parts.append("NFC")
+    connectivity = ", ".join(connectivity_parts)
+
+    # ── Build full result ─────────────────────────────────────────────────────
     result = {
+        # ── Identity
         "slug": slug,
+        "url": url,
+
+        # ── General
         "brand": get("Brand"),
         "model": get("Model"),
-        "display": f"{get('Screen Size')} {get('Display Type')}".strip(),
-        "processor": get("Chipset"),
-        "ram_gb": extract_int(get("RAM")),
-        "storage_options": storage_options if storage_options else [extract_int(get("Internal Storage"))],
-        "rear_camera": rear_camera,
-        "front_camera": front_camera,
-        "battery_mah": extract_int(get("Capacity")),
-        "os": os,
-        "connectivity": connectivity,
-        "dimensions": dimensions,
-        "weight_grams": extract_int(get("Weight")),
-        "launch_price_bdt": launch_price,
+        "device_type": get("Device Type"),
+        "release_date": get("Release Date"),
         "release_year": release_year,
+        "status": get("Status"),
+        "made_by": get("Made By"),
+
+        # ── Hardware & Software
+        "os": os_full,
+        "os_name": os_name,
+        "os_version": os_ver,
+        "chipset": get("Chipset"),
+        "cpu": get("CPU"),
+        "cpu_cores": get("CPU Cores"),
+        "architecture": get("Architecture"),
+        "fabrication": get("Fabrication"),
+        "gpu": get("GPU"),
+
+        # ── Display
+        "display_type": get("Display Type"),
+        "screen_size_inches": extract_float(get("Screen Size")),
+        "screen_size_raw": get("Screen Size"),
+        "resolution": get("Resolution"),
+        "aspect_ratio": get("Aspect Ratio"),
+        "pixel_density_ppi": extract_int(get("Pixel Density")),
+        "screen_to_body_ratio": get("Screen to Body Ratio"),
+        "screen_protection": get("Screen Protection"),
+        "bezel_less": get("Bezel-less Display"),
+        "touch_screen": get("Touch Screen"),
+        "brightness_nits": extract_int(get("Brightness")),
+        "hdr_support": get("HDR 10 / HDR + support"),
+        "refresh_rate_hz": extract_int(get("Refresh Rate")),
+        "notch": get("Notch"),
+
+        # ── Primary Camera
+        "rear_camera_setup": cam("Primary", "Camera Setup"),
+        "rear_camera": cam("Primary", "Resolution"),
+        "rear_camera_sensor": cam("Primary", "Sensor"),
+        "rear_camera_autofocus": cam("Primary", "Autofocus"),
+        "rear_camera_ois": cam("Primary", "OIS"),
+        "rear_camera_flash": cam("Primary", "Flash"),
+        "rear_camera_image_resolution": cam("Primary", "Image Resolution"),
+        "rear_camera_aperture": cam("Primary", "Aperture"),
+        "rear_camera_zoom": cam("Primary", "Zoom"),
+        "rear_camera_shooting_modes": cam("Primary", "Shooting Modes"),
+        "rear_camera_features": cam("Primary", "Camera Features"),
+        "rear_camera_video": cam("Primary", "Video Recording"),
+        "rear_camera_video_fps": cam("Primary", "Video FPS"),
+
+        # ── Selfie Camera
+        "front_camera_setup": cam("Selfie", "Camera Setup"),
+        "front_camera": cam("Selfie", "Resolution"),
+        "front_camera_aperture": cam("Selfie", "Aperture"),
+        "front_camera_video": cam("Selfie", "Video Recording"),
+        "front_camera_video_fps": cam("Selfie", "Video FPS"),
+
+        # ── Design
+        "height_mm": extract_float(get("Height")),
+        "width_mm": extract_float(get("Width")),
+        "thickness_mm": get("Thickness"),   # may have per-color variants
+        "weight_grams": extract_int(get("Weight")),
+        "dimensions": dimensions,
+        "build": get("Build"),
+        "colors": get("Colors"),
+        "waterproof": get("Waterproof"),
+        "ip_rating": get("IP Rating"),
+        "ruggedness": get("Ruggedness"),
+
+        # ── Battery
+        "battery_type": get("Battery type"),
+        "battery_mah": extract_int(get("Capacity")),
+        "wireless_charging": get("Wireless Charging"),
+        "quick_charging": get("Quick Charging"),
+        "reverse_charging": get("Reverse Charging"),
+        "battery_removable": get("Placement"),
+        "usb_type": get("USB Type-C"),
+
+        # ── Memory
+        "internal_storage_gb": storage_options if storage_options else [extract_int(get("Internal Storage"))],
+        "storage_type": get("Storage Type"),
+        "usb_otg": get("USB OTG"),
+        "ram_gb": extract_int(get("RAM")),
+        "ram_type": get("RAM Type"),
+
+        # ── Network & Connectivity
+        "network": get("Network"),
+        "sim_slot": get("SIM Slot"),
+        "sim_size": get("SIM Size"),
+        "edge": get("EDGE"),
+        "gprs": get("GPRS"),
+        "volte": get("VoLTE"),
+        "speed": get("Speed"),
+        "wlan": get("WLAN"),
+        "bluetooth": get("Bluetooth"),
+        "gps": get("GPS"),
+        "wifi_hotspot": get("Wi-fi Hotspot"),
+        "nfc": get("NFC"),
+        "usb": get("USB"),
+        "connectivity": connectivity,
+
+        # ── Sensors & Security
+        "sensors": get("Light Sensor"),
+        "fingerprint_sensor": get("Fingerprint Sensor"),
+        "fingerprint_position": get("Finger Sensor Position"),
+        "fingerprint_type": get("Finger Sensor Type"),
+        "face_unlock": get("Face Unlock"),
+
+        # ── Multimedia
+        "loudspeaker": get("Loudspeaker"),
+        "audio_jack": get("Audio Jack"),
+        "video_capabilities": get("Video"),
+
+        # ── Pricing
+        "launch_price_bdt": launch_price,
+
+        # ── Media
         "image_url": image_url,
     }
 
@@ -182,12 +296,10 @@ async def run_mobiledokan_scraper():
     all_phones = []
 
     async with aiohttp.ClientSession() as session:
-        # Step 1: সব URLs collect করো
         print("Collecting phone URLs...")
         urls = await get_all_phone_urls(session)
         print(f"\nTotal phones found: {len(urls)}")
 
-        # Step 2: প্রতিটার specs নাও
         print("\nScraping specs...")
         for i, url in enumerate(urls):
             slug = url.rstrip("/").split("/")[-1]
@@ -198,7 +310,8 @@ async def run_mobiledokan_scraper():
             else:
                 print(f"[{i+1}/{len(urls)}] ❌ Failed: {slug}")
 
-            await asyncio.sleep(0.3)  # rate limiting
+            await asyncio.sleep(0.3)
+
 
     # JSON save করো
     output_dir = "backend/data"
@@ -215,4 +328,3 @@ async def run_mobiledokan_scraper():
     print(f"\n✅ Total scraped: {len(all_phones)}")
     print(f"📂 Data saved to: {file_path}")
     return all_phones
-
