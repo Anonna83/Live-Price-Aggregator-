@@ -29,6 +29,7 @@ interface Product {
 
   // টেকনিক্যাল স্পেসিফিকেশনস
   processor?: string;
+  weight?: string;
   ram?: string;
   memory?: string;
   storage?: string;
@@ -50,14 +51,14 @@ interface CompareTableProps {
 
 
 export default function CompareTable({ product1, product2 }: CompareTableProps) {
-
+  console.log(product1, product2)
   // ১. ডাইনামিক নাম ডিটেকশন হেল্পার (undefined এরর প্রোটেকশন)
   const getTitle = (p: Product | null) => {
     if (!p) return "-";
     return p.product_title || p.title || p.name || "Unknown Product";
   };
 
-  // ২. শপ অফার প্রসেসিং হেল্পার (Price Ascending Sort: ছোট থেকে বড় দাম)
+  // ২. শপ অফার প্রসেসিং হেল্পার (Price Ascending Sort: ছোট থেকে বড় দাম)
   const getSortedOffers = (p: Product | null): ShopOffer[] => {
     if (!p) return [];
     
@@ -76,11 +77,11 @@ export default function CompareTable({ product1, product2 }: CompareTableProps) 
           product_url: offer.product_url || offer.productUrl || "#",
           availability: offer.availability || (offer.inStock ? "in_stock" : "out_of_stock")
         }))
-        // দাম অনুযায়ী ছোট থেকে বড় (Ascending Sort) সাজানো হচ্ছে
+        // দাম অনুযায়ী ছোট থেকে বড় (Ascending Sort) সাজানো হচ্ছে
         .sort((a, b) => a.price_bdt - b.price_bdt);
     }
     
-    // ব্যাকআপ ফলব্যাক: যদি এপিআই ভুলবশত সিঙ্গেল অবজেক্ট পাঠায়
+    // ব্যাকআপ ফলব্যাক: যদি এপিআই ভুলবশত সিঙ্গেল অবজেক্ট পাঠায়
     const singlePrice = p.price_bdt ?? p.price;
     const singleShop = p.retailer_name || p.shopName;
     if (singlePrice && singleShop) {
@@ -204,6 +205,12 @@ export default function CompareTable({ product1, product2 }: CompareTableProps) 
                 <td className="p-4 font-extrabold border-r border-slate-100 dark:border-slate-800 bg-slate-50/10 dark:bg-slate-800/5">Memory (RAM)</td>
                 <td className="p-4 text-center border-r border-slate-100 dark:border-slate-800 text-slate-800 dark:text-slate-200">{getSpec(product1?.ram || product1?.memory)}</td>
                 <td className="p-4 text-center text-slate-800 dark:text-slate-200">{getSpec(product2?.ram || product2?.memory)}</td>
+              </tr>
+
+              <tr className="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors">
+                <td className="p-4 font-extrabold border-r border-slate-100 dark:border-slate-800 bg-slate-50/10 dark:bg-slate-800/5">Weight</td>
+                <td className="p-4 text-center border-r border-slate-100 dark:border-slate-800 text-slate-800 dark:text-slate-200">{getSpec(product1?.weight)}</td>
+                <td className="p-4 text-center text-slate-800 dark:text-slate-200">{getSpec(product2?.weight)}</td>
               </tr>
 
               <tr className="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors">
