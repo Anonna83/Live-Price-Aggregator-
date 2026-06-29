@@ -14,7 +14,7 @@ export default function Footer() {
                 ⚡
               </span>
               <span>
-                MOBI<span className="text-teal-400">DEAL</span>
+                MOBI<span className="text-teal-400">DEALS</span>
               </span>
             </Link>
             <p className="text-[11px] leading-relaxed text-slate-500">
