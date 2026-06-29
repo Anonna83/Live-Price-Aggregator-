@@ -10,13 +10,11 @@ async def build_model_result(slug: str):
     prices = await fetch_prices_with_fallback(slug, specs) if specs else []
     lowest = prices[0]["price"] if prices else None
 
-    # retailer live prices খালি থাকলে specs এর last_known_price/launch_price_bdt এ fallback
     if lowest is None and specs:
         lowest = get_effective_price(specs)
 
     formatted_specs = format_phone_specs_for_frontend(specs) if specs else {}
 
-    # offers list build করা
     offers = [
         {
             "retailer_name": p.get("retailer_name") or p.get("shop_name") or "Unknown",
@@ -27,19 +25,28 @@ async def build_model_result(slug: str):
         for p in prices
     ] if prices else []
 
+    # connectivity & dimensions directly from raw specs
+    connectivity = specs.get("connectivity") if specs else None
+    dimensions = specs.get("dimensions") if specs else None
+    release_year = specs.get("release_year") if specs else None
+    os_info = specs.get("os") if specs else None
+
     return {
         "id": slug,
         "slug": slug,
         "product_title": specs.get("model") if specs else slug,
         "brand": specs.get("brand") if specs else None,
         "image_url": specs.get("image_url") if specs else None,
-        # specs গুলো flat করে দেওয়া হচ্ছে
         "processor": formatted_specs.get("processor"),
         "ram": formatted_specs.get("ram"),
         "storage": formatted_specs.get("storage"),
         "display": formatted_specs.get("display"),
         "camera": formatted_specs.get("camera"),
         "battery": formatted_specs.get("battery"),
+        "os": os_info,
+        "connectivity": connectivity,
+        "dimensions": dimensions,
+        "release_year": release_year,
         "lowest_price_bdt": lowest,
         "offers": offers,
         "found": specs is not None
