@@ -25,28 +25,74 @@ async def build_model_result(slug: str):
         for p in prices
     ] if prices else []
 
-    connectivity = specs.get("connectivity") if specs else None
-    dimensions = specs.get("dimensions") if specs else None
-    release_year = str(specs.get("release_year")) if specs and specs.get("release_year") else None
-    os_info = specs.get("os") if specs else None
-    weight = f'{specs.get("weight_grams")}g' if specs and specs.get("weight_grams") else None
+    def s(key):
+        return specs.get(key) if specs else None
+
+    weight_raw = s("weight_grams")
+    battery_raw = s("battery_mah")
+
     return {
+        # identity
         "id": slug,
         "slug": slug,
-        "product_title": specs.get("model") if specs else slug,
-        "brand": specs.get("brand") if specs else None,
-        "image_url": specs.get("image_url") if specs else None,
-        "processor": formatted_specs.get("processor"),
-        "ram": formatted_specs.get("ram"),
-        "storage": formatted_specs.get("storage"),
+        "product_title": s("model") or slug,
+        "brand": s("brand"),
+        "image_url": s("image_url"),
+
+        # display
         "display": formatted_specs.get("display"),
+        "display_type": s("display_type"),
+        "refresh_rate": f'{s("refresh_rate_hz")}Hz' if s("refresh_rate_hz") else None,
+        "resolution": s("resolution"),
+        "brightness": f'{s("brightness_nits")} nits' if s("brightness_nits") else None,
+        "screen_protection": s("screen_protection"),
+
+        # performance
+        "processor": formatted_specs.get("processor"),
+        "chipset": s("chipset"),
+        "cpu": s("cpu"),
+        "gpu": s("gpu"),
+        "ram": formatted_specs.get("ram"),
+        "ram_type": s("ram_type"),
+        "storage": formatted_specs.get("storage"),
+        "storage_type": s("storage_type"),
+
+        # camera
         "camera": formatted_specs.get("camera"),
+        "rear_camera_setup": s("rear_camera_setup"),
+        "rear_camera_video": s("rear_camera_video"),
+        "front_camera_setup": s("front_camera_setup"),
+
+        # battery
         "battery": formatted_specs.get("battery"),
-        "os": os_info,
-        "connectivity": connectivity,
-        "dimensions": dimensions,
-        "release_year": release_year,
-        "weight": weight,
+        "battery_mah": f'{battery_raw} mAh' if battery_raw else None,
+        "quick_charging": s("quick_charging"),
+        "wireless_charging": s("wireless_charging"),
+
+        # connectivity
+        "os": s("os"),
+        "connectivity": s("connectivity"),
+        "bluetooth": s("bluetooth"),
+        "nfc": s("nfc"),
+        "wlan": s("wlan"),
+        "usb_type": s("usb_type"),
+
+        # build
+        "dimensions": s("dimensions"),
+        "weight": f'{weight_raw}g' if weight_raw else None,
+        "build": s("build"),
+        "waterproof": s("waterproof"),
+        "ip_rating": s("ip_rating"),
+        "colors": s("colors"),
+
+        # misc
+        "release_year": str(s("release_year")) if s("release_year") else None,
+        "fingerprint_sensor": s("fingerprint_sensor"),
+        "fingerprint_position": s("fingerprint_position"),
+        "sensors": s("sensors"),
+        "audio_jack": s("audio_jack"),
+
+        # price
         "lowest_price_bdt": lowest,
         "offers": offers,
         "found": specs is not None
