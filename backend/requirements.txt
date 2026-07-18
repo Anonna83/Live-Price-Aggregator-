@@ -16,6 +16,7 @@ pandas
 scikit-learn
 requests
 kneed
+
 # FastAPI app (backend core)
 fastapi
 uvicorn
@@ -23,7 +24,8 @@ pydantic
 pydantic-settings
 python-dotenv
 asyncpg
-motor
+motor==3.5.1
+pymongo==4.8.0
 redis
 slowapi
 rapidfuzz
