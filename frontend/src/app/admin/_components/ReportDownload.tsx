@@ -5,7 +5,7 @@ import { getAdminHeaders } from "@/lib/auth";
 import jsPDF from "jspdf";
 import html2canvas from "html2canvas";
 
-const API_BASE = process.env.NEXT_PUBLIC_API_BASE_URL || "";
+const API_BASE = process.env.NEXT_PUBLIC_API_URL || "";
 
 export default function ReportDownload() {
   const [loading, setLoading] = useState(false);
